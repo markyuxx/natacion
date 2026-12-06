@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Nada con la técnica de Phelps: método visual de 18 semanas, cuatro estilos, vídeos recomendados y PDF para llevar a la piscina.">
+<title>Nada con la técnica de Phelps · Inicio</title>
+<style>
+/* ============================================================
+   NADA CON LA TÉCNICA DE PHELPS · INICIO
+   Página autónoma: CSS y SVG en línea, sin recursos externos.
+   Móvil primero (360–420 px). Los vídeos se enlazan, no se incrustan.
+   ============================================================ */
+
+:root {
+  --paper: #f4efe4;
+  --paper-soft: #fbf7ee;
+  --card: #fffdf7;
+  --ink: #12333b;
+  --ink-soft: #355159;
+  --muted: #5e7479;
+  --line: #d8ddd4;
+  --water: #d7eef2;
+  --water-deep: #addbe2;
+  --teal: #0c7079;
+  --teal-deep: #084a54;
+  --mint: #9bd9cd;
+  --sun: #f3bf55;
+  --hot: #e65e3f;
+  --hot-deep: #a83b26;
+  --good: #0b7461;
+  --bad: #bd4c35;
+  --shadow: 0 22px 60px rgba(18, 51, 59, .10);
+  --shadow-soft: 0 10px 30px rgba(18, 51, 59, .07);
+  --radius-lg: clamp(22px, 3.5vw, 36px);
+  --radius-md: 18px;
+  --max: 1160px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% -4%, rgba(155, 217, 205, .34), transparent 29rem),
+    radial-gradient(circle at 96% 14%, rgba(243, 191, 85, .16), transparent 24rem),
+    var(--paper);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg { display: block; max-width: 100%; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+h1, h2, h3, h4, h5, p, figure, blockquote { margin-top: 0; }
+
+h1, h2, h3, h4, h5 {
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  font-weight: 800;
+}
+
+p { text-wrap: pretty; }
+
+:focus-visible {
+  outline: 3px solid var(--hot);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(var(--max), calc(100% - 40px));
+  margin-inline: auto;
+}
+
+@media (max-width: 520px) {
+  .wrap { width: calc(100% - 24px); }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.skip-link {
+  position: fixed;
+  left: 14px;
+  top: -100px;
+  z-index: 100;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 0 0 12px 12px;
+  padding: 12px 18px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top .2s ease;
+}
+.skip-link:focus { top: 0; }
+
+/* ---------- Navegación del sitio ---------- */
+
+.site-nav {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  border-bottom: 1px solid rgba(18, 51, 59, .1);
+  background: rgba(244, 239, 228, .9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+
+.site-nav-inner {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 8px 0;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.site-nav-inner::-webkit-scrollbar { display: none; }
+
+.site-nav a {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid rgba(18, 51, 59, .12);
+  border-radius: 999px;
+  background: rgba(255, 253, 247, .72);
+  color: var(--ink-soft);
+  font-size: .82rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+}
+.site-nav a:hover { background: var(--card); color: var(--teal-deep); }
+.site-nav a[aria-current="page"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fffdf7;
+}
+
+/* ---------- Cabecera ---------- */
+
+.hero {
+  position: relative;
+  padding: clamp(16px, 2.5vw, 26px) 0 clamp(18px, 3vw, 34px);
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -7rem;
+  top: 2rem;
+  width: clamp(15rem, 32vw, 28rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(12, 112, 121, .16);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 34px rgba(12, 112, 121, .035),
+    0 0 0 68px rgba(12, 112, 121, .025);
+  pointer-events: none;
+}
+
+.brandbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding-bottom: clamp(20px, 4vw, 41px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .76rem;
+  font-weight: 850;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.brandmark {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--sun);
+}
+.brandmark svg { width: 22px; height: 22px; }
+
+.brand-note {
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 650;
+  letter-spacing: .04em;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: clamp(20px, 4vw, 36px);
+  align-items: center;
+}
+
+.hero-copy { min-width: 0; }
+
+.eyebrow,
+.section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--teal);
+  font-size: .72rem;
+  font-weight: 850;
+  letter-spacing: .16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  flex: 0 0 auto;
+  border-radius: 99px;
+  background: currentColor;
+}
+
+h1 {
+  max-width: 13ch;
+  margin-bottom: 14px;
+  color: var(--ink);
+  font-size: clamp(2.85rem, 8.6vw, 6.2rem);
+  letter-spacing: -.055em;
+  line-height: .98;
+}
+
+h1 em {
+  display: inline-block;
+  color: var(--teal);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -.055em;
+}
+
+.lede {
+  max-width: 40ch;
+  margin-bottom: 20px;
+  color: var(--ink-soft);
+  font-size: clamp(1.02rem, 2.1vw, 1.19rem);
+  line-height: 1.55;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border-radius: 999px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background .18s ease, color .18s ease, transform .18s ease, border-color .18s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+  background: var(--sun);
+  color: #1a2e31;
+  box-shadow: 0 5px 0 #b9882c;
+}
+.btn-primary:hover { background: #ffd67a; }
+.btn-primary:active { box-shadow: 0 2px 0 #b9882c; }
+
+.btn-line {
+  border: 1px solid rgba(18, 51, 59, .22);
+  background: rgba(255, 253, 247, .55);
+  color: var(--ink);
+  box-shadow: none;
+}
+.btn-line:hover { background: var(--card); }
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-facts li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  min-height: 35px;
+  padding: 6px 11px;
+  border: 1px solid rgba(18, 51, 59, .13);
+  border-radius: 999px;
+  background: rgba(255, 253, 247, .62);
+  color: var(--ink-soft);
+  font-size: .76rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.hero-facts strong {
+  color: var(--teal-deep);
+  font-size: .95rem;
+  font-weight: 850;
+}
+
+.hero-visual {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(18, 51, 59, .12);
+  border-radius: var(--radius-lg);
+  background: #e6f5f7;
+  box-shadow: var(--shadow);
+}
+
+.hero-visual svg { width: 100%; height: auto; }
+
+.hero-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 11px;
+  border: 1px solid rgba(18, 51, 59, .12);
+  border-radius: 999px;
+  background: rgba(255, 253, 247, .9);
+  color: var(--teal-deep);
+  box-shadow: 0 4px 15px rgba(18, 51, 59, .08);
+  font-size: .68rem;
+  font-weight: 850;
+  letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.hero-tag::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--hot);
+}
+
+.hero-visual figcaption {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 12px;
+  border: 1px solid rgba(18, 51, 59, .1);
+  border-radius: 12px;
+  background: rgba(255, 253, 247, .93);
+  color: var(--ink);
+  font-size: .75rem;
+  font-weight: 700;
+  line-height: 1.35;
+  box-shadow: 0 6px 20px rgba(18, 51, 59, .08);
+}
+.hero-visual figcaption::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--hot);
+}
+
+@media (min-width: 900px) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr);
+    gap: clamp(30px, 4.5vw, 58px);
+  }
+}
+
+/* ---------- Secciones y cabeceras ---------- */
+
+.section { padding: clamp(32px, 5.8vw, 76px) 0 0; }
+
+[id] { scroll-margin-top: 74px; }
+
+.section-head {
+  display: grid;
+  gap: 14px;
+  margin-bottom: clamp(18px, 3vw, 30px);
+}
+
+.section-head h2 {
+  max-width: 19ch;
+  margin-bottom: 0;
+  font-size: clamp(1.95rem, 4.4vw, 3.55rem);
+}
+
+.section-kicker span {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper-soft);
+  font-size: .64rem;
+  letter-spacing: 0;
+}
+
+.section-lede {
+  max-width: 54ch;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: clamp(.94rem, 1.25vw, 1.02rem);
+}
+
+@media (min-width: 860px) {
+  .section-head {
+    grid-template-columns: minmax(0, 1fr) minmax(270px, .7fr);
+    align-items: end;
+    gap: clamp(14px, 4vw, 54px);
+  }
+}
+
+/* ---------- Cómo funciona ---------- */
+
+.steps {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  position: relative;
+  padding: 18px;
+  border: 1px solid rgba(18, 51, 59, .12);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  break-inside: avoid;
+}
+
+.step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.step-num {
+  color: var(--teal);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.step-icon {
+  width: 44px;
+  height: 44px;
+  padding: 9px;
+  border-radius: 50%;
+  background: #e8f4f2;
+  color: var(--teal-deep);
+}
+
+.step h3 {
+  margin-bottom: 5px;
+  font-size: 1.02rem;
+  letter-spacing: -.02em;
+}
+
+.step p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: .87rem;
+  line-height: 1.48;
+}
+
+@media (min-width: 620px) {
+  .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 980px) {
+  .steps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* ---------- Ruta de 18 semanas ---------- */
+
+.route {
+  position: relative;
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route::before {
+  content: "";
+  position: absolute;
+  left: 23px;
+  top: 22px;
+  bottom: 22px;
+  width: 2px;
+  border-radius: 99px;
+  background: linear-gradient(var(--teal), var(--sun));
+  opacity: .38;
+}
+
+.route-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: 48px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+}
+
+.route-node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--teal);
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper-soft);
+  box-shadow: 0 0 0 5px var(--paper);
+  font-size: .88rem;
+  font-weight: 850;
+  letter-spacing: -.02em;
+}
+
+.route-step:last-child .route-node {
+  border-color: #b9882c;
+  background: var(--sun);
+  color: #21302f;
+}
+
+.route-card {
+  min-width: 0;
+  padding: 16px;
+  border: 1px solid rgba(18, 51, 59, .12);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  break-inside: avoid;
+}
+
+.route-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 9px;
+  margin-bottom: 7px;
+}
+
+.week-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 26px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: #e7f4f1;
+  color: var(--teal-deep);
+  font-size: .65rem;
+  font-weight: 850;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+
+.route-tag {
+  color: var(--muted);
+  font-size: .69rem;
+  font-weight: 700;
+}
+
+.route-card h3 {
+  margin-bottom: 5px;
+  font-size: clamp(1.02rem, 2.6vw, 1.16rem);
+  letter-spacing: -.025em;
+}
+
+.route-card > p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: .87rem;
+  line-height: 1.48;
+}
+
+.route-test {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--sun);
+  border-radius: 0 12px 12px 0;
+  background: #fbf4e5;
+  color: var(--ink-soft);
+  font-size: .83rem;
+  line-height: 1.45;
+}
+
+.route-test b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--hot-deep);
+  font-size: .6rem;
+  font-weight: 850;
+  letter-spacing: .13em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.route-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.route-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid var(--ink);
+  border-radius: 999px;
+  background: var(--ink);
+  color: var(--paper-soft);
+  font-size: .77rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background .16s ease, color .16s ease, transform .16s ease;
+}
+.route-links a:hover { transform: translateY(-1px); }
+.route-links a.secondary {
+  border-color: rgba(18, 51, 59, .2);
+  background: transparent;
+  color: var(--ink);
+}
+.route-links a.secondary:hover { background: var(--paper-soft); }
+
+.route-foot {
+  margin: 18px 0 0;
+  padding: 14px 16px;
+  border: 1px dashed rgba(18, 51, 59, .22);
+  border-radius: var(--radius-md);
+  background: rgba(255, 253, 247, .55);
+  color: var(--muted);
+  font-size: .87rem;
+}
+.route-foot a {
+  color: var(--teal-deep);
+  font-weight: 800;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+@media (min-width: 760px) {
+  .route-step { grid-template-columns: 58px minmax(0, 1fr); gap: 16px; }
+  .route-node { width: 58px; height: 58px; font-size: 1rem; }
+  .route::before { left: 28px; }
+  .route-card { padding: 18px 20px; }
+}
+
+/* ---------- Tarjetas de las 7 páginas ---------- */
+
+.pages-grid {
+  display: grid;
+  gap: 14px;
+}
+
+.page-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(18, 51, 59, .11);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  transition: transform .18s ease, box-shadow .18s ease;
+  break-inside: avoid;
+}
+.page-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+
+.card-media {
+  position: relative;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(18, 51, 59, .08);
+  background: #dceff2;
+}
+.card-media svg { width: 100%; height: auto; }
+
+.card-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  padding: 15px 16px 16px;
+}
+
+.card-kicker {
+  margin-bottom: 4px;
+  color: var(--hot-deep);
+  font-size: .61rem;
+  font-weight: 850;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.card-body h3 {
+  margin-bottom: 5px;
+  font-size: 1.3rem;
+  letter-spacing: -.03em;
+}
+.card-body h3 a { text-decoration: none; }
+.card-body h3 a:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+
+.card-body p {
+  margin-bottom: 10px;
+  color: var(--muted);
+  font-size: .85rem;
+  line-height: 1.45;
+}
+
+.card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-top: auto;
+  color: var(--teal-deep);
+  font-size: .79rem;
+  font-weight: 850;
+  text-decoration: none;
+}
+.card-cta:hover { color: var(--hot-deep); }
+.card-cta span { transition: transform .16s ease; }
+.card-cta:hover span { transform: translateX(3px); }
+
+@media (min-width: 660px) {
+  .pages-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1020px) {
+  .pages-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Estilo de los nadadores SVG ---------- */
+
+.swim-svg, .hero-svg { width: 100%; height: auto; }
+
+.swim-sky { fill: #edf9fa; }
+.swim-water { fill: url(#poolWater); }
+.swim-line {
+  fill: none;
+  stroke: #73b9c3;
+  stroke-width: 2;
+  opacity: .85;
+}
+.swim-wave {
+  fill: none;
+  stroke: rgba(255, 255, 255, .72);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+}
+.swim-suit {
+  fill: none;
+  stroke: #123b45;
+  stroke-width: 19;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.swim-suit-inner {
+  fill: none;
+  stroke: #1b555f;
+  stroke-width: 10;
+  stroke-linecap: round;
+  opacity: .62;
+}
+.swim-skin {
+  fill: none;
+  stroke: #edc5a3;
+  stroke-width: 7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.swim-skin.is-hot { stroke: var(--hot); }
+.swim-far { opacity: .45; }
+.swim-joint {
+  fill: #fff7e9;
+  stroke: #123b45;
+  stroke-width: 2.2;
+}
+.swim-joint.swim-far { fill: rgba(255, 247, 233, .65); stroke: #548b91; opacity: .6; }
+.swim-hot-joint { fill: var(--hot); stroke: #fff5e7; }
+.swim-head { fill: #edc5a3; stroke: #0b343d; stroke-width: 2.4; }
+.swim-cap { fill: #0c7079; }
+.swim-lens { fill: #dff8fa; stroke: #0b343d; stroke-width: 1.8; }
+.swim-goggle-strap {
+  fill: none;
+  stroke: #0b343d;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+}
+.swim-face {
+  fill: none;
+  stroke: #754530;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+}
+.swim-bubble {
+  fill: rgba(255, 255, 255, .58);
+  stroke: rgba(93, 164, 174, .4);
+  stroke-width: 1;
+}
+.swim-arrow {
+  fill: none;
+  stroke: var(--hot);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.swim-path {
+  fill: none;
+  stroke: rgba(49, 119, 127, .5);
+  stroke-width: 2;
+  stroke-dasharray: 3 8;
+  stroke-linecap: round;
+}
+.swim-board { fill: var(--sun); stroke: #8a6621; stroke-width: 2; }
+.swim-board-line { stroke: rgba(138, 102, 33, .55); stroke-width: 2; stroke-linecap: round; }
+.swim-deck { fill: #e7dfcd; }
+.swim-mat { fill: #cfe8e4; }
+.swim-wall { fill: #9ccfd7; }
+.swim-wall-line { stroke: rgba(255, 255, 255, .55); stroke-width: 2; }
+
+/* ---------- Vídeos recomendados ---------- */
+
+.video-counts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin: 0 0 6px;
+  padding: 0;
+  list-style: none;
+}
+.video-counts li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 4px;
+  padding: 5px 10px;
+  border: 1px solid rgba(18, 51, 59, .12);
+  border-radius: 999px;
+  background: rgba(255, 253, 247, .72);
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 700;
+}
+.video-counts strong { color: var(--teal-deep); font-weight: 850; }
+
+.video-level { margin-top: 28px; }
+
+.level-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 11px;
+  margin-bottom: 14px;
+  padding: 12px 0 10px;
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid rgba(18, 51, 59, .13);
+}
+
+.level-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 27px;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper-soft);
+  font-size: .62rem;
+  font-weight: 850;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+
+.level-head h3 {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.7vw, 1.7rem);
+  letter-spacing: -.03em;
+}
+
+.level-count {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.video-group { margin-top: 18px; }
+
+.video-group h4 {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin: 0 0 9px;
+  color: var(--ink-soft);
+  font-size: .95rem;
+  line-height: 1.3;
+  letter-spacing: -.01em;
+}
+
+.group-num {
+  flex: 0 0 auto;
+  color: var(--hot-deep);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.video-grid {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.video-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 13px;
+  border: 1px solid rgba(18, 51, 59, .11);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: 0 4px 14px rgba(18, 51, 59, .05);
+  break-inside: avoid;
+}
+
+.video-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 7px;
+}
+
+.lang {
+  flex: 0 0 auto;
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-size: .62rem;
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: .04em;
+}
+.lang-es {
+  border: 1px solid rgba(12, 112, 121, .22);
+  background: #e4f3ee;
+  color: var(--teal-deep);
+}
+.lang-en {
+  border: 1px solid rgba(178, 126, 42, .25);
+  background: #fff1dd;
+  color: #855611;
+}
+
+.video-channel {
+  min-width: 0;
+  color: var(--muted);
+  font-size: .69rem;
+  font-weight: 750;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.video-note {
+  color: var(--muted);
+  font-size: .64rem;
+  font-style: italic;
+}
+
+.video-card h5 {
+  margin: 0 0 6px;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: .9rem;
+  line-height: 1.32;
+  letter-spacing: -.012em;
+  overflow-wrap: anywhere;
+}
+.video-card h5 a { color: var(--ink); text-decoration: none; }
+.video-card h5 a:hover { color: var(--teal); text-decoration: underline; text-underline-offset: 3px; }
+
+.video-watch {
+  margin: 0 0 7px;
+  color: var(--muted);
+  font-size: .78rem;
+  line-height: 1.44;
+}
+.video-watch strong {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--teal);
+  font-size: .59rem;
+  font-weight: 850;
+  letter-spacing: .11em;
+  text-transform: uppercase;
+}
+
+.video-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  margin-top: auto;
+  color: var(--teal-deep);
+  font-size: .76rem;
+  font-weight: 850;
+  text-decoration: none;
+}
+.video-link:hover { color: var(--hot-deep); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (min-width: 720px) {
+  .video-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1080px) {
+  .video-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Cómo grabarte ---------- */
+
+.record-layout {
+  display: grid;
+  gap: 14px;
+  align-items: start;
+}
+
+.record-tips {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tip {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid rgba(18, 51, 59, .12);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  break-inside: avoid;
+}
+
+.tip-num {
+  color: var(--teal);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.35rem;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.tip h3 {
+  margin-bottom: 3px;
+  font-size: .96rem;
+  letter-spacing: -.02em;
+}
+
+.tip p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: .84rem;
+  line-height: 1.47;
+}
+
+.record-callout {
+  padding: 20px;
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(155, 217, 205, .2), transparent 16rem),
+    var(--ink);
+  color: #fffaf0;
+  break-inside: avoid;
+}
+
+.callout-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  color: var(--sun);
+  font-size: .62rem;
+  font-weight: 850;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.callout-kicker::before {
+  content: "";
+  width: 18px;
+  height: 2px;
+  border-radius: 99px;
+  background: currentColor;
+}
+
+.record-callout h3 {
+  margin-bottom: 9px;
+  color: #fffaf0;
+  font-size: clamp(1.22rem, 2.8vw, 1.55rem);
+  letter-spacing: -.03em;
+}
+
+.record-callout p {
+  margin-bottom: 0;
+  color: rgba(255, 253, 247, .72);
+  font-size: .86rem;
+  line-height: 1.52;
+}
+
+.callout-note {
+  margin-top: 14px !important;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 253, 247, .16);
+  color: rgba(255, 253, 247, .55) !important;
+  font-size: .76rem !important;
+}
+
+@media (min-width: 860px) {
+  .record-layout { grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); gap: 18px; }
+  .record-callout { position: sticky; top: 80px; }
+}
+
+/* ---------- Descargar PDF ---------- */
+
+.pdf-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.pdf-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+  min-height: 76px;
+  padding: 12px 14px;
+  border: 1px solid rgba(18, 51, 59, .12);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  text-decoration: none;
+  transition: transform .16s ease, border-color .16s ease, box-shadow .16s ease;
+  break-inside: avoid;
+}
+.pdf-card:hover {
+  transform: translateY(-1px);
+  border-color: rgba(12, 112, 121, .34);
+  box-shadow: var(--shadow);
+}
+
+.pdf-badge {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 48px;
+  flex: 0 0 auto;
+  overflow: hidden;
+  border: 1px solid rgba(230, 94, 63, .24);
+  border-radius: 7px 13px 7px 7px;
+  background: #fbe7e0;
+  color: var(--hot-deep);
+  font-size: .61rem;
+  font-weight: 900;
+  letter-spacing: .06em;
+}
+.pdf-badge::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  border-top: 11px solid rgba(230, 94, 63, .3);
+  border-left: 11px solid transparent;
+}
+
+.pdf-info { min-width: 0; }
+.pdf-info strong {
+  display: block;
+  color: var(--ink);
+  font-size: .9rem;
+  font-weight: 850;
+  letter-spacing: -.01em;
+  line-height: 1.25;
+}
+.pdf-info span {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: .74rem;
+  line-height: 1.35;
+}
+
+.pdf-arrow {
+  margin-left: auto;
+  flex: 0 0 auto;
+  color: var(--teal);
+  font-size: 1.1rem;
+  font-weight: 850;
+  transition: transform .16s ease;
+}
+.pdf-card:hover .pdf-arrow { transform: translateY(2px); }
+
+.pdf-note {
+  margin: 14px 0 0;
+  color: var(--muted);
+  font-size: .78rem;
+}
+
+@media (min-width: 620px) {
+  .pdf-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (min-width: 980px) {
+  .pdf-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Seguridad ---------- */
+
+.safety {
+  padding: clamp(18px, 3.4vw, 28px);
+  border: 1px solid rgba(230, 94, 63, .3);
+  border-radius: var(--radius-lg);
+  background:
+    linear-gradient(120deg, rgba(230, 94, 63, .07), transparent 55%),
+    var(--card);
+  box-shadow: var(--shadow-soft);
+  break-inside: avoid;
+}
+
+.safety-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 6px;
+}
+
+.safety-mark {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--hot);
+  color: #fff;
+}
+
+.safety-mark svg { width: 22px; height: 22px; }
+
+.safety h2 {
+  margin-bottom: 4px;
+  font-size: clamp(1.4rem, 3.2vw, 1.9rem);
+}
+
+.safety-intro {
+  max-width: 70ch;
+  margin: 0 0 14px 52px;
+  color: var(--ink-soft);
+  font-size: .86rem;
+  line-height: 1.5;
+}
+
+.safety-grid {
+  display: grid;
+  gap: 12px;
+}
+
+.safety-item {
+  padding: 0 0 0 12px;
+  border-left: 2px solid var(--sun);
+  break-inside: avoid;
+}
+
+.safety-item h3 {
+  margin-bottom: 3px;
+  font-size: .92rem;
+  letter-spacing: -.02em;
+}
+
+.safety-item p {
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.46;
+}
+
+@media (min-width: 760px) {
+  .safety-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+}
+
+/* ---------- Pie ---------- */
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px 24px;
+  margin-top: clamp(34px, 5.5vw, 66px);
+  padding: clamp(22px, 4vw, 38px) 0 clamp(26px, 4vw, 42px);
+  border-top: 1px solid rgba(18, 51, 59, .12);
+  color: var(--muted);
+  font-size: .74rem;
+  line-height: 1.45;
+}
+.site-footer p { margin: 0; }
+.site-footer strong { color: var(--ink-soft); font-weight: 800; }
+.site-footer a {
+  color: var(--teal-deep);
+  font-weight: 800;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+/* ---------- Impresión / PDF ---------- */
+
+@page { size: 110mm 196mm; margin: 6mm; }
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  html, body { background: #fff; }
+  body { overflow: visible; font-size: 10pt; }
+
+  .site-nav,
+  .skip-link,
+  .hero-actions,
+  .hero-tag { display: none !important; }
+
+  .wrap { width: 100%; }
+
+  .hero { padding: 0 0 5mm; overflow: visible; }
+  .hero::after { display: none; }
+  .hero-grid { display: block; }
+  h1 { font-size: 24pt; max-width: none; }
+  .lede { max-width: none; }
+  .hero-visual { margin-top: 4mm; box-shadow: none; }
+
+  .section { padding-top: 5mm; }
+  .section-head { display: block; margin-bottom: 3mm; }
+  .section-lede { max-width: none; }
+
+  .steps,
+  .route,
+  .pages-grid,
+  .video-grid,
+  .record-layout,
+  .pdf-grid,
+  .safety-grid { grid-template-columns: 1fr !important; }
+
+  .route::before { display: none; }
+  .route-step { grid-template-columns: 12mm minmax(0, 1fr); gap: 3mm; }
+  .route-node { width: 10mm; height: 10mm; font-size: 8pt; box-shadow: none; }
+  .route-card,
+  .step,
+  .page-card,
+  .video-card,
+  .tip,
+  .record-callout,
+  .pdf-card,
+  .safety { box-shadow: none; }
+
+  .step,
+  .route-card,
+  .page-card,
+  .video-card,
+  .tip,
+  .record-callout,
+  .pdf-card,
+  .safety,
+  .hero-visual { break-inside: avoid; page-break-inside: avoid; }
+
+  .record-callout { position: static; }
+  .page-card:hover { transform: none; }
+  .card-media { background: #dceff2; }
+  .video-level { margin-top: 4mm; }
+  .video-group { margin-top: 3mm; }
+  .video-grid { gap: 2mm; }
+  .video-link { min-height: 0; }
+  .pdf-card { min-height: 0; }
+
+  a { color: inherit; text-decoration: none; }
+  h2, h3, h4, h5 { break-after: avoid; page-break-after: avoid; }
+  .site-footer { padding-top: 4mm; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<svg class="svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="poolWater" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8f7f9"/>
+      <stop offset=".55" stop-color="#c9e9ee"/>
+      <stop offset="1" stop-color="#9bd3dc"/>
+    </linearGradient>
+  </defs>
+</svg>
+
+<nav class="site-nav" aria-label="Páginas del sitio">
+  <div class="wrap site-nav-inner">
+    <a href="index.html" aria-current="page">Inicio</a>
+    <a href="crol.html">Crol</a>
+    <a href="espalda.html">Espalda</a>
+    <a href="braza.html">Braza</a>
+    <a href="mariposa.html">Mariposa</a>
+    <a href="virajes.html">Virajes</a>
+    <a href="seco.html">En seco</a>
+    <a href="sesiones.html">Sesiones</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="brandbar">
+      <span class="brand">
+        <span class="brandmark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 14c2.4-3.7 4.5 2.3 7 0s4.7 2.6 7 0 3.5.4 4 1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="8" cy="7.5" r="2.2" fill="currentColor"/>
+          </svg>
+        </span>
+        Nada con Phelps
+      </span>
+      <span class="brand-note">Método visual · 18 semanas · piscina de 25 m</span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Técnica antes que fuerza</p>
+        <h1>Nada con la<br><em>técnica</em> de Phelps.</h1>
+        <p class="lede">No tendrás su físico ni sus años de entrenamiento, pero sí su forma de moverse en el agua.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#ruta">Ver la ruta de 18 semanas</a>
+          <a class="btn btn-line" href="#metodo">Cómo funciona</a>
+        </div>
+        <ul class="hero-facts" aria-label="Resumen del método">
+          <li><strong>4</strong> estilos</li>
+          <li><strong>18</strong> semanas</li>
+          <li><strong>25 m</strong> de piscina</li>
+          <li><strong>3</strong> sesiones/semana</li>
+        </ul>
+      </div>
+
+      <figure class="hero-visual">
+        <span class="hero-tag">Crol · codo alto</span>
+        <svg class="hero-svg" viewBox="0 0 560 360" role="img" aria-label="Nadador de crol visto de lado, con el cuerpo horizontal, un brazo extendido y el otro con el codo alto dentro del agua">
+          <rect class="swim-sky" width="560" height="360"/>
+          <rect class="swim-water" y="138" width="560" height="222"/>
+          <path class="swim-line" d="M0 138c35-6 70 6 105 0s70 6 105 0 70 6 105 0 70 6 105 0 70 6 140 0"/>
+          <path class="swim-skin swim-far" d="M218 188 190 210 204 238"/>
+          <path class="swim-skin swim-far" d="M342 200 402 210 462 224"/>
+          <circle class="swim-joint swim-far" cx="342" cy="200" r="6"/>
+          <circle class="swim-joint swim-far" cx="402" cy="210" r="4"/>
+          <path class="swim-skin" d="M342 194 410 194 478 192"/>
+          <path class="swim-skin" d="M478 192 496 202"/>
+          <circle class="swim-joint" cx="410" cy="194" r="6"/>
+          <circle class="swim-joint" cx="478" cy="192" r="5"/>
+          <line class="swim-suit" x1="188" y1="190" x2="350" y2="195"/>
+          <line class="swim-suit-inner" x1="202" y1="188" x2="338" y2="193"/>
+          <path class="swim-skin is-hot" d="M216 184 188 220 210 258"/>
+          <path class="swim-skin is-hot" d="M210 258 218 272"/>
+          <circle class="swim-joint swim-hot-joint" cx="188" cy="220" r="6"/>
+          <circle class="swim-joint" cx="216" cy="184" r="6"/>
+          <path class="swim-skin" d="M214 190 164 196 114 190"/>
+          <path class="swim-skin" d="M114 190 100 188"/>
+          <circle class="swim-joint" cx="164" cy="196" r="4"/>
+          <circle class="swim-joint" cx="114" cy="190" r="4"/>
+          <path class="swim-skin" d="M178 188 158 184"/>
+          <circle class="swim-head" cx="146" cy="177" r="25"/>
+          <path class="swim-cap" d="M122 174a24 24 0 0 1 46-9c-12-4-28-1-46 9Z"/>
+          <line class="swim-goggle-strap" x1="146" y1="178" x2="170" y2="176"/>
+          <ellipse class="swim-lens" cx="132" cy="182" rx="11" ry="7"/>
+          <path class="swim-face" d="M131 196q7 4 14 0"/>
+          <circle class="swim-bubble" cx="96" cy="156" r="4"/>
+          <circle class="swim-bubble" cx="110" cy="146" r="2.5"/>
+          <path class="swim-path" d="M230 278c44 14 88 6 124-22"/>
+          <path class="swim-wave" d="M0 165c28-5 56 5 84 0s56 5 84 0 56 5 84 0 56 5 84 0 56 5 140 0" opacity=".55"/>
+          <path class="swim-wave" d="M0 330c30-6 60 6 90 0s60 6 90 0 60 6 90 0 60 6 90 0 60 6 90 0" opacity=".28"/>
+        </svg>
+        <figcaption>El codo se queda alto: el antebrazo empuja el agua hacia atrás, no hacia abajo.</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+
+  <!-- ===================== CÓMO FUNCIONA ===================== -->
+  <section class="wrap section" id="metodo" aria-labelledby="metodo-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>01</span> El método</p>
+        <h2 id="metodo-title">Cómo funciona el método</h2>
+      </div>
+      <p class="section-lede">Una idea por largo. No hace falta memorizar la técnica entera. Cada semana tiene una animación, una idea para practicar y una prueba que te dice si puedes pasar de nivel. El bucle se repite hasta que el movimiento sale solo.</p>
+    </div>
+
+    <ol class="steps">
+      <li class="step">
+        <div class="step-top">
+          <span class="step-num" aria-hidden="true">01</span>
+          <svg class="step-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="4" width="18" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/>
+            <path d="M8 21h8M12 17v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M10 8.4v4.2l3.8-2.1z" fill="currentColor"/>
+          </svg>
+        </div>
+        <h3>Mira la animación</h3>
+        <p>Fíjate en una sola parte del cuerpo y pausa cuando quieras. La animación enseña qué hace cada articulación y por qué el cuerpo avanza.</p>
+      </li>
+
+      <li class="step">
+        <div class="step-top">
+          <span class="step-num" aria-hidden="true">02</span>
+          <svg class="step-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M2 15c2.3-2.6 4.5 2.6 6.7 0s4.5 2.6 6.7 0 4.4 2.6 6.6 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M2 9c2.3-2.6 4.5 2.6 6.7 0s4.5 2.6 6.7 0 4.4 2.6 6.6 0" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <circle cx="17.5" cy="4.5" r="2.2" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <h3>Practica una idea por largo</h3>
+        <p>Elige una sola idea —por ejemplo, codo alto— y llévala al agua durante un largo. Si piensas en cinco cosas a la vez, no corriges ninguna.</p>
+      </li>
+
+      <li class="step">
+        <div class="step-top">
+          <span class="step-num" aria-hidden="true">03</span>
+          <svg class="step-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <rect x="3" y="6" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.8"/>
+            <path d="m9 6 1.6-2h2.8L15 6" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="12" cy="13" r="4" stroke="currentColor" stroke-width="1.8"/>
+          </svg>
+        </div>
+        <h3>Grábate</h3>
+        <p>Un vídeo de lado de dos largos lentos vale más que diez opiniones. Compáralo con la animación sin prisa y mira solo una cosa cada vez.</p>
+      </li>
+
+      <li class="step">
+        <div class="step-top">
+          <span class="step-num" aria-hidden="true">04</span>
+          <svg class="step-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M5 22V3m0 1h12l-2 3.5L17 11H5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="m9 15 2 2 4-4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3>Pasa la prueba de nivel</h3>
+        <p>Cada nivel se cierra con una prueba medible: distancia, brazadas o tiempo. Si no sale, repite la semana. No es un examen.</p>
+      </li>
+    </ol>
+  </section>
+
+  <!-- ===================== RUTA DE 18 SEMANAS ===================== -->
+  <section class="wrap section" id="ruta" aria-labelledby="ruta-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>02</span> La ruta</p>
+        <h2 id="ruta-title">La ruta de 18 semanas</h2>
+      </div>
+      <p class="section-lede">Ocho niveles y tres sesiones en el agua más dos rutinas de 15 minutos en casa cada semana. Todas las pruebas se miden en una piscina de 25 m. Avanza cuando la prueba salga, no cuando te aburra el nivel.</p>
+    </div>
+
+    <ol class="route">
+      <li class="route-step">
+        <div class="route-node" aria-hidden="true">N0</div>
+        <div class="route-card">
+          <div class="route-top">
+            <span class="week-chip">Semana 1</span>
+            <span class="route-tag">Punto de partida</span>
+          </div>
+          <h3>N0 · Prueba inicial y respiración</h3>
+          <p>Mide de dónde partes y aprende a soltar el aire dentro del agua. Sin prisa y sin apurar la respiración.</p>
+          <p class="route-test"><b>Prueba para pasar</b>50 m de crol grabados y cronometrados, contando las brazadas.</p>
+          <div class="route-links">
+            <a href="crol.html">Técnica: Crol →</a>
+            <a class="secondary" href="sesiones.html">Sesiones</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="route-step">
+        <div class="route-node" aria-hidden="true">N1</div>
+        <div class="route-card">
+          <div class="route-top">
+            <span class="week-chip">Semanas 1–2</span>
+            <span class="route-tag">La base</span>
+          </div>
+          <h3>N1 · Posición del cuerpo y patada</h3>
+          <p>Cabeza neutra, cadera alta y patada desde la cadera. Todo lo demás se construye encima de esta postura.</p>
+          <p class="route-test"><b>Prueba para pasar</b>25 m de patada sin tabla, con el cuerpo plano.</p>
+          <div class="route-links">
+            <a href="crol.html">Técnica: Crol →</a>
+            <a class="secondary" href="sesiones.html">Sesiones</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="route-step">
+        <div class="route-node" aria-hidden="true">N2</div>
+        <div class="route-card">
+          <div class="route-top">
+            <span class="week-chip">Semanas 3–4</span>
+            <span class="route-tag">Brazada</span>
+          </div>
+          <h3>N2 · Brazada de crol (codo alto)</h3>
+          <p>La mano entra, el codo se queda alto y el antebrazo empuja el agua hacia atrás. Menos brazadas, no más.</p>
+          <p class="route-test"><b>Prueba para pasar</b>Hacer 25 m con 3 brazadas menos que en la prueba inicial.</p>
+          <div class="route-links">
+            <a href="crol.html">Técnica: Crol →</a>
+            <a class="secondary" href="sesiones.html">Sesiones</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="route-step">
+        <div class="route-node" aria-hidden="true">N3</div>
+        <div class="route-card">
+          <div class="route-top">
+            <span class="week-chip">Semanas 5–6</span>
+            <span class="route-tag">Respiración</span>
+          </div>
+          <h3>N3 · Respiración lateral y ritmo de crol</h3>
+          <p>Aprende a respirar girando la cabeza dentro del hueco que forma la ola, sin levantar la vista ni cortar el ritmo.</p>
+          <p class="route-test"><b>Prueba para pasar</b>200 m seguidos respirando cada 3 brazadas.</p>
+          <div class="route-links">
+            <a href="crol.html">Técnica: Crol →</a>
+            <a class="secondary" href="sesiones.html">Sesiones</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="route-step">
+        <div class="route-node" aria-hidden="true">N4</div>
+        <div class="route-card">
+          <div class="route-top">
+            <span class="week-chip">Semanas 7–9</span>
+            <span class="route-tag">Segundo estilo</span>
+          </div>
+          <h3>N4 · Espalda</h3>
+          <p>El cuerpo boca arriba, la cadera cerca de la superficie y los brazos alternos. La cabeza queda quieta.</p>
+          <p class="route-test"><b>Prueba para pasar</b>50 m de espalda en línea recta, sin que se hunda la cadera.</p>
+          <div class="route-links">
+            <a href="espalda.html">Técnica: Espalda →</a>
+            <a class="secondary" href="sesiones.html">Sesiones</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="route-step">
+        <div class="route-node" aria-hidden="true">N5</div>
+        <div class="route-card">
+          <div class="route-top">
+            <span class="week-chip">Semanas 10–12</span>
+            <span class="route-tag">Sincronizar</span>
+          </div>
+          <h3>N5 · Braza (sincronizar brazos y piernas)</h3>
+          <p>Brazos, respiración y patada de rana en un solo tiempo. La braza avanza cuando todo se sincroniza, no cuando tiras más fuerte.</p>
+          <p class="route-test"><b>Prueba para pasar</b>50 m de braza con un deslizamiento claro en cada brazada.</p>
+          <div class="route-links">
+            <a href="braza.html">Técnica: Braza →</a>
+            <a class="secondary" href="sesiones.html">Sesiones</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="route-step">
+        <div class="route-node" aria-hidden="true">N6</div>
+        <div class="route-card">
+          <div class="route-top">
+            <span class="week-chip">Semanas 13–16</span>
+            <span class="route-tag">Ondulación</span>
+          </div>
+          <h3>N6 · Ondulación y mariposa</h3>
+          <p>La ondulación nace en el pecho y viaja hasta los pies. Dos patadas por brazada y un recobro bajo y relajado.</p>
+          <p class="route-test"><b>Prueba para pasar</b>25 m de mariposa con 2 patadas por brazada.</p>
+          <div class="route-links">
+            <a href="mariposa.html">Técnica: Mariposa →</a>
+            <a class="secondary" href="sesiones.html">Sesiones</a>
+          </div>
+        </div>
+      </li>
+
+      <li class="route-step">
+        <div class="route-node" aria-hidden="true">N7</div>
+        <div class="route-card">
+          <div class="route-top">
+            <span class="week-chip">Semanas 17–18</span>
+            <span class="route-tag">Cierre de ruta</span>
+          </div>
+          <h3>N7 · Virajes, salidas y 100 m estilos</h3>
+          <p>Voltereta en crol, salidas y el primer 100 m estilos. Aquí se juntan los cuatro estilos y lo aprendido en cada nivel.</p>
+          <p class="route-test"><b>Prueba para pasar</b>100 m estilos cronometrados y grabados.</p>
+          <div class="route-links">
+            <a href="virajes.html">Técnica: Virajes →</a>
+            <a class="secondary" href="sesiones.html">Sesiones</a>
+          </div>
+        </div>
+      </li>
+    </ol>
+
+    <p class="route-foot">La semana no se mide por días fijos: reparte las sesiones A, B y C según te venga bien. <a href="sesiones.html">Ver las sesiones, semana a semana →</a></p>
+  </section>
+
+  <!-- ===================== LAS SIETE PÁGINAS ===================== -->
+  <section class="wrap section" id="paginas" aria-labelledby="paginas-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>03</span> Las páginas</p>
+        <h2 id="paginas-title">Siete puertas, un mismo método</h2>
+      </div>
+      <p class="section-lede">Cada estilo tiene su página con animación, tiras de fases, errores frecuentes, ejercicios y lo que hace Phelps. En seco y Sesiones completan la semana. Todo se puede imprimir en tamaño móvil.</p>
+    </div>
+
+    <div class="pages-grid">
+      <article class="page-card">
+        <div class="card-media">
+          <svg class="swim-svg" viewBox="0 0 320 190" role="img" aria-label="Nadador de crol de lado con el codo alto y las piernas batiendo">
+            <rect class="swim-sky" width="320" height="190"/>
+            <rect class="swim-water" y="82" width="320" height="108"/>
+            <path class="swim-line" d="M0 82c20-4 40 4 60 0s40 4 60 0 40 4 60 0 40 4 60 0 40 4 60 0"/>
+            <path class="swim-skin swim-far" d="M200 108 244 118 288 128"/>
+            <circle class="swim-joint swim-far" cx="244" cy="118" r="3"/>
+            <path class="swim-skin swim-far" d="M116 100 92 84 62 86"/>
+            <path class="swim-skin" d="M200 104 246 104 292 98"/>
+            <path class="swim-skin" d="M292 98 302 102"/>
+            <circle class="swim-joint" cx="246" cy="104" r="3.5"/>
+            <circle class="swim-joint" cx="292" cy="98" r="3"/>
+            <line class="swim-suit" x1="106" y1="101" x2="204" y2="105"/>
+            <line class="swim-suit-inner" x1="116" y1="99" x2="196" y2="103"/>
+            <path class="swim-skin is-hot" d="M118 97 94 116 108 140"/>
+            <path class="swim-skin is-hot" d="M108 140 114 148"/>
+            <circle class="swim-joint swim-hot-joint" cx="94" cy="116" r="3.5"/>
+            <circle class="swim-joint" cx="118" cy="97" r="3.5"/>
+            <path class="swim-skin" d="M114 100 84 92 52 92"/>
+            <circle class="swim-joint" cx="84" cy="92" r="2.5"/>
+            <path class="swim-skin" d="M99 99 88 98"/>
+            <circle class="swim-head" cx="72" cy="93" r="15"/>
+            <path class="swim-cap" d="M57 91a15 15 0 0 1 28-5c-8-3-18-1-28 5Z"/>
+            <ellipse class="swim-lens" cx="62" cy="96" rx="6" ry="4"/>
+            <path class="swim-face" d="M61 104q4 2 8 0"/>
+            <circle class="swim-bubble" cx="44" cy="78" r="2.5"/>
+            <path class="swim-wave" d="M0 160c22-4 44 4 66 0s44 4 66 0 44 4 66 0 44 4 66 0 44 4 56 0" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-kicker">Página 01 · Estilo libre</p>
+          <h3><a href="crol.html">Crol</a></h3>
+          <p>Brazada, respiración lateral y ritmo. Empieza aquí si vienes de cero y quieres una base para todo lo demás.</p>
+          <a class="card-cta" href="crol.html">Abrir Crol <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="page-card">
+        <div class="card-media">
+          <svg class="swim-svg" viewBox="0 0 320 190" role="img" aria-label="Nadador de espalda con un brazo recuperando por encima del agua y el cuerpo alineado">
+            <rect class="swim-sky" width="320" height="190"/>
+            <rect class="swim-water" y="90" width="320" height="100"/>
+            <path class="swim-line" d="M0 90c20-4 40 4 60 0s40 4 60 0 40 4 60 0 40 4 60 0 40 4 60 0"/>
+            <path class="swim-skin swim-far" d="M198 108 242 118 286 112"/>
+            <circle class="swim-joint swim-far" cx="242" cy="118" r="3"/>
+            <path class="swim-skin swim-far" d="M116 101 84 96 50 96"/>
+            <path class="swim-skin" d="M198 103 244 104 294 98"/>
+            <path class="swim-skin" d="M294 98 304 100"/>
+            <circle class="swim-joint" cx="244" cy="104" r="3.5"/>
+            <circle class="swim-joint" cx="294" cy="98" r="3"/>
+            <line class="swim-suit" x1="98" y1="102" x2="204" y2="104"/>
+            <line class="swim-suit-inner" x1="108" y1="100" x2="196" y2="102"/>
+            <path class="swim-skin is-hot" d="M112 102 102 72 76 52"/>
+            <circle class="swim-joint swim-hot-joint" cx="102" cy="72" r="3.5"/>
+            <circle class="swim-joint" cx="112" cy="102" r="3.5"/>
+            <path class="swim-skin" d="M96 101 86 100"/>
+            <circle class="swim-head" cx="72" cy="98" r="15"/>
+            <path class="swim-cap" d="M57 100a15 15 0 0 0 30 0c-9 6-21 6-30 0Z"/>
+            <ellipse class="swim-lens" cx="70" cy="88" rx="7" ry="3.5"/>
+            <path class="swim-face" d="M64 92q4-3 8 0"/>
+            <path class="swim-arrow" d="M64 44c20-10 44-7 58 5"/>
+            <path class="swim-arrow" d="M113 41l10 8-11 5"/>
+            <circle class="swim-bubble" cx="230" cy="76" r="2.5"/>
+            <path class="swim-wave" d="M0 160c22-4 44 4 66 0s44 4 66 0 44 4 66 0 44 4 66 0 44 4 56 0" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-kicker">Página 02 · Espalda</p>
+          <h3><a href="espalda.html">Espalda</a></h3>
+          <p>Cadera alta, cabeza quieta y rolido —el giro del cuerpo— para no cruzar la línea ni perder el ritmo.</p>
+          <a class="card-cta" href="espalda.html">Abrir Espalda <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="page-card">
+        <div class="card-media">
+          <svg class="swim-svg" viewBox="0 0 320 190" role="img" aria-label="Nadador de braza con los brazos abriéndose y la patada de rana recogida">
+            <rect class="swim-sky" width="320" height="190"/>
+            <rect class="swim-water" y="88" width="320" height="102"/>
+            <path class="swim-line" d="M0 88c20-4 40 4 60 0s40 4 60 0 40 4 60 0 40 4 60 0 40 4 60 0"/>
+            <path class="swim-skin swim-far" d="M204 112 244 132 212 150"/>
+            <path class="swim-skin swim-far" d="M118 104 90 120 62 120"/>
+            <path class="swim-skin" d="M202 108 242 118 216 142"/>
+            <path class="swim-skin" d="M216 142 220 152"/>
+            <circle class="swim-joint" cx="242" cy="118" r="3.5"/>
+            <circle class="swim-joint" cx="216" cy="142" r="3"/>
+            <line class="swim-suit" x1="100" y1="104" x2="202" y2="106"/>
+            <line class="swim-suit-inner" x1="110" y1="102" x2="194" y2="104"/>
+            <path class="swim-skin is-hot" d="M118 100 88 112 58 116"/>
+            <path class="swim-skin is-hot" d="M58 116 50 118"/>
+            <circle class="swim-joint swim-hot-joint" cx="88" cy="112" r="3.5"/>
+            <circle class="swim-joint" cx="118" cy="100" r="3.5"/>
+            <path class="swim-skin" d="M100 101 90 98"/>
+            <circle class="swim-head" cx="76" cy="91" r="15"/>
+            <path class="swim-cap" d="M61 89a15 15 0 0 1 28-5c-8-3-18-1-28 5Z"/>
+            <ellipse class="swim-lens" cx="66" cy="94" rx="6" ry="4"/>
+            <path class="swim-face" d="M65 102q4 2 8 0"/>
+            <path class="swim-arrow" d="M58 136c16 5 30 3 42-6"/>
+            <path class="swim-arrow" d="M93 124l9 6-10 5"/>
+            <circle class="swim-bubble" cx="46" cy="76" r="2.5"/>
+            <path class="swim-wave" d="M0 160c22-4 44 4 66 0s44 4 66 0 44 4 66 0 44 4 66 0 44 4 56 0" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-kicker">Página 03 · Braza</p>
+          <h3><a href="braza.html">Braza</a></h3>
+          <p>El estilo que exige más sincronización: brazos, respiración y patada de rana en un solo tiempo.</p>
+          <a class="card-cta" href="braza.html">Abrir Braza <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="page-card">
+        <div class="card-media">
+          <svg class="swim-svg" viewBox="0 0 320 190" role="img" aria-label="Nadador de mariposa con los dos brazos recuperando por encima del agua y una patada de delfín">
+            <rect class="swim-sky" width="320" height="190"/>
+            <rect class="swim-water" y="78" width="320" height="112"/>
+            <path class="swim-line" d="M0 78c20-4 40 4 60 0s40 4 60 0 40 4 60 0 40 4 60 0 40 4 60 0"/>
+            <path class="swim-skin swim-far" d="M200 102 244 84 284 92"/>
+            <path class="swim-skin swim-far" d="M118 104 84 86 52 80"/>
+            <path class="swim-skin" d="M200 98 242 118 282 110"/>
+            <path class="swim-skin" d="M282 110 292 116"/>
+            <circle class="swim-joint" cx="242" cy="118" r="3.5"/>
+            <circle class="swim-joint" cx="282" cy="110" r="3"/>
+            <line class="swim-suit" x1="108" y1="106" x2="198" y2="100"/>
+            <line class="swim-suit-inner" x1="118" y1="104" x2="190" y2="99"/>
+            <path class="swim-skin is-hot" d="M118 100 94 68 62 58"/>
+            <path class="swim-skin is-hot" d="M62 58 52 58"/>
+            <circle class="swim-joint swim-hot-joint" cx="94" cy="68" r="3.5"/>
+            <circle class="swim-joint" cx="118" cy="100" r="3.5"/>
+            <path class="swim-skin" d="M102 103 92 101"/>
+            <circle class="swim-head" cx="82" cy="101" r="15"/>
+            <path class="swim-cap" d="M67 99a15 15 0 0 1 28-5c-8-3-18-1-28 5Z"/>
+            <ellipse class="swim-lens" cx="72" cy="104" rx="6" ry="4"/>
+            <path class="swim-face" d="M74 112q4 2 8 0"/>
+            <path class="swim-wave" d="M212 78c8-8 18-10 28-6" opacity=".7"/>
+            <path class="swim-wave" d="M34 78c8-8 18-10 28-6" opacity=".55"/>
+            <circle class="swim-bubble" cx="40" cy="64" r="2.5"/>
+            <path class="swim-arrow" d="M132 46c22-12 48-10 66 3"/>
+            <path class="swim-arrow" d="M188 42l10 7-11 6"/>
+            <path class="swim-wave" d="M0 162c22-4 44 4 66 0s44 4 66 0 44 4 66 0 44 4 66 0 44 4 56 0" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-kicker">Página 04 · Mariposa</p>
+          <h3><a href="mariposa.html">Mariposa</a></h3>
+          <p>Ondulación y dos patadas por brazada. El orden del movimiento importa más que la fuerza que pongas.</p>
+          <a class="card-cta" href="mariposa.html">Abrir Mariposa <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="page-card">
+        <div class="card-media">
+          <svg class="swim-svg" viewBox="0 0 320 190" role="img" aria-label="Nadador haciendo una voltereta junto a la pared de la piscina, con las piernas recogidas">
+            <rect class="swim-sky" width="320" height="190"/>
+            <rect class="swim-water" y="76" width="320" height="114"/>
+            <rect class="swim-wall" x="292" y="46" width="28" height="144" rx="4"/>
+            <path class="swim-wall-line" d="M300 46v144M312 46v144"/>
+            <path class="swim-line" d="M0 76c20-4 40 4 60 0s40 4 60 0 40 4 60 0 40 4 60 0 40 4 56 0"/>
+            <path class="swim-skin swim-far" d="M232 94 262 116 290 96"/>
+            <path class="swim-skin is-hot" d="M230 90 260 108 288 82"/>
+            <path class="swim-skin is-hot" d="M288 82 296 78"/>
+            <circle class="swim-joint swim-hot-joint" cx="260" cy="108" r="3.5"/>
+            <circle class="swim-joint swim-hot-joint" cx="288" cy="82" r="3"/>
+            <path class="swim-suit" d="M184 122C202 118 220 104 230 90"/>
+            <line class="swim-suit-inner" x1="194" y1="119" x2="225" y2="95"/>
+            <path class="swim-skin" d="M192 116 170 130 148 138"/>
+            <circle class="swim-joint" cx="170" cy="130" r="3.5"/>
+            <circle class="swim-joint" cx="192" cy="116" r="3.5"/>
+            <path class="swim-skin swim-far" d="M194 112 174 104 152 102"/>
+            <path class="swim-skin" d="M184 118 174 122"/>
+            <circle class="swim-head" cx="174" cy="126" r="15"/>
+            <path class="swim-cap" d="M159 124a15 15 0 0 1 28-5c-8-3-18-1-28 5Z"/>
+            <ellipse class="swim-lens" cx="164" cy="129" rx="6" ry="4"/>
+            <path class="swim-face" d="M163 137q4 2 8 0"/>
+            <path class="swim-arrow" d="M160 58c40-20 82-8 104 26"/>
+            <path class="swim-arrow" d="M256 75l8 9-12 3"/>
+            <circle class="swim-bubble" cx="206" cy="64" r="3"/>
+            <circle class="swim-bubble" cx="220" cy="72" r="2"/>
+            <path class="swim-wave" d="M0 162c22-4 44 4 66 0s44 4 66 0 44 4 66 0 44 4 66 0 44 4 56 0" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-kicker">Página 05 · Virajes</p>
+          <h3><a href="virajes.html">Virajes</a></h3>
+          <p>Voltereta de crol, empuje en la pared y salida en posición hidrodinámica: el cuerpo compacto para entrar limpio.</p>
+          <a class="card-cta" href="virajes.html">Abrir Virajes <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="page-card">
+        <div class="card-media">
+          <svg class="swim-svg" viewBox="0 0 320 190" role="img" aria-label="Persona de pie en el borde de la piscina movilizando el hombro con el brazo levantado">
+            <rect class="swim-sky" width="320" height="190"/>
+            <path class="swim-deck" d="M0 156h320v34H0z"/>
+            <path class="swim-line" d="M0 156h320"/>
+            <rect class="swim-mat" x="94" y="156" width="140" height="7" rx="3.5"/>
+            <path class="swim-skin swim-far" d="M160 80 184 92 198 114"/>
+            <path class="swim-skin swim-far" d="M156 116 168 136 174 154"/>
+            <path class="swim-skin" d="M156 116 146 136 142 156"/>
+            <circle class="swim-joint" cx="146" cy="136" r="3.5"/>
+            <circle class="swim-joint" cx="168" cy="136" r="3.5"/>
+            <line class="swim-suit" x1="156" y1="70" x2="156" y2="118"/>
+            <line class="swim-suit-inner" x1="156" y1="80" x2="156" y2="112"/>
+            <path class="swim-skin is-hot" d="M152 80 130 66 114 42"/>
+            <path class="swim-skin is-hot" d="M114 42 110 34"/>
+            <circle class="swim-joint swim-hot-joint" cx="130" cy="66" r="3.5"/>
+            <circle class="swim-joint" cx="152" cy="80" r="3.5"/>
+            <circle class="swim-head" cx="156" cy="52" r="14"/>
+            <path class="swim-cap" d="M142 50a14 14 0 0 1 28 0c-9-4-19-4-28 0Z"/>
+            <ellipse class="swim-lens" cx="149" cy="54" rx="6" ry="3.5"/>
+            <path class="swim-face" d="M158 60q4 1 7-1"/>
+            <path class="swim-arrow" d="M100 34c-8 18-1 38 16 47"/>
+            <path class="swim-arrow" d="M104 72l12 9 1-14"/>
+            <path class="swim-line" d="M196 156v18M222 156v18M248 156v18" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-kicker">Página 06 · Fuera del agua</p>
+          <h3><a href="seco.html">En seco</a></h3>
+          <p>Dos rutinas de 15 minutos para hombros, tobillos y abdomen. Es la base de la ondulación y de un recobro sano.</p>
+          <a class="card-cta" href="seco.html">Abrir En seco <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+
+      <article class="page-card">
+        <div class="card-media">
+          <svg class="swim-svg" viewBox="0 0 320 190" role="img" aria-label="Nadador con tabla de flotación y patada de crol, visto de lado">
+            <rect class="swim-sky" width="320" height="190"/>
+            <rect class="swim-water" y="92" width="320" height="98"/>
+            <path class="swim-line" d="M0 92c20-4 40 4 60 0s40 4 60 0 40 4 60 0 40 4 60 0 40 4 60 0"/>
+            <path class="swim-skin swim-far" d="M204 112 246 122 288 132"/>
+            <path class="swim-skin is-hot" d="M202 106 244 108 288 100"/>
+            <path class="swim-skin is-hot" d="M288 100 298 104"/>
+            <circle class="swim-joint swim-hot-joint" cx="244" cy="108" r="3.5"/>
+            <circle class="swim-joint swim-hot-joint" cx="288" cy="100" r="3"/>
+            <line class="swim-suit" x1="128" y1="104" x2="202" y2="106"/>
+            <line class="swim-suit-inner" x1="138" y1="102" x2="194" y2="104"/>
+            <path class="swim-skin swim-far" d="M134 102 110 92 86 88"/>
+            <path class="swim-skin" d="M134 100 108 88 82 82"/>
+            <circle class="swim-joint" cx="108" cy="88" r="3"/>
+            <circle class="swim-joint" cx="134" cy="100" r="3.5"/>
+            <rect class="swim-board" x="38" y="66" width="48" height="26" rx="10"/>
+            <line class="swim-board-line" x1="50" y1="79" x2="74" y2="79"/>
+            <path class="swim-skin" d="M120 96 112 88"/>
+            <circle class="swim-head" cx="114" cy="88" r="15"/>
+            <path class="swim-cap" d="M99 86a15 15 0 0 1 28-5c-8-3-18-1-28 5Z"/>
+            <ellipse class="swim-lens" cx="104" cy="91" rx="6" ry="4"/>
+            <path class="swim-face" d="M103 99q4 2 8 0"/>
+            <circle class="swim-bubble" cx="66" cy="56" r="2.5"/>
+            <circle class="swim-bubble" cx="80" cy="48" r="1.8"/>
+            <path class="swim-wave" d="M0 162c22-4 44 4 66 0s44 4 66 0 44 4 66 0 44 4 66 0 44 4 56 0" opacity=".4"/>
+          </svg>
+        </div>
+        <div class="card-body">
+          <p class="card-kicker">Página 07 · La semana</p>
+          <h3><a href="sesiones.html">Sesiones</a></h3>
+          <p>Las 18 semanas, sesión a sesión: calentamiento, técnica, nado y vuelta a la calma, listas para el móvil.</p>
+          <a class="card-cta" href="sesiones.html">Abrir Sesiones <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===================== VÍDEOS RECOMENDADOS ===================== -->
+  <section class="wrap section" id="videos" aria-labelledby="videos-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>04</span> Vídeos</p>
+        <h2 id="videos-title">Vídeos recomendados</h2>
+      </div>
+      <p class="section-lede">Seleccionados y comprobados uno a uno. Los [ES] están en español y los [EN] en inglés. Se abren en YouTube: esta web no incrusta nada, no carga miniaturas y funciona sin conexión.</p>
+    </div>
+
+    <ul class="video-counts" aria-label="Resumen de la videoteca">
+      <li><strong>28</strong> vídeos</li>
+      <li><strong>16</strong> en español</li>
+      <li><strong>12</strong> en inglés</li>
+    </ul>
+
+    <!-- Nivel 1 -->
+    <div class="video-level">
+      <div class="level-head">
+        <span class="level-chip">Nivel 1</span>
+        <h3>Fundamentos y crol</h3>
+        <span class="level-count">14 vídeos</span>
+      </div>
+
+      <div class="video-group">
+        <h4><span class="group-num">1</span> Michael Phelps a cámara lenta / bajo el agua</h4>
+        <ul class="video-grid">
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-en">[EN]</span>
+              <span class="video-channel">swimming</span>
+              <span class="video-note">sin narración</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=3ugLmlrUkMY" target="_blank" rel="noopener">Michael Phelps Freestyle Swimming Technique, Multi Camera</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Compara el mismo nado desde varios ángulos y fíjate en la línea de la cabeza, la cadera y los pies.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=3ugLmlrUkMY" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-en">[EN]</span>
+              <span class="video-channel">SamuraiK7</span>
+              <span class="video-note">sin narración</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=jd67PMryIT0" target="_blank" rel="noopener">Michael Phelps - Butterfly 1/3 (Underwater Camera)</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Observa el recobro de los brazos y la ondulación completa del cuerpo bajo el agua.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=jd67PMryIT0" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-en">[EN]</span>
+              <span class="video-channel">Fares Ksebati</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=uIuT276M0ZM" target="_blank" rel="noopener">Michael Phelps Freestyle Stroke Analysis</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Análisis por capítulos; presta atención a la entrada de la mano, la fase de agarre y la patada dentro de la brazada.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=uIuT276M0ZM" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-en">[EN]</span>
+              <span class="video-channel">Fares Ksebati</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=e6P5FJnYfj8" target="_blank" rel="noopener">Michael Phelps PERFECT Butterfly Technique Analysis</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Fíjate en el recobro suave, el momento de las dos patadas y la salida de los brazos.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=e6P5FJnYfj8" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="video-group">
+        <h4><span class="group-num">2</span> Posición del cuerpo y patada de crol</h4>
+        <ul class="video-grid">
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-es">[ES]</span>
+              <span class="video-channel">Natación (SkillsNT)</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=02BXvV1W4QE" target="_blank" rel="noopener">Como nadar estilo crol correctamente. Patada. Tercera parte</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Fíjate en el latigazo que nace en la cadera y en el tobillo relajado, sin doblar la rodilla.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=02BXvV1W4QE" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-es">[ES]</span>
+              <span class="video-channel">Nadar Bien</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=HXQExR9AHsU" target="_blank" rel="noopener">Patada de crol: como mejorar (dos ejercicios claves)</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Usa los dos ejercicios para sentir el batido desde la cadera y corregir el que sale desde la rodilla.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=HXQExR9AHsU" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-en">[EN]</span>
+              <span class="video-channel">Speedo</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=DJSo8nP8ik4" target="_blank" rel="noopener">Freestyle Swimming Technique | Body Positioning</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Fíjate en la cabeza alineada con la columna, la cadera alta y los hombros en una línea limpia.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=DJSo8nP8ik4" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="video-group">
+        <h4><span class="group-num">3</span> Brazada de crol con codo alto (high elbow catch)</h4>
+        <ul class="video-grid">
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-es">[ES]</span>
+              <span class="video-channel">Natación Eficiente</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=Obl1eDU5xNc" target="_blank" rel="noopener">✅ Técnica AGARRE CODO ALTO: Nada más Rápido Sin Esfuerzo | Natación Eficiente</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Fíjate en cómo el codo se mantiene alto mientras el antebrazo se verticaliza y la mano busca agua profunda.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=Obl1eDU5xNc" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-es">[ES]</span>
+              <span class="video-channel">Julian Trainer Ultra Coaching</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=vNfxQyY26dM" target="_blank" rel="noopener">Brazada de Crol correcta agarre y tracción con codo alto: Técnica de Propulsión</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Observa la fase de agarre y tracción: el codo guía el movimiento antes de empujar el agua hacia atrás.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=vNfxQyY26dM" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-en">[EN]</span>
+              <span class="video-channel">Global Triathlon Network</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=omkBPOvAuu8" target="_blank" rel="noopener">What Is High Elbow Swimming? | 4 Tips For Freestyle Swimming Technique</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Cuatro claves del codo alto; compara la posición de tu codo y tu mano con la demostración.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=omkBPOvAuu8" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-en">[EN]</span>
+              <span class="video-channel">Effortless Swimming</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=uDKYVjKZWoA" target="_blank" rel="noopener">Two Drills For High Elbow Freestyle</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Dos ejercicios para practicar el agarre; mira la mano y el antebrazo, no solo el codo.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=uDKYVjKZWoA" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="video-group">
+        <h4><span class="group-num">4</span> Respiración lateral en crol</h4>
+        <ul class="video-grid">
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-es">[ES]</span>
+              <span class="video-channel">Natación Eficiente</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=Wjbu7anxwxk" target="_blank" rel="noopener">✅ RESPIRACIÓN CROL Paso a Paso | Ejercicios y Técnicas de Natación Eficiente</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Secuencia en tres pasos; mira cómo la cabeza gira sin levantarse y el aire se toma en el hueco que forma la ola.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=Wjbu7anxwxk" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-es">[ES]</span>
+              <span class="video-channel">Natación (SkillsNT)</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=1tVHITYP1p8" target="_blank" rel="noopener">Natación: 2 tips para respirar correctamente en estilo crol</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Fíjate en girar la cabeza hacia el hombro y volver rápido a la posición neutral.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=1tVHITYP1p8" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-en">[EN]</span>
+              <span class="video-channel">Effortless Swimming</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=CgyJVUTo6RE" target="_blank" rel="noopener">The Easy Way To Time Your Breathing In Freestyle</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>El ritmo de la respiración: cuándo girar la cabeza y cuándo soltar el aire para no cortar la brazada.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=CgyJVUTo6RE" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Nivel 2 -->
+    <div class="video-level">
+      <div class="level-head">
+        <span class="level-chip">Nivel 2</span>
+        <h3>Espalda y braza</h3>
+        <span class="level-count">6 vídeos</span>
+      </div>
+
+      <div class="video-group">
+        <h4><span class="group-num">5</span> Espalda</h4>
+        <ul class="video-grid">
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-es">[ES]</span>
+              <span class="video-channel">Natación Eficiente</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=NUb4bhrsKC0" target="_blank" rel="noopener">✅ GUÍA COMPLETA sobre el ESTILO ESPALDA Eficiente (Easy Back) Total immersion swimming</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Fíjate en la alineación del cuerpo, el rolido y la entrada de la mano por encima de la cabeza.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=NUb4bhrsKC0" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-es">[ES]</span>
+              <span class="video-channel">Natación (SkillsNT)</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=f2PYVtCtvUE" target="_blank" rel="noopener">Como nadar dorso / espalda correctamente. Tecnica brazos. Natacion</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Técnica de brazos: observa la entrada, el agarre y el empuje bajo el agua.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=f2PYVtCtvUE" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-es">[ES]</span>
+              <span class="video-channel">Codo Alto</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=SO3vw7Qdq8g" target="_blank" rel="noopener">Nada a ESPALDA desde CERO ▷ La Patada y la Posición del Cuerpo en el Estilo de Espalda</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Fíjate en la cadera alta, la cabeza quieta y el batido desde la cadera.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=SO3vw7Qdq8g" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="video-group">
+        <h4><span class="group-num">6</span> Braza</h4>
+        <ul class="video-grid">
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-es">[ES]</span>
+              <span class="video-channel">Natación (SkillsNT)</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=MQKySt3het0" target="_blank" rel="noopener">Tecnica de natacion de estilo pecho   braza  Parte 1 Brazos</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Brazos de braza: mira el agarre, la tracción hacia dentro y el recobro bajo el pecho.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=MQKySt3het0" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-es">[ES]</span>
+              <span class="video-channel">Natación (SkillsNT)</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=AqiK-jnBAN8" target="_blank" rel="noopener">Nado de pecho :: Lo más importante</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Lo esencial del pecho: fíjate en la sincronización de brazos, respiración y patada.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=AqiK-jnBAN8" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-en">[EN]</span>
+              <span class="video-channel">Global Triathlon Network</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=EElzlIMjk_c" target="_blank" rel="noopener">How To Swim Breaststroke | Technique For Breaststroke Swimming</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Guía paso a paso; compara la patada de rana, el recobro y el deslizamiento.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=EElzlIMjk_c" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Nivel 3 -->
+    <div class="video-level">
+      <div class="level-head">
+        <span class="level-chip">Nivel 3</span>
+        <h3>Subacuático, virajes y salidas</h3>
+        <span class="level-count">8 vídeos</span>
+      </div>
+
+      <div class="video-group">
+        <h4><span class="group-num">7</span> Ondulación subacuática (underwater dolphin kick) y mariposa</h4>
+        <ul class="video-grid">
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-es">[ES]</span>
+              <span class="video-channel">Natación (SkillsNT)</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=ZHgFjWF1RUo" target="_blank" rel="noopener">3 tip de patada submarina de delfín o mariposa</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Tres consejos; fíjate en la ondulación desde el pecho hasta los pies y en la relajación de los tobillos.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=ZHgFjWF1RUo" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-es">[ES]</span>
+              <span class="video-channel">Codo Alto</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=4s9KTOGGJN0" target="_blank" rel="noopener">▷ PATADA SUBACUATICA/NADO SUBMARINO 🐬 | Aprende a NADAR desde 0 🏊 con CODO ALTO (Directors Cut 😜)</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Observa la amplitud de la ondulación y cómo se encadenan las patadas sin perder la línea del cuerpo.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=4s9KTOGGJN0" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-en">[EN]</span>
+              <span class="video-channel">theraceclub</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=vY6GxQqAkuQ" target="_blank" rel="noopener">Underwater Dolphin Kick Technique with Olympic Swimmer Marcus Schlesinger</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Técnica con nadador olímpico; presta atención a la posición de la cabeza y al ritmo de las patadas.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=vY6GxQqAkuQ" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-en">[EN]</span>
+              <span class="video-channel">Caeleb Dressel</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=5hwv4HFpHTA" target="_blank" rel="noopener">How to Swim Underwater | The Dolphin Kick Blueprint 🐬</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Mira cómo construye el subacuático desde la posición hidrodinámica hasta la primera brazada.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=5hwv4HFpHTA" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </div>
+
+      <div class="video-group">
+        <h4><span class="group-num">8</span> Virajes (voltereta) y salidas</h4>
+        <ul class="video-grid">
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-es">[ES]</span>
+              <span class="video-channel">Natación (SkillsNT)</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=wyx4AFk6K8Y" target="_blank" rel="noopener">Tutorial de vuelta de campana de estilo crol. Principiantes. Como nadar mejor</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Fíjate en la aproximación, el giro compacto y la salida en posición hidrodinámica.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=wyx4AFk6K8Y" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-es">[ES]</span>
+              <span class="video-channel">SIKANA Español</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=9jLQEYUUXOY" target="_blank" rel="noopener">Aprende la técnica del viraje | Crol</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Observa dónde iniciar el giro y cómo empujar la pared con los pies.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=9jLQEYUUXOY" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-es">[ES]</span>
+              <span class="video-channel">Natación (SkillsNT)</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=IzMvBMj5Kzc" target="_blank" rel="noopener">3 pasos para aprender una salida de crol pecho o mariposa</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Fíjate en la posición de la cabeza, el impulso de piernas y la entrada al agua.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=IzMvBMj5Kzc" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+
+          <li class="video-card">
+            <div class="video-meta">
+              <span class="lang lang-en">[EN]</span>
+              <span class="video-channel">Olympic Games</span>
+            </div>
+            <h5><a href="https://www.youtube.com/watch?v=So9TN0oB2QM" target="_blank" rel="noopener">How To Improve Your Starts in Swimming ft. Coach Jack Bauerle | Olympians' Tips</a></h5>
+            <p class="video-watch"><strong>Qué mirar</strong>Consejos de un entrenador olímpico; mira la colocación de los pies, el ángulo del cuerpo y la entrada al agua.</p>
+            <a class="video-link" href="https://www.youtube.com/watch?v=So9TN0oB2QM" target="_blank" rel="noopener">Ver en YouTube <span aria-hidden="true">↗</span></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== CÓMO GRABARTE ===================== -->
+  <section class="wrap section" id="grabarte" aria-labelledby="grabarte-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>05</span> Tu vídeo</p>
+        <h2 id="grabarte-title">Cómo grabarte</h2>
+      </div>
+      <p class="section-lede">Un móvil apoyado y dos largos lentos bastan. No busques el plano perfecto: busca que se vean la cabeza, la cadera y los pies en el mismo encuadre.</p>
+    </div>
+
+    <div class="record-layout">
+      <ol class="record-tips">
+        <li class="tip">
+          <span class="tip-num" aria-hidden="true">1</span>
+          <div>
+            <h3>Desde el borde</h3>
+            <p>Apoya el móvil en el borde de la piscina, sobre una botella llena o la mochila. Que entre el cuerpo entero en el encuadre y que nadie lo pueda tirar.</p>
+          </div>
+        </li>
+        <li class="tip">
+          <span class="tip-num" aria-hidden="true">2</span>
+          <div>
+            <h3>De lado</h3>
+            <p>Graba de perfil, no desde la cabeza ni desde los pies. De lado se entienden la cadera, el codo y la respiración; desde los pies, casi nada.</p>
+          </div>
+        </li>
+        <li class="tip">
+          <span class="tip-num" aria-hidden="true">3</span>
+          <div>
+            <h3>A la altura del agua si puedes</h3>
+            <p>Agáchate en el borde o baja el móvil hasta la lámina de agua, siempre con cuidado. Así se ve si la cadera se hunde y dónde sale el codo.</p>
+          </div>
+        </li>
+        <li class="tip">
+          <span class="tip-num" aria-hidden="true">4</span>
+          <div>
+            <h3>Dos largos lentos</h3>
+            <p>Nada despacio y con la única idea que estés trabajando. Un largo lento enseña más que uno rápido: el objetivo es ver la forma, no lucirse.</p>
+          </div>
+        </li>
+      </ol>
+
+      <div class="record-callout">
+        <p class="callout-kicker">Después de grabar</p>
+        <h3>Mándaselo a Claude para compararlo con las animaciones</h3>
+        <p>Cuéntale qué nivel estás haciendo y qué quieres mirar. Claude puede contrastar tu vídeo con las fases de la página y decirte cuál es la primera corrección que merece la pena.</p>
+        <p class="callout-note">Sin editar, sin música y sin filtros. El vídeo es para ti, no para publicarlo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================== DESCARGAR PDF ===================== -->
+  <section class="wrap section" id="pdf" aria-labelledby="pdf-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>06</span> Para llevar</p>
+        <h2 id="pdf-title">Descargar PDF</h2>
+      </div>
+      <p class="section-lede">Cada página en tamaño móvil (110 × 196 mm), lista para imprimir o abrir en el teléfono. Se genera desde la misma página, así que el papel y la pantalla cuentan lo mismo.</p>
+    </div>
+
+    <div class="pdf-grid">
+      <a class="pdf-card" href="pdf/crol.pdf" download>
+        <span class="pdf-badge" aria-hidden="true">PDF</span>
+        <span class="pdf-info"><strong>Crol</strong><span>Brazada, respiración y errores</span></span>
+        <span class="pdf-arrow" aria-hidden="true">↓</span>
+      </a>
+      <a class="pdf-card" href="pdf/espalda.pdf" download>
+        <span class="pdf-badge" aria-hidden="true">PDF</span>
+        <span class="pdf-info"><strong>Espalda</strong><span>Alineación, rolido y patada</span></span>
+        <span class="pdf-arrow" aria-hidden="true">↓</span>
+      </a>
+      <a class="pdf-card" href="pdf/braza.pdf" download>
+        <span class="pdf-badge" aria-hidden="true">PDF</span>
+        <span class="pdf-info"><strong>Braza</strong><span>Sincronización y patada de rana</span></span>
+        <span class="pdf-arrow" aria-hidden="true">↓</span>
+      </a>
+      <a class="pdf-card" href="pdf/mariposa.pdf" download>
+        <span class="pdf-badge" aria-hidden="true">PDF</span>
+        <span class="pdf-info"><strong>Mariposa</strong><span>Ondulación y dos patadas</span></span>
+        <span class="pdf-arrow" aria-hidden="true">↓</span>
+      </a>
+      <a class="pdf-card" href="pdf/virajes.pdf" download>
+        <span class="pdf-badge" aria-hidden="true">PDF</span>
+        <span class="pdf-info"><strong>Virajes</strong><span>Voltereta, pared y salidas</span></span>
+        <span class="pdf-arrow" aria-hidden="true">↓</span>
+      </a>
+      <a class="pdf-card" href="pdf/seco.pdf" download>
+        <span class="pdf-badge" aria-hidden="true">PDF</span>
+        <span class="pdf-info"><strong>En seco</strong><span>Hombros, tobillos y abdomen</span></span>
+        <span class="pdf-arrow" aria-hidden="true">↓</span>
+      </a>
+      <a class="pdf-card" href="pdf/sesiones.pdf" download>
+        <span class="pdf-badge" aria-hidden="true">PDF</span>
+        <span class="pdf-info"><strong>Sesiones</strong><span>Las 18 semanas, sesión a sesión</span></span>
+        <span class="pdf-arrow" aria-hidden="true">↓</span>
+      </a>
+    </div>
+    <p class="pdf-note">PDF de 110 × 196 mm, con los mismos colores y dibujos que la web. Pensados para leer en el móvil o imprimir y llevar a la piscina.</p>
+  </section>
+
+  <!-- ===================== SEGURIDAD ===================== -->
+  <section class="wrap section" id="seguridad" aria-labelledby="seguridad-title">
+    <div class="safety">
+      <div class="safety-head">
+        <span class="safety-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3 2.8 20h18.4L12 3Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M12 9v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="12" cy="17.2" r="1.2" fill="currentColor"/>
+          </svg>
+        </span>
+        <div>
+          <p class="section-kicker">Antes de tirarte</p>
+          <h2 id="seguridad-title">Seguridad primero</h2>
+        </div>
+      </div>
+      <p class="safety-intro">La técnica no sustituye al sentido común. Si algo no está claro, pregunta al socorrista o a un monitor antes de probarlo.</p>
+      <div class="safety-grid">
+        <div class="safety-item">
+          <h3>Con socorrista</h3>
+          <p>Nada en una piscina con socorrista presente. Si no hay nadie vigilando, no entres, aunque el agua parezca tranquila.</p>
+        </div>
+        <div class="safety-item">
+          <h3>Nunca solo en aguas abiertas</h3>
+          <p>Mar, lago o río: siempre acompañado y con alguien que te vea desde fuera. Una corriente puede más que tu técnica.</p>
+        </div>
+        <div class="safety-item">
+          <h3>Para si duele</h3>
+          <p>El dolor agudo no es parte del entrenamiento. Sal del agua, descansa y consulta a un profesional si no desaparece.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer wrap">
+  <p><strong>Nada con la técnica de Phelps</strong> · Método visual de 18 semanas para piscina de 25 m.<br>
+  Cuatro estilos, dos rutinas en seco y una prueba por nivel. Sin atajos, sin cuentas y sin conexión.</p>
+  <p>© <span id="year">2026</span> · <a href="#inicio">Volver arriba ↑</a></p>
+</footer>
+
+<script>
+  (function () {
+    var year = document.getElementById("year");
+    if (year) { year.textContent = new Date().getFullYear(); }
+    document.documentElement.classList.add("js");
+  })();
+</script>
+</body>
+</html>

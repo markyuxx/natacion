@@ -1,0 +1,3284 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Dos rutinas de 15 minutos en casa para nadar mejor: movilidad de hombros y tobillos, core y ondulación. Ejercicios animados y temporizador guiado.">
+<title>En seco · 2 rutinas de 15 min para nadar mejor</title>
+<style>
+/* ============================================================
+   EN SECO — RUTINAS EN CASA
+   Página autónoma, sin recursos externos. Las figuras son SVG
+   animados con requestAnimationFrame y el temporizador funciona
+   sin conexión.
+   ============================================================ */
+
+:root {
+  --paper: #f4efe4;
+  --paper-soft: #fbf7ee;
+  --card: #fffdf7;
+  --ink: #12333b;
+  --ink-soft: #355159;
+  --muted: #5e7479;
+  --line: #d8ddd4;
+  --water: #d7eef2;
+  --water-deep: #addbe2;
+  --teal: #0c7079;
+  --teal-deep: #084a54;
+  --mint: #9bd9cd;
+  --sun: #f3bf55;
+  --hot: #e65e3f;
+  --hot-deep: #a83b26;
+  --good: #0b7461;
+  --bad: #bd4c35;
+  --shadow: 0 22px 60px rgba(18, 51, 59, .10);
+  --shadow-soft: 0 10px 30px rgba(18, 51, 59, .07);
+  --radius-lg: clamp(22px, 3.5vw, 36px);
+  --radius-md: 18px;
+  --max: 1160px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% -4%, rgba(155, 217, 205, .34), transparent 29rem),
+    radial-gradient(circle at 96% 14%, rgba(243, 191, 85, .16), transparent 24rem),
+    var(--paper);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body.timer-open { overflow: hidden; }
+
+img, svg { display: block; max-width: 100%; }
+
+button, input { font: inherit; }
+
+button { cursor: pointer; }
+
+a { color: inherit; }
+
+h1, h2, h3, p, blockquote, figure { margin-top: 0; }
+
+h1, h2, h3 {
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  font-weight: 800;
+}
+
+p { text-wrap: pretty; }
+
+:focus-visible {
+  outline: 3px solid var(--hot);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(var(--max), calc(100% - 40px));
+  margin-inline: auto;
+}
+
+@media (max-width: 520px) {
+  .wrap { width: calc(100% - 24px); }
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: fixed;
+  left: 14px;
+  top: -100px;
+  z-index: 150;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 0 0 12px 12px;
+  padding: 12px 18px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top .2s ease;
+}
+.skip-link:focus { top: 0; }
+
+.noscript-note {
+  margin: 0 0 16px;
+  padding: 12px 14px;
+  border: 1px solid rgba(18, 51, 59, .16);
+  border-radius: 13px;
+  background: #fff8e8;
+  color: var(--ink-soft);
+  font-size: .86rem;
+  line-height: 1.5;
+}
+
+/* ---------- Cabecera y navegación ---------- */
+
+.hero {
+  position: relative;
+  padding: clamp(16px, 2.5vw, 26px) 0 clamp(18px, 3vw, 34px);
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -7rem;
+  top: 2rem;
+  width: clamp(15rem, 32vw, 28rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(12, 112, 121, .16);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 34px rgba(12, 112, 121, .035),
+    0 0 0 68px rgba(12, 112, 121, .025);
+  pointer-events: none;
+}
+
+.brandbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding-bottom: 14px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .76rem;
+  font-weight: 850;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.brandmark {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--sun);
+}
+
+.brandmark svg { width: 22px; height: 22px; }
+
+.brand-note {
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 650;
+  letter-spacing: .04em;
+}
+
+.site-nav {
+  position: relative;
+  z-index: 2;
+  margin: 0 0 clamp(20px, 4vw, 40px);
+}
+
+.nav-scroll {
+  display: flex;
+  gap: 7px;
+  overflow-x: auto;
+  padding: 4px 2px 7px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.nav-scroll::-webkit-scrollbar { display: none; }
+
+.nav-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 0 15px;
+  border: 1px solid rgba(18, 51, 59, .14);
+  border-radius: 999px;
+  background: rgba(255, 253, 247, .68);
+  color: var(--ink-soft);
+  font-size: .78rem;
+  font-weight: 800;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+}
+
+.nav-chip:hover {
+  background: var(--card);
+  border-color: rgba(18, 51, 59, .3);
+}
+
+.nav-chip[aria-current="page"] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper-soft);
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(280px, .8fr);
+  align-items: end;
+  gap: clamp(20px, 5vw, 64px);
+}
+
+.eyebrow,
+.section-kicker,
+.mini-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--teal);
+  font-size: .72rem;
+  font-weight: 850;
+  letter-spacing: .16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.eyebrow::before,
+.section-kicker::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  flex: 0 0 auto;
+  border-radius: 99px;
+  background: currentColor;
+}
+
+h1 {
+  max-width: 11ch;
+  margin-bottom: 0;
+  color: var(--ink);
+  font-size: clamp(3.3rem, 8.6vw, 6.8rem);
+  letter-spacing: -.055em;
+}
+
+h1 em {
+  display: inline-block;
+  color: var(--teal);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -.055em;
+}
+
+.hero-aside { max-width: 440px; padding-bottom: .25rem; }
+
+.lede {
+  margin-bottom: 20px;
+  color: var(--ink-soft);
+  font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+  line-height: 1.55;
+}
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-facts li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  min-height: 35px;
+  padding: 6px 11px;
+  border: 1px solid rgba(18, 51, 59, .13);
+  border-radius: 999px;
+  background: rgba(255, 253, 247, .62);
+  color: var(--ink-soft);
+  font-size: .76rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+.hero-facts strong {
+  color: var(--teal-deep);
+  font-size: .95rem;
+  font-weight: 850;
+}
+
+/* ---------- Secciones ---------- */
+
+.section { padding: clamp(32px, 5.8vw, 76px) 0 0; }
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, .7fr);
+  align-items: end;
+  gap: clamp(14px, 4vw, 54px);
+  margin-bottom: clamp(18px, 3vw, 30px);
+}
+
+.section-head h2 {
+  max-width: 20ch;
+  margin-bottom: 0;
+  font-size: clamp(1.95rem, 4.4vw, 3.55rem);
+}
+
+.section-kicker { margin-bottom: 10px; }
+
+.section-kicker span {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper-soft);
+  font-size: .64rem;
+  letter-spacing: 0;
+}
+
+.section-kicker::before { display: none; }
+
+.section-lede {
+  max-width: 52ch;
+  margin-bottom: .35rem;
+  color: var(--muted);
+  font-size: clamp(.94rem, 1.25vw, 1.02rem);
+}
+
+/* ---------- Seguridad y preparación ---------- */
+
+.safety {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr);
+  gap: 14px;
+  padding: clamp(16px, 2.6vw, 22px);
+  border: 1px solid rgba(230, 94, 63, .3);
+  border-left: 5px solid var(--hot);
+  border-radius: 0 var(--radius-md) var(--radius-md) 0;
+  background:
+    linear-gradient(110deg, rgba(230, 94, 63, .09), transparent 55%),
+    var(--card);
+  box-shadow: var(--shadow-soft);
+}
+
+.safety-icon {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff0e9;
+  color: var(--hot-deep);
+}
+.safety-icon svg { width: 23px; height: 23px; }
+
+.safety h2 {
+  margin: 0 0 3px;
+  font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+  letter-spacing: -.02em;
+}
+
+.safety p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .86rem;
+  line-height: 1.5;
+}
+.safety p + p { margin-top: 5px; }
+.safety strong { color: var(--hot-deep); }
+
+.routine-jump {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.routine-jump a {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 11px;
+  min-height: 56px;
+  padding: 10px 14px;
+  border: 1px solid rgba(18, 51, 59, .12);
+  border-radius: 15px;
+  background: rgba(255, 253, 247, .66);
+  color: var(--ink);
+  font-size: .84rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background .16s ease, transform .16s ease;
+}
+.routine-jump a:hover { background: var(--card); transform: translateY(-1px); }
+.routine-jump b {
+  display: inline-grid;
+  place-items: center;
+  width: 29px;
+  height: 29px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--card);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: .9rem;
+  flex: 0 0 auto;
+}
+.routine-jump span {
+  margin-left: auto;
+  color: var(--muted);
+  font-size: .7rem;
+  font-weight: 700;
+}
+
+/* ---------- Cabecera de rutina ---------- */
+
+.routine { padding-top: clamp(34px, 6vw, 76px); scroll-margin-top: 18px; }
+
+.routine-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, .75fr);
+  align-items: start;
+  gap: clamp(18px, 3.5vw, 36px);
+  margin-bottom: clamp(18px, 3vw, 26px);
+}
+
+.routine-title h2 {
+  max-width: 15ch;
+  margin-bottom: 10px;
+  font-size: clamp(2rem, 4.2vw, 3.3rem);
+}
+
+.routine-title h2 em {
+  color: var(--teal);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+}
+
+.routine-title p {
+  max-width: 58ch;
+  margin-bottom: 0;
+  color: var(--muted);
+  font-size: .94rem;
+}
+
+.routine-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 13px;
+}
+
+.meta-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+  padding: 4px 10px;
+  border: 1px solid rgba(18, 51, 59, .12);
+  border-radius: 999px;
+  background: rgba(255, 253, 247, .7);
+  color: var(--ink-soft);
+  font-size: .71rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+.meta-pill b { color: var(--teal-deep); font-weight: 850; }
+
+.routine-start {
+  min-width: 0;
+  padding: clamp(17px, 2.6vw, 22px);
+  border-radius: var(--radius-md);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(243, 191, 85, .18), transparent 14rem),
+    var(--teal-deep);
+  color: #fffaf0;
+  box-shadow: var(--shadow-soft);
+}
+
+.routine-start .mini-label {
+  margin-bottom: 7px;
+  color: var(--sun);
+  font-size: .63rem;
+}
+
+.routine-start h3 {
+  margin-bottom: 6px;
+  color: #fffaf0;
+  font-size: clamp(1.15rem, 1.9vw, 1.4rem);
+  letter-spacing: -.02em;
+}
+
+.routine-start p {
+  margin-bottom: 13px;
+  color: rgba(255, 253, 247, .74);
+  font-size: .8rem;
+  line-height: 1.5;
+}
+
+.start-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 18px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background .18s ease, color .18s ease, transform .18s ease, border-color .18s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+
+.btn-play {
+  flex: 1 1 155px;
+  min-width: 0;
+  min-height: 52px;
+  background: var(--sun);
+  color: #1a2e31;
+  box-shadow: 0 5px 0 #b9882c;
+  font-size: .94rem;
+}
+.btn-play:hover { background: #ffd67a; }
+.btn-play:active { box-shadow: 0 2px 0 #b9882c; }
+
+.icon { width: 19px; height: 19px; flex: 0 0 auto; }
+
+.sound-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 253, 247, .28);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  color: #fffdf7;
+  font-size: .73rem;
+  font-weight: 800;
+  line-height: 1.2;
+  transition: background .16s ease, border-color .16s ease;
+}
+.sound-toggle:hover { background: rgba(255, 255, 255, .13); }
+.sound-toggle[aria-pressed="true"] {
+  border-color: rgba(243, 191, 85, .56);
+  background: rgba(243, 191, 85, .14);
+  color: var(--sun);
+}
+.sound-toggle[aria-pressed="false"] .sound-wave { opacity: .25; }
+.sound-toggle .icon { width: 18px; height: 18px; }
+
+/* ---------- Tarjetas de ejercicio ---------- */
+
+.ex-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(13px, 2vw, 21px);
+  align-items: start;
+}
+
+.ex-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(18, 51, 59, .11);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  break-inside: avoid;
+}
+
+.ex-media {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(165deg, #f2f8f1 0%, #e4f2ee 55%, #d2e9e7 100%);
+  border-bottom: 1px solid rgba(18, 51, 59, .08);
+}
+
+.ex-figure { position: relative; }
+.ex-figure .fig-svg { width: 100%; height: auto; }
+
+.ex-num {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--card);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: .9rem;
+  box-shadow: 0 3px 10px rgba(18, 51, 59, .16);
+}
+
+.ex-focus-badge {
+  position: absolute;
+  top: 10px;
+  right: 9px;
+  z-index: 2;
+  max-width: calc(100% - 55px);
+  overflow: hidden;
+  padding: 3px 9px;
+  border: 1px solid rgba(230, 94, 63, .16);
+  border-radius: 999px;
+  background: rgba(255, 240, 233, .94);
+  color: var(--hot-deep);
+  font-size: .6rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.fig-loop {
+  position: absolute;
+  right: 9px;
+  bottom: 7px;
+  z-index: 2;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, .7);
+  color: var(--teal-deep);
+  font-size: .56rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+
+.ex-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(13px, 2vw, 17px);
+}
+
+.ex-topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 10px;
+}
+
+.ex-topline h3 {
+  min-width: 0;
+  margin: 0;
+  font-size: clamp(1rem, 1.55vw, 1.13rem);
+  letter-spacing: -.02em;
+}
+
+.dose {
+  display: inline-flex;
+  align-items: center;
+  min-height: 27px;
+  padding: 3px 9px;
+  border: 1px solid rgba(12, 112, 121, .14);
+  border-radius: 999px;
+  background: #eef6ef;
+  color: var(--teal-deep);
+  font-size: .68rem;
+  font-weight: 850;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.ex-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 8px 0 2px;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  min-height: 23px;
+  padding: 2px 7px;
+  border: 1px solid rgba(18, 51, 59, .1);
+  border-radius: 999px;
+  background: #f7f4ea;
+  color: var(--ink-soft);
+  font-size: .61rem;
+  font-weight: 750;
+  line-height: 1.25;
+}
+.tag--gear {
+  border-color: rgba(243, 191, 85, .35);
+  background: #fbf3df;
+  color: #7c5b1a;
+}
+
+.ex-detail {
+  margin-top: 11px;
+  padding-top: 10px;
+  border-top: 1px solid #eee8db;
+}
+
+.ex-detail b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--teal);
+  font-size: .61rem;
+  font-weight: 850;
+  letter-spacing: .13em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.ex-detail p {
+  margin: 0;
+  color: var(--muted);
+  font-size: .82rem;
+  line-height: 1.47;
+}
+
+.ex-detail--watch {
+  padding-left: 10px;
+  border-top: 0;
+  border-left: 3px solid var(--sun);
+}
+
+.ex-helps {
+  display: flex;
+  gap: 6px;
+  margin: 12px 0 0;
+  padding-top: 10px;
+  border-top: 1px solid #eee8db;
+  color: var(--good);
+  font-size: .72rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+.ex-helps span {
+  flex: 0 0 auto;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+/* ---------- Figuras SVG ---------- */
+
+.fig-svg { overflow: hidden; }
+.fig-svg .scene-label {
+  fill: #688b89;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 7.5px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.fig-svg .soft-line {
+  fill: none;
+  stroke: #90bfba;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  opacity: .55;
+}
+.fig-svg .floor-line {
+  stroke: #93c1bc;
+  stroke-width: 2;
+  stroke-linecap: round;
+  opacity: .7;
+}
+.fig-svg .figure-shadow { fill: rgba(8, 74, 84, .10); }
+.fig-svg .wall-panel {
+  fill: #edf1e6;
+  stroke: #cbded8;
+  stroke-width: 1.2;
+}
+.fig-svg .wall-line { stroke: #d9e6df; stroke-width: 1.5; }
+.fig-svg .mat-panel {
+  fill: #d2e8e2;
+  stroke: #a9cec6;
+  stroke-width: 1.4;
+}
+.fig-svg .mat-line { stroke: rgba(12, 112, 121, .18); stroke-width: 1.5; }
+
+.fig-svg .limb-edge {
+  fill: none;
+  stroke: #0b343d;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fig-svg .limb-fill {
+  fill: none;
+  stroke: #edc5a3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.fig-svg .arm-seg .limb-edge { stroke-width: 13.5; }
+.fig-svg .arm-seg .limb-fill { stroke-width: 10; }
+.fig-svg .leg-seg .limb-edge { stroke-width: 18; }
+.fig-svg .leg-seg .limb-fill { stroke-width: 14; }
+.fig-svg .foot-seg .limb-edge { stroke-width: 10; }
+.fig-svg .foot-seg .limb-fill { stroke-width: 7; }
+
+.fig-svg .far-line {
+  fill: none;
+  stroke: #d5a37f;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: .58;
+}
+.fig-svg .arm-seg .far-line { stroke-width: 9.5; }
+.fig-svg .leg-seg .far-line { stroke-width: 13.5; }
+.fig-svg .foot-seg .far-line { stroke-width: 6.5; }
+.fig-svg .far-side { opacity: .9; }
+
+.fig-svg .torso-edge,
+.fig-svg .neck-edge {
+  fill: none;
+  stroke: #0b343d;
+  stroke-linecap: round;
+}
+.fig-svg .torso-suit,
+.fig-svg .neck-fill {
+  fill: none;
+  stroke: #123b45;
+  stroke-linecap: round;
+}
+.fig-svg .torso-edge { stroke-width: 36; }
+.fig-svg .torso-suit { stroke-width: 31; }
+.fig-svg .neck-edge { stroke-width: 17; }
+.fig-svg .neck-fill { stroke-width: 13; stroke: #edc5a3; }
+.fig-svg .torso-shine {
+  fill: none;
+  stroke: rgba(255, 255, 255, .18);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.fig-svg .shorts-line {
+  fill: none;
+  stroke: #123b45;
+  stroke-linecap: round;
+  stroke-width: 23;
+}
+.fig-svg .shorts-seg.far .shorts-line { stroke: #2f5e65; opacity: .52; }
+
+.fig-svg .head-skin {
+  fill: #edc5a3;
+  stroke: #0b343d;
+  stroke-width: 2.2;
+}
+.fig-svg .head-hair { fill: #12333b; }
+.fig-svg .head-ear { fill: #e2b996; stroke: #0b343d; stroke-width: 1.4; }
+
+.fig-svg .joint {
+  fill: #fffdf7;
+  stroke: #0b343d;
+  stroke-width: 1.6;
+}
+
+.fig-svg .focus-halo {
+  fill: none;
+  stroke: #e65e3f;
+  stroke-linecap: round;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.fig-svg .arm-seg .focus-halo { stroke-width: 22; }
+.fig-svg .leg-seg .focus-halo { stroke-width: 27; }
+.fig-svg .foot-seg .focus-halo { stroke-width: 16; }
+.fig-svg .torso .focus-halo { stroke-width: 46; }
+.fig-svg .is-focus .focus-halo { opacity: .25; }
+.fig-svg .is-focus .limb-edge { stroke: #a83b26; }
+.fig-svg .is-focus .far-line { stroke: #c66b4e; opacity: .82; }
+.fig-svg .is-focus .shorts-line { stroke: #164e58; }
+.fig-svg .is-focus .joint,
+.fig-svg .joint.is-focus { fill: var(--hot); stroke: #fff8f1; }
+.fig-svg .shorts-seg.is-focus .shorts-line { stroke: #164e58; }
+.fig-svg .torso.is-focus .focus-halo { opacity: .18; }
+
+.fig-svg .guide-line {
+  fill: none;
+  stroke: #d9613f;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 5 7;
+  opacity: .62;
+}
+.fig-svg .guide-arrow { fill: #d9613f; opacity: .7; }
+.fig-svg .guide-fill { fill: rgba(230, 94, 63, .10); }
+.fig-svg .band-line {
+  fill: none;
+  stroke: #e0a63a;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  opacity: .95;
+}
+.fig-svg .band-anchor {
+  fill: var(--sun);
+  stroke: #8a611c;
+  stroke-width: 1.4;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fig-svg .guide-line { animation: dashMove 3.2s linear infinite; }
+}
+@keyframes dashMove { to { stroke-dashoffset: -48; } }
+
+/* ---------- Temporizador ---------- */
+
+.timer[hidden] { display: none !important; }
+
+.timer {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+  background: rgba(6, 32, 37, .82);
+  -webkit-backdrop-filter: blur(7px);
+  backdrop-filter: blur(7px);
+}
+
+.timer-panel {
+  width: min(610px, 100%);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  padding: clamp(17px, 3.5vw, 28px);
+  border: 1px solid rgba(255, 253, 247, .12);
+  border-radius: clamp(22px, 4vw, 30px);
+  background:
+    radial-gradient(circle at 92% -6%, rgba(243, 191, 85, .2), transparent 17rem),
+    radial-gradient(circle at 0% 108%, rgba(155, 217, 205, .12), transparent 18rem),
+    #0a434b;
+  color: #fffdf7;
+  box-shadow: 0 30px 90px rgba(0, 0, 0, .35);
+  overscroll-behavior: contain;
+}
+
+.timer-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.timer-routine {
+  display: block;
+  color: var(--sun);
+  font-size: .63rem;
+  font-weight: 850;
+  letter-spacing: .14em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+
+.timer-total {
+  display: block;
+  margin-top: 3px;
+  color: rgba(255, 253, 247, .58);
+  font-size: .72rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-close {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+  margin: -4px -4px 0 0;
+  border: 1px solid rgba(255, 253, 247, .18);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .06);
+  color: #fffdf7;
+}
+.timer-close:hover { background: rgba(255, 255, 255, .14); }
+.timer-close svg { width: 19px; height: 19px; }
+
+.timer-phase-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: clamp(10px, 2.4vw, 18px);
+}
+
+.timer-phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(243, 191, 85, .15);
+  color: var(--sun);
+  font-size: .63rem;
+  font-weight: 850;
+  letter-spacing: .1em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.timer-phase::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.timer[data-phase="rest"] .timer-phase { background: rgba(155, 217, 205, .13); color: var(--mint); }
+.timer[data-phase="done"] .timer-phase { background: rgba(155, 217, 205, .16); color: #c6f0e6; }
+
+.timer-step {
+  color: rgba(255, 253, 247, .58);
+  font-size: .67rem;
+  font-weight: 700;
+  letter-spacing: .05em;
+  font-variant-numeric: tabular-nums;
+  text-transform: uppercase;
+}
+
+.timer-count {
+  margin: clamp(1px, 1vw, 8px) 0 -4px;
+  color: var(--sun);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(4.8rem, 23vw, 9rem);
+  font-weight: 500;
+  line-height: .98;
+  letter-spacing: -.055em;
+  font-variant-numeric: tabular-nums;
+  transition: color .2s ease;
+}
+.timer[data-phase="rest"] .timer-count { color: var(--mint); }
+.timer[data-phase="done"] .timer-count { color: #c6f0e6; }
+
+.timer-name {
+  margin: 0 0 5px;
+  color: #fffdf7;
+  font-size: clamp(1.45rem, 5.6vw, 2.3rem);
+  line-height: 1.08;
+  letter-spacing: -.03em;
+}
+
+.timer-cue {
+  max-width: 46ch;
+  margin: 0 0 14px;
+  color: rgba(255, 253, 247, .72);
+  font-size: clamp(.84rem, 2.2vw, .96rem);
+  line-height: 1.5;
+}
+
+.timer-progress {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, .13);
+}
+.timer-fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--sun);
+  transition: width .25s linear;
+}
+.timer[data-phase="rest"] .timer-fill { background: var(--mint); }
+
+.timer-dots {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.timer-dot {
+  flex: 1 1 0;
+  min-width: 13px;
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 253, 247, .15);
+  transition: background .2s ease;
+}
+.timer-dot.is-done { background: rgba(243, 191, 85, .48); }
+.timer-dot.is-now { background: var(--sun); }
+
+.timer-next {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 3px 9px;
+  margin-top: 14px;
+  padding: 10px 12px;
+  border: 1px solid rgba(255, 253, 247, .12);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .055);
+}
+.timer-next-label {
+  color: rgba(255, 253, 247, .55);
+  font-size: .58rem;
+  font-weight: 850;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.timer-next-name {
+  color: #fffdf7;
+  font-size: .86rem;
+  font-weight: 800;
+}
+.timer-next-dose {
+  margin-left: auto;
+  color: var(--sun);
+  font-size: .68rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+.timer-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+
+.btn-timer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1 1 90px;
+  min-height: 48px;
+  padding: 0 12px;
+  border: 1px solid rgba(255, 253, 247, .24);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+  color: #fffdf7;
+  font-size: .8rem;
+  font-weight: 800;
+  transition: background .16s ease, border-color .16s ease;
+}
+.btn-timer:hover { background: rgba(255, 255, 255, .13); }
+.btn-timer--primary {
+  border-color: var(--sun);
+  background: var(--sun);
+  color: #1a2e31;
+}
+.btn-timer--primary:hover { background: #ffd67a; }
+
+.timer-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 253, 247, .1);
+}
+
+.timer-safety {
+  margin: 0;
+  color: rgba(255, 253, 247, .48);
+  font-size: .66rem;
+  line-height: 1.4;
+}
+.timer-safety strong { color: rgba(255, 253, 247, .75); }
+
+.timer .sound-toggle {
+  min-height: 44px;
+  border-color: rgba(255, 253, 247, .16);
+  font-size: .68rem;
+}
+
+.timer-controls[hidden],
+.timer-next[hidden],
+.timer-done-actions[hidden] { display: none !important; }
+.timer-done-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 14px;
+}
+.timer-done-actions .btn-timer { flex: 1 1 120px; }
+
+/* ---------- Cierre y pie ---------- */
+
+.closing { padding: clamp(38px, 6vw, 76px) 0 0; }
+
+.closing-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: clamp(21px, 3.4vw, 31px) clamp(19px, 3.4vw, 34px);
+  border: 1px solid rgba(18, 51, 59, .12);
+  border-radius: var(--radius-md);
+  background:
+    linear-gradient(110deg, rgba(155, 217, 205, .17), transparent 58%),
+    var(--card);
+}
+
+.closing-card .eyebrow { margin-bottom: 8px; font-size: .66rem; }
+
+.closing-card h2 {
+  max-width: 17ch;
+  margin-bottom: 0;
+  font-size: clamp(1.55rem, 3.1vw, 2.3rem);
+}
+
+.closing-copy {
+  max-width: 58ch;
+  margin: 7px 0 0;
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid rgba(18, 51, 59, .2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: .82rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background .18s ease, transform .18s ease;
+}
+.btn-ghost:hover { background: #fff; transform: translateY(-1px); }
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 22px;
+  padding: clamp(25px, 4vw, 42px) 0 clamp(26px, 4vw, 42px);
+  color: var(--muted);
+  font-size: .74rem;
+  line-height: 1.4;
+}
+.site-footer strong { color: var(--ink-soft); font-weight: 800; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 880px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 17px; }
+  h1 { max-width: none; font-size: clamp(3.15rem, 12.5vw, 5.2rem); }
+  .hero-aside { max-width: 60ch; }
+  .section-head { grid-template-columns: 1fr; gap: 8px; }
+  .section-lede { max-width: 62ch; }
+  .routine-head { grid-template-columns: 1fr; }
+  .routine-start { max-width: 560px; }
+}
+
+@media (max-width: 760px) {
+  .ex-grid { grid-template-columns: 1fr; }
+  .routine-jump { grid-template-columns: 1fr; }
+  .routine-jump span { margin-left: 0; }
+}
+
+@media (max-width: 560px) {
+  .brand-note { display: none; }
+  .hero { padding-top: 14px; }
+  h1 { font-size: clamp(2.95rem, 14vw, 4rem); }
+  .hero-facts li { font-size: .7rem; padding-inline: 9px; }
+  .section { padding-top: 32px; }
+  .section-head h2 { font-size: clamp(1.8rem, 8vw, 2.35rem); }
+  .safety { grid-template-columns: 36px minmax(0, 1fr); gap: 10px; padding: 14px; }
+  .safety-icon { width: 34px; height: 34px; }
+  .safety p { font-size: .82rem; }
+  .routine-title h2 { font-size: clamp(1.85rem, 8vw, 2.4rem); }
+  .routine-start { padding: 15px; }
+  .start-actions { align-items: stretch; }
+  .btn-play { flex: 1 1 100%; }
+  .sound-toggle { flex: 1 1 auto; }
+  .ex-body { padding: 14px; }
+  .timer { padding: 0; }
+  .timer-panel {
+    width: 100%;
+    min-height: 100dvh;
+    max-height: 100dvh;
+    border: 0;
+    border-radius: 0;
+    padding: 16px 15px 20px;
+  }
+  .timer-count { font-size: clamp(4.7rem, 27vw, 7rem); }
+  .timer-controls .btn-timer { flex: 1 1 30%; padding-inline: 7px; font-size: .77rem; }
+  .timer-safety { max-width: 30ch; }
+}
+
+@media (max-width: 380px) {
+  .wrap { width: calc(100% - 20px); }
+  .nav-chip { min-height: 44px; padding-inline: 12px; font-size: .74rem; }
+  h1 { font-size: clamp(2.7rem, 14.5vw, 3.5rem); }
+  .hero-facts { gap: 6px; }
+  .hero-facts li { font-size: .66rem; }
+  .ex-focus-badge { font-size: .55rem; }
+  .timer-count { font-size: 22vw; }
+  .timer-name { font-size: 1.32rem; }
+  .timer-next-dose { margin-left: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+  .timer-fill { transition: none; }
+}
+
+/* ---------- Impresión / PDF ---------- */
+
+@page { size: 110mm 196mm; margin: 6mm; }
+
+@media print {
+  @page { size: 110mm 196mm; margin: 6mm; }
+
+  html, body {
+    background: #fff !important;
+    color: #12333b;
+    font-size: 9.4pt;
+    line-height: 1.4;
+    overflow: visible !important;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .wrap { width: 100%; }
+
+  .skip-link,
+  .site-nav,
+  .brand-note,
+  .routine-jump,
+  .routine-start,
+  .start-actions,
+  .sound-toggle,
+  .fig-loop,
+  .timer,
+  .btn,
+  .btn-ghost,
+  .ex-focus-badge {
+    display: none !important;
+  }
+
+  .hero { padding: 0 0 4mm; overflow: visible; }
+  .hero::after { display: none !important; }
+  .hero-grid { display: block; }
+  .brandbar { padding-bottom: 2mm; }
+  .brand { font-size: 7.5pt; }
+  .brandmark { width: 24px; height: 24px; }
+  .brandmark svg { width: 16px; height: 16px; }
+  .eyebrow { font-size: 7pt; margin-bottom: 2mm; }
+  h1 { max-width: none; font-size: 29pt; line-height: 1; }
+  .hero-aside { max-width: none; }
+  .lede { margin: 3mm 0 2mm; font-size: 9.5pt; }
+  .hero-facts { gap: 1.5mm; }
+  .hero-facts li { min-height: 0; padding: 1mm 2.2mm; font-size: 7.2pt; }
+  .hero-facts strong { font-size: 8.4pt; }
+
+  .section { padding-top: 5mm; }
+  .section-head { display: block; margin-bottom: 3mm; }
+  .section-head h2 { font-size: 18pt; max-width: none; }
+  .section-lede { max-width: none; font-size: 8.5pt; margin: 1.5mm 0 0; }
+
+  .safety {
+    padding: 3mm;
+    grid-template-columns: 8mm minmax(0, 1fr);
+    gap: 2.5mm;
+    break-inside: avoid;
+    box-shadow: none;
+    background: #fff6f1 !important;
+  }
+  .safety-icon { width: 7mm; height: 7mm; }
+  .safety-icon svg { width: 4.5mm; height: 4.5mm; }
+  .safety h2 { font-size: 10.5pt; }
+  .safety p { font-size: 7.7pt; }
+
+  .routine { padding-top: 6mm; scroll-margin-top: 0; }
+  .routine-head { display: block; margin-bottom: 3mm; }
+  .routine-title h2 { font-size: 19pt; max-width: none; margin-bottom: 1.5mm; }
+  .routine-title p { max-width: none; font-size: 8.3pt; }
+  .routine-meta { margin-top: 2mm; gap: 1.2mm; }
+  .meta-pill { min-height: 0; padding: .8mm 2mm; font-size: 6.8pt; background: #f5f2e8 !important; }
+
+  .ex-grid { display: block; }
+  .ex-card {
+    margin-bottom: 3.5mm;
+    border: 1px solid #c8d6ce;
+    border-radius: 3mm;
+    box-shadow: none;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+  .ex-media { background: #e6f2ee !important; }
+  .ex-figure .fig-svg { width: 100%; height: auto; margin-inline: auto; }
+  .ex-num {
+    width: 5.5mm;
+    height: 5.5mm;
+    font-size: 8pt;
+    top: 1.5mm;
+    left: 1.5mm;
+    background: #12333b !important;
+    color: #fffdf7 !important;
+    box-shadow: none;
+  }
+  .ex-body { padding: 2.5mm 3mm 3mm; }
+  .ex-topline h3 { font-size: 10.2pt; }
+  .dose { min-height: 0; padding: .7mm 2mm; font-size: 7pt; background: #eef6ef !important; }
+  .ex-tags { margin-top: 1.2mm; gap: 1mm; }
+  .tag { min-height: 0; padding: .5mm 1.6mm; font-size: 6.2pt; }
+  .ex-detail { margin-top: 2mm; padding-top: 1.6mm; }
+  .ex-detail b { font-size: 6.3pt; margin-bottom: .4mm; }
+  .ex-detail p { font-size: 7.6pt; line-height: 1.35; }
+  .ex-helps { margin-top: 2mm; padding-top: 1.5mm; font-size: 6.8pt; }
+
+  .closing { padding-top: 4mm; }
+  .closing-card { display: block; padding: 3mm; break-inside: avoid; }
+  .closing-card h2 { font-size: 14pt; }
+  .closing-copy { font-size: 8pt; }
+  .site-footer { padding: 4mm 0 0; font-size: 6.8pt; }
+
+  .ex-card, .safety, .closing-card, .site-footer { page-break-inside: avoid; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandbar">
+      <span class="brand">
+        <span class="brandmark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M3 14c2.4-3.7 4.5 2.3 7 0s4.7 2.6 7 0 3.5.4 4 1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="8" cy="7.5" r="2.2" fill="currentColor"/>
+          </svg>
+        </span>
+        En seco
+      </span>
+      <span class="brand-note">Dos rutinas de 15 min · casa</span>
+    </div>
+
+    <nav class="site-nav" aria-label="Páginas del sitio">
+      <div class="nav-scroll">
+        <a class="nav-chip" href="index.html">Inicio</a>
+        <a class="nav-chip" href="crol.html">Crol</a>
+        <a class="nav-chip" href="espalda.html">Espalda</a>
+        <a class="nav-chip" href="braza.html">Braza</a>
+        <a class="nav-chip" href="mariposa.html">Mariposa</a>
+        <a class="nav-chip" href="virajes.html">Virajes</a>
+        <a class="nav-chip" href="seco.html" aria-current="page">En seco</a>
+        <a class="nav-chip" href="sesiones.html">Sesiones</a>
+      </div>
+    </nav>
+
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Fuerza y movilidad · sin material</p>
+        <h1>Fuera del agua<br><em>también se nada.</em></h1>
+      </div>
+      <div class="hero-aside">
+        <p class="lede">Dos rutinas de 15 minutos para preparar los hombros, el core y la ondulación que necesitas dentro de la piscina. Solo tu cuerpo, una pared y, si quieres, una banda o una toalla.</p>
+        <ul class="hero-facts" aria-label="Resumen de las rutinas">
+          <li><strong>2</strong> rutinas</li>
+          <li><strong>15</strong> min cada una</li>
+          <li><strong>0</strong> material obligatorio</li>
+          <li><strong>12</strong> ejercicios animados</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <div class="wrap">
+    <noscript>
+      <p class="noscript-note">Activa JavaScript para ver las figuras animadas y usar el temporizador. Las rutinas escritas y sus indicaciones se leen igualmente.</p>
+    </noscript>
+
+    <section class="safety" aria-labelledby="safety-title">
+      <span class="safety-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none">
+          <path d="M12 3.5 21 20H3L12 3.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M12 9v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+          <circle cx="12" cy="17.3" r="1.25" fill="currentColor"/>
+        </svg>
+      </span>
+      <div>
+        <h2 id="safety-title">Si hay dolor, para.</h2>
+        <p><strong>El dolor no es un objetivo.</strong> Una molestia suave de estiramiento se queda corta; un pinchazo, una punzada o dolor en el hombro, la lumbar, la rodilla o el tobillo no. Para, descansa y no repitas ese movimiento ese día.</p>
+        <p>No rebotes, no entrenes con una lesión y consulta a un profesional si el dolor sigue. Estas rutinas son generales y no sustituyen una valoración médica.</p>
+      </div>
+    </section>
+
+    <nav class="routine-jump" aria-label="Ir a una rutina">
+      <a href="#rutina-1"><b>01</b> Movilidad y hombros <span>15 min</span></a>
+      <a href="#rutina-2"><b>02</b> Core y ondulación <span>15 min</span></a>
+    </nav>
+
+    <!-- ================= RUTINA 1 ================= -->
+    <section class="routine" id="rutina-1" aria-labelledby="rutina-1-title">
+      <div class="routine-head">
+        <div class="routine-title">
+          <p class="section-kicker"><span>01</span> Rutina de movilidad</p>
+          <h2 id="rutina-1-title">Movilidad<br>y <em>hombros.</em></h2>
+          <p>Despierta los hombros, el pecho, la espalda y los tobillos antes de nadar o después de un día sentado. Movimientos lentos y sin rebotes: aquí no hace falta sudar, solo llegar a los rincones que el agua te va a pedir.</p>
+          <div class="routine-meta">
+            <span class="meta-pill"><b>15:10</b> con pausas</span>
+            <span class="meta-pill"><b>6</b> ejercicios</span>
+            <span class="meta-pill">Pared · banda opcional</span>
+          </div>
+        </div>
+
+        <div class="routine-start">
+          <p class="mini-label">Rutina guiada</p>
+          <h3>Hazla conmigo</h3>
+          <p>Dentro de cada bloque, haz las series que indica la tarjeta. El temporizador incluye 15 s de preparación, 35 s entre ejercicios y 60 s de calma; verás la cuenta atrás y lo que viene después.</p>
+          <div class="start-actions">
+            <button class="btn btn-play js-start" type="button" data-routine="movilidad">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.4v13.2L19 12 8 5.4Z" fill="currentColor"/></svg>
+              Empezar rutina
+            </button>
+            <button class="sound-toggle js-sound" type="button" aria-pressed="false" aria-label="Activar o desactivar el pitido">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 9.5h3l4.5-3.7v12.4L7 14.5H4v-5Z" fill="currentColor"/>
+                <path class="sound-wave" d="M15 8.6c1.7 1.8 1.7 5 0 6.8M17.7 6c3 3.2 3 8.8 0 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+              <span class="sound-label">Pitido apagado</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex-grid">
+        <article class="ex-card">
+          <div class="ex-media">
+            <span class="ex-num">01</span>
+            <span class="ex-focus-badge">Hombros</span>
+            <div class="ex-figure" data-ex="circulos" data-num="01"></div>
+            <span class="fig-loop" aria-hidden="true">bucle ↻</span>
+          </div>
+          <div class="ex-body">
+            <div class="ex-topline">
+              <h3>Círculos de brazos</h3>
+              <span class="dose">2 × 30 s</span>
+            </div>
+            <div class="ex-tags">
+              <span class="tag">Crol</span><span class="tag">Espalda</span><span class="tag">Mariposa</span>
+            </div>
+            <div class="ex-detail">
+              <b>Cómo</b>
+              <p>De pie, brazos en cruz y palmas hacia abajo. Dibuja círculos pequeños que vayan creciendo; cambia de sentido a mitad de la serie. Mantén las costillas abajo y los hombros lejos de las orejas.</p>
+            </div>
+            <div class="ex-detail ex-detail--watch">
+              <b>Fíjate en</b>
+              <p>El círculo nace en el hombro, no en la mano. Si el cuello se tensa, haz círculos más pequeños.</p>
+            </div>
+            <p class="ex-helps"><span>Ayuda a</span> una recuperación de brazo más relajada en crol, espalda y mariposa.</p>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-media">
+            <span class="ex-num">02</span>
+            <span class="ex-focus-badge">Hombro y espalda alta</span>
+            <div class="ex-figure" data-ex="angeles" data-num="02"></div>
+            <span class="fig-loop" aria-hidden="true">bucle ↻</span>
+          </div>
+          <div class="ex-body">
+            <div class="ex-topline">
+              <h3>Ángeles en la pared</h3>
+              <span class="dose">2 × 10 reps</span>
+            </div>
+            <div class="ex-tags">
+              <span class="tag">Crol</span><span class="tag">Espalda</span><span class="tag">Mariposa</span><span class="tag tag--gear">Pared</span>
+            </div>
+            <div class="ex-detail">
+              <b>Cómo</b>
+              <p>De espaldas a la pared, con la cabeza, los omóplatos y los glúteos tocándola. Codos a 90°, dorsos de las manos en la pared. Sube los brazos todo lo que puedas sin despegarte y baja despacio.</p>
+            </div>
+            <div class="ex-detail ex-detail--watch">
+              <b>Fíjate en</b>
+              <p>No arquees la lumbar para llegar más arriba. Si los talones se despegan, separa un poco los pies.</p>
+            </div>
+            <p class="ex-helps"><span>Ayuda a</span> que el hombro aguante arriba cuando el brazo pasa por encima de la cabeza. Todos los estilos.</p>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-media">
+            <span class="ex-num">03</span>
+            <span class="ex-focus-badge">Pecho y columna</span>
+            <div class="ex-figure" data-ex="apertura" data-num="03"></div>
+            <span class="fig-loop" aria-hidden="true">bucle ↻</span>
+          </div>
+          <div class="ex-body">
+            <div class="ex-topline">
+              <h3>Apertura torácica</h3>
+              <span class="dose">2 × 8 reps</span>
+            </div>
+            <div class="ex-tags">
+              <span class="tag">Crol</span><span class="tag">Espalda</span><span class="tag">Mariposa</span>
+            </div>
+            <div class="ex-detail">
+              <b>Cómo</b>
+              <p>De pie, brazos delante a la altura del pecho. Abre los brazos hacia los lados y arriba mientras sacas el pecho y miras ligeramente al techo. Vuelve lento sin encoger los hombros.</p>
+            </div>
+            <div class="ex-detail ex-detail--watch">
+              <b>Fíjate en</b>
+              <p>El movimiento sale del pecho, no de la lumbar. Busca un estiramiento suave delante; nunca dolor.</p>
+            </div>
+            <p class="ex-helps"><span>Ayuda a</span> respirar sin perder la línea en crol y espalda, y a abrir el pecho al sacar los brazos en mariposa.</p>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-media">
+            <span class="ex-num">04</span>
+            <span class="ex-focus-badge">Dorsal</span>
+            <div class="ex-figure" data-ex="dorsal" data-num="04"></div>
+            <span class="fig-loop" aria-hidden="true">bucle ↻</span>
+          </div>
+          <div class="ex-body">
+            <div class="ex-topline">
+              <h3>Estiramiento de dorsal</h3>
+              <span class="dose">2 × 30 s por lado</span>
+            </div>
+            <div class="ex-tags">
+              <span class="tag">Crol</span><span class="tag">Mariposa</span><span class="tag">Espalda</span>
+            </div>
+            <div class="ex-detail">
+              <b>Cómo</b>
+              <p>De pie, sube el brazo derecho por encima de la cabeza y agárralo con la mano izquierda. Inclina el tronco hacia la izquierda y alarga el costado derecho. Mantén 30 s y cambia de lado.</p>
+            </div>
+            <div class="ex-detail ex-detail--watch">
+              <b>Fíjate en</b>
+              <p>Cadera estable y hombro derecho lejos de la oreja. Respira despacio; no tires del codo.</p>
+            </div>
+            <p class="ex-helps"><span>Ayuda a</span> tener más alcance en mariposa y un recobro más cómodo en crol. El dorsal es el músculo ancho de la espalda.</p>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-media">
+            <span class="ex-num">05</span>
+            <span class="ex-focus-badge">Hombro · rotadores</span>
+            <div class="ex-figure" data-ex="rotacion" data-num="05"></div>
+            <span class="fig-loop" aria-hidden="true">bucle ↻</span>
+          </div>
+          <div class="ex-body">
+            <div class="ex-topline">
+              <h3>Rotación externa con banda</h3>
+              <span class="dose">2 × 12 por lado</span>
+            </div>
+            <div class="ex-tags">
+              <span class="tag">Crol</span><span class="tag">Mariposa</span><span class="tag tag--gear">Banda o toalla · opcional</span>
+            </div>
+            <div class="ex-detail">
+              <b>Cómo</b>
+              <p>Codo pegado al costado y doblado 90°. Sujeta una banda o una toalla atada a un punto fijo; gira el antebrazo hacia fuera, como abriendo una puerta, y vuelve muy despacio. Sin banda: haz el mismo giro con la mano libre.</p>
+            </div>
+            <div class="ex-detail ex-detail--watch">
+              <b>Fíjate en</b>
+              <p>Solo se mueve el antebrazo. El codo no se separa del cuerpo y el hombro no sube.</p>
+            </div>
+            <p class="ex-helps"><span>Ayuda a</span> fortalecer los rotadores del hombro, los que frenan el brazo al recobrar en crol y mariposa.</p>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-media">
+            <span class="ex-num">06</span>
+            <span class="ex-focus-badge">Tobillo y gemelo</span>
+            <div class="ex-figure" data-ex="tobillos" data-num="06"></div>
+            <span class="fig-loop" aria-hidden="true">bucle ↻</span>
+          </div>
+          <div class="ex-body">
+            <div class="ex-topline">
+              <h3>Movilidad de tobillos (punta)</h3>
+              <span class="dose">2 × 12 por lado</span>
+            </div>
+            <div class="ex-tags">
+              <span class="tag">Todos los estilos</span><span class="tag tag--gear">Pared</span>
+            </div>
+            <div class="ex-detail">
+              <b>Cómo</b>
+              <p>De pie frente a la pared, manos apoyadas. Adelanta un pie y lleva la rodilla hacia la pared sin levantar el talón: siente el tobillo. Después sube el talón (punta) y baja. Cambia de pie.</p>
+            </div>
+            <div class="ex-detail ex-detail--watch">
+              <b>Fíjate en</b>
+              <p>La rodilla va en línea con el segundo dedo, no hacia dentro. El pie no se sale del suelo.</p>
+            </div>
+            <p class="ex-helps"><span>Ayuda a</span> patalear mejor: un tobillo con rango permite pies más sueltos y un despegue más largo.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= RUTINA 2 ================= -->
+    <section class="routine" id="rutina-2" aria-labelledby="rutina-2-title">
+      <div class="routine-head">
+        <div class="routine-title">
+          <p class="section-kicker"><span>02</span> Rutina de fuerza</p>
+          <h2 id="rutina-2-title">Core<br>y <em>ondulación.</em></h2>
+          <p>El centro del cuerpo (<em>core</em>) es lo que une brazos y piernas. Si aguanta, la patada y la ondulación tienen de dónde tirar. Trabaja con control, sin aguantar la respiración: calidad antes que cantidad.</p>
+          <div class="routine-meta">
+            <span class="meta-pill"><b>15:10</b> con pausas</span>
+            <span class="meta-pill"><b>6</b> ejercicios</span>
+            <span class="meta-pill">Pared · esterilla o toalla</span>
+          </div>
+        </div>
+
+        <div class="routine-start">
+          <p class="mini-label">Rutina guiada</p>
+          <h3>Hazla conmigo</h3>
+          <p>Dentro de cada bloque, haz las series que indica la tarjeta. El temporizador incluye 15 s de preparación, 35 s entre ejercicios y 60 s de calma; verás la cuenta atrás y lo que viene después.</p>
+          <div class="start-actions">
+            <button class="btn btn-play js-start" type="button" data-routine="core">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M8 5.4v13.2L19 12 8 5.4Z" fill="currentColor"/></svg>
+              Empezar rutina
+            </button>
+            <button class="sound-toggle js-sound" type="button" aria-pressed="false" aria-label="Activar o desactivar el pitido">
+              <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M4 9.5h3l4.5-3.7v12.4L7 14.5H4v-5Z" fill="currentColor"/>
+                <path class="sound-wave" d="M15 8.6c1.7 1.8 1.7 5 0 6.8M17.7 6c3 3.2 3 8.8 0 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+              </svg>
+              <span class="sound-label">Pitido apagado</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="ex-grid">
+        <article class="ex-card">
+          <div class="ex-media">
+            <span class="ex-num">07</span>
+            <span class="ex-focus-badge">Core</span>
+            <div class="ex-figure" data-ex="hollow" data-num="07"></div>
+            <span class="fig-loop" aria-hidden="true">bucle ↻</span>
+          </div>
+          <div class="ex-body">
+            <div class="ex-topline">
+              <h3>Plancha hollow body (flecha)</h3>
+              <span class="dose">3 × 20 s</span>
+            </div>
+            <div class="ex-tags">
+              <span class="tag">Crol</span><span class="tag">Mariposa</span><span class="tag">Virajes</span><span class="tag tag--gear">Toalla opcional</span>
+            </div>
+            <div class="ex-detail">
+              <b>Cómo</b>
+              <p>Boca arriba, brazos estirados por encima de la cabeza y piernas juntas. Presiona la lumbar contra el suelo, separa omóplatos y talones unos centímetros y mantén la forma de flecha. Respira corto.</p>
+            </div>
+            <div class="ex-detail ex-detail--watch">
+              <b>Fíjate en</b>
+              <p>Costillas abajo y cuello largo. Si la lumbar se arquea o duele, dobla un poco las rodillas o baja las piernas.</p>
+            </div>
+            <p class="ex-helps"><span>Ayuda a</span> nadar con el cuerpo en línea, sin que la cadera se hunda. Hollow body significa «cuerpo hueco»: la forma de flecha que flota.</p>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-media">
+            <span class="ex-num">08</span>
+            <span class="ex-focus-badge">Espalda alta y glúteos</span>
+            <div class="ex-figure" data-ex="superman" data-num="08"></div>
+            <span class="fig-loop" aria-hidden="true">bucle ↻</span>
+          </div>
+          <div class="ex-body">
+            <div class="ex-topline">
+              <h3>Superman</h3>
+              <span class="dose">3 × 20 s</span>
+            </div>
+            <div class="ex-tags">
+              <span class="tag">Mariposa</span><span class="tag">Crol</span><span class="tag tag--gear">Toalla opcional</span>
+            </div>
+            <div class="ex-detail">
+              <b>Cómo</b>
+              <p>Boca abajo, brazos delante y piernas estiradas. Alarga brazos y piernas y elévalos solo un poco, como si te estiraran de las dos puntas. Mira al suelo y mantén 20 s.</p>
+            </div>
+            <div class="ex-detail ex-detail--watch">
+              <b>Fíjate en</b>
+              <p>No tires del cuello ni arquees de golpe. El movimiento sale de la espalda alta y los glúteos; el cuello sigue largo.</p>
+            </div>
+            <p class="ex-helps"><span>Ayuda a</span> que la espalda sostenga la ondulación en mariposa y a mantener una posición más larga en crol.</p>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-media">
+            <span class="ex-num">09</span>
+            <span class="ex-focus-badge">Columna y cadera</span>
+            <div class="ex-figure" data-ex="ondulacion" data-num="09"></div>
+            <span class="fig-loop" aria-hidden="true">bucle ↻</span>
+          </div>
+          <div class="ex-body">
+            <div class="ex-topline">
+              <h3>Ondulación de pie contra la pared</h3>
+              <span class="dose">3 × 10 reps</span>
+            </div>
+            <div class="ex-tags">
+              <span class="tag">Mariposa</span><span class="tag">Virajes</span><span class="tag tag--gear">Pared</span>
+            </div>
+            <div class="ex-detail">
+              <b>Cómo</b>
+              <p>De pie frente a la pared, manos apoyadas y rodillas suaves. Acerca el esternón a la pared mientras llevas la cadera atrás; después invierte el movimiento. Que sea una ola continua, no un tirón.</p>
+            </div>
+            <div class="ex-detail ex-detail--watch">
+              <b>Fíjate en</b>
+              <p>Los talones no se despegan y la espalda baja no se dobla de golpe. Movimiento pequeño y controlado.</p>
+            </div>
+            <p class="ex-helps"><span>Ayuda a</span> la ondulación del delfín en mariposa y a entrar y salir del viraje con el cuerpo en ola.</p>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-media">
+            <span class="ex-num">10</span>
+            <span class="ex-focus-badge">Piernas y cadera</span>
+            <div class="ex-figure" data-ex="patada" data-num="10"></div>
+            <span class="fig-loop" aria-hidden="true">bucle ↻</span>
+          </div>
+          <div class="ex-body">
+            <div class="ex-topline">
+              <h3>Patada de crol tumbado</h3>
+              <span class="dose">3 × 30 s</span>
+            </div>
+            <div class="ex-tags">
+              <span class="tag">Crol</span><span class="tag">Espalda</span><span class="tag tag--gear">Toalla opcional</span>
+            </div>
+            <div class="ex-detail">
+              <b>Cómo</b>
+              <p>Boca abajo, brazos delante y cuerpo largo. Patalea desde la cadera con los pies estirados: una pierna sube mientras la otra baja, con rodillas casi rectas. Alterna ritmo suave y rápido.</p>
+            </div>
+            <div class="ex-detail ex-detail--watch">
+              <b>Fíjate en</b>
+              <p>El muslo se mueve, no la espalda. Los pies no se quedan rígidos ni las rodillas se doblan de más.</p>
+            </div>
+            <p class="ex-helps"><span>Ayuda a</span> la patada continua de crol y al batido de espalda, que también sale de la cadera.</p>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-media">
+            <span class="ex-num">11</span>
+            <span class="ex-focus-badge">Glúteos</span>
+            <div class="ex-figure" data-ex="puente" data-num="11"></div>
+            <span class="fig-loop" aria-hidden="true">bucle ↻</span>
+          </div>
+          <div class="ex-body">
+            <div class="ex-topline">
+              <h3>Puente de glúteo</h3>
+              <span class="dose">3 × 12 reps</span>
+            </div>
+            <div class="ex-tags">
+              <span class="tag">Todos los estilos</span><span class="tag">Virajes</span><span class="tag tag--gear">Toalla opcional</span>
+            </div>
+            <div class="ex-detail">
+              <b>Cómo</b>
+              <p>Boca arriba, rodillas dobladas y pies planos a la anchura de las caderas. Empuja con los talones, aprieta glúteos y sube la cadera hasta formar una línea con tronco y muslos. Baja sin apoyar del todo.</p>
+            </div>
+            <div class="ex-detail ex-detail--watch">
+              <b>Fíjate en</b>
+              <p>No arquees la lumbar; sube con el glúteo. Las rodillas no se juntan ni se abren de más.</p>
+            </div>
+            <p class="ex-helps"><span>Ayuda a</span> tener potencia de cadera para la patada y a empujar en la salida de los virajes.</p>
+          </div>
+        </article>
+
+        <article class="ex-card">
+          <div class="ex-media">
+            <span class="ex-num">12</span>
+            <span class="ex-focus-badge">Core</span>
+            <div class="ex-figure" data-ex="deadbug" data-num="12"></div>
+            <span class="fig-loop" aria-hidden="true">bucle ↻</span>
+          </div>
+          <div class="ex-body">
+            <div class="ex-topline">
+              <h3>Dead bug</h3>
+              <span class="dose">3 × 8 por lado</span>
+            </div>
+            <div class="ex-tags">
+              <span class="tag">Crol</span><span class="tag">Espalda</span><span class="tag">Mariposa</span><span class="tag tag--gear">Toalla opcional</span>
+            </div>
+            <div class="ex-detail">
+              <b>Cómo</b>
+              <p>Dead bug («bicho boca arriba»): boca arriba, brazos hacia el techo y rodillas a 90°. Baja un brazo hacia atrás y la pierna contraria hacia delante sin separar la lumbar. Vuelve y cambia. Lento.</p>
+            </div>
+            <div class="ex-detail ex-detail--watch">
+              <b>Fíjate en</b>
+              <p>La lumbar no se despega del suelo; si se despega, acorta el recorrido. No aguantes la respiración.</p>
+            </div>
+            <p class="ex-helps"><span>Ayuda a</span> que el tronco no gire de más en crol y espalda, y a mover brazos y piernas sin perder el centro en mariposa.</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="closing" aria-labelledby="closing-title">
+      <div class="closing-card">
+        <div>
+          <p class="eyebrow">La constancia gana</p>
+          <h2 id="closing-title">Dos veces por semana ya cambia tu nado.</h2>
+          <p class="closing-copy">Alterna una rutina después de cada sesión de piscina o hazlas en casa los días que no nades. No busques quedarte sin aire: busca moverte mejor. El temporizador de esta página repite la rutina las veces que quieras y funciona sin conexión.</p>
+        </div>
+        <a class="btn-ghost" href="sesiones.html">Ver las sesiones de piscina</a>
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer wrap">
+  <span><strong>Nadar mejor</strong> · rutinas en seco, nivel principiante.</span>
+  <span>15 min · sin material · para · si hay dolor.</span>
+</footer>
+
+<!-- Temporizador guiado -->
+<div class="timer" id="rutinaTimer" hidden>
+  <div class="timer-panel" role="dialog" aria-modal="true" aria-labelledby="timerRoutineName" aria-describedby="timerCue" tabindex="-1">
+    <div class="timer-top">
+      <div>
+        <span class="timer-routine" id="timerRoutineName">Rutina</span>
+        <span class="timer-total" id="timerTotal">Quedan 15:10</span>
+      </div>
+      <button class="timer-close" id="timerClose" type="button" aria-label="Cerrar el temporizador">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="timer-phase-row">
+      <span class="timer-phase" id="timerPhaseLabel">Preparación</span>
+      <span class="timer-step" id="timerStepLabel">Empieza en un momento</span>
+    </div>
+
+    <div class="timer-count" id="timerCount" aria-hidden="true">00:15</div>
+    <h2 class="timer-name" id="timerExercise">Prepara el espacio</h2>
+    <p class="timer-cue" id="timerCue">Coloca una esterilla o una toalla. Comprueba que tienes espacio alrededor. Empezamos.</p>
+
+    <div class="timer-progress" aria-hidden="true"><span class="timer-fill" id="timerFill"></span></div>
+    <ul class="timer-dots" id="timerDots" aria-hidden="true"></ul>
+
+    <div class="timer-next" id="timerNextBox">
+      <span class="timer-next-label" id="timerNextLabel">A continuación</span>
+      <span class="timer-next-name" id="timerNextName">Círculos de brazos</span>
+      <span class="timer-next-dose" id="timerNextDose">2 × 30 s</span>
+    </div>
+
+    <div class="timer-controls" id="timerControls">
+      <button class="btn-timer btn-timer--primary" id="timerPause" type="button">Pausa</button>
+      <button class="btn-timer" id="timerSkip" type="button">Saltar</button>
+      <button class="btn-timer" id="timerEnd" type="button">Terminar</button>
+    </div>
+
+    <div class="timer-done-actions" id="timerDoneActions" hidden>
+      <button class="btn-timer btn-timer--primary" id="timerRepeat" type="button">Repetir rutina</button>
+      <button class="btn-timer" id="timerCloseDone" type="button">Cerrar</button>
+    </div>
+
+    <div class="timer-footer">
+      <p class="timer-safety"><strong>Para si hay dolor.</strong> No fuerces el hombro, la lumbar ni la rodilla.</p>
+      <button class="sound-toggle js-sound" type="button" aria-pressed="false" aria-label="Activar o desactivar el pitido">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4 9.5h3l4.5-3.7v12.4L7 14.5H4v-5Z" fill="currentColor"/>
+          <path class="sound-wave" d="M15 8.6c1.7 1.8 1.7 5 0 6.8M17.7 6c3 3.2 3 8.8 0 12" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+        <span class="sound-label">Pitido apagado</span>
+      </button>
+    </div>
+
+    <p class="visually-hidden" id="timerStatus" role="status" aria-live="polite"></p>
+  </div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ============================================================
+     1. Pequeñas utilidades de dibujo y matemáticas
+     ============================================================ */
+
+  var TAU = Math.PI * 2;
+  var P = function (x, y) { return { x: x, y: y }; };
+  var lerp = function (a, b, t) { return { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t }; };
+  var wave = function (t) { return 0.5 - 0.5 * Math.cos(TAU * t); };
+  var clamp = function (v, min, max) { return Math.min(max, Math.max(min, v)); };
+
+  /* Sistema común de las figuras de pie:
+     cabeza 69 · hombro 94 · cadera 146 · suelo 210.
+     Piernas de 63 px (cadera-tobillo) con ángulo de rodilla > 174º. */
+  var STAND = {
+    headY: 69,
+    shoulderY: 94,
+    hipY: 146,
+    floorY: 210
+  };
+
+  function frontLegs() {
+    return {
+      near: [P(166, 146), P(170, 178), P(173, 209)],
+      far: [P(154, 146), P(150, 178), P(147, 209)]
+    };
+  }
+
+  function frontFeet() {
+    return {
+      near: [P(173, 209), P(190, 209)],
+      far: [P(147, 209), P(130, 209)]
+    };
+  }
+
+  function sideLegs() {
+    return {
+      near: [P(164, 146), P(166, 178), P(168, 209)],
+      far: [P(156, 146), P(157, 178), P(159, 209)]
+    };
+  }
+
+  function sideFeet() {
+    return {
+      near: [P(168, 209), P(185, 209)],
+      far: [P(159, 209), P(176, 209)]
+    };
+  }
+
+  /* Codo o rodilla con dos huesos de longitud fija. Evita que la pierna
+     o el brazo se estiren como un chicle al cambiar de pose. */
+  function jointChoices(a, b, first, second) {
+    var dx = b.x - a.x;
+    var dy = b.y - a.y;
+    var d = clamp(Math.hypot(dx, dy), 0.01, first + second - 0.01);
+    var along = (first * first - second * second + d * d) / (2 * d);
+    var h = Math.sqrt(Math.max(0, first * first - along * along));
+    var mx = a.x + dx * along / d;
+    var my = a.y + dy * along / d;
+    var px = -dy / d;
+    var py = dx / d;
+    return [
+      P(mx + px * h, my + py * h),
+      P(mx - px * h, my - py * h)
+    ];
+  }
+
+  function solveKnee(hip, ankle, thigh, shin) {
+    var c = jointChoices(hip, ankle, thigh, shin);
+    return c[0].y < c[1].y ? c[0] : c[1];
+  }
+
+  function solveKneeForward(hip, ankle, thigh, shin) {
+    var c = jointChoices(hip, ankle, thigh, shin);
+    return c[0].x > c[1].x ? c[0] : c[1];
+  }
+
+  function solveElbow(shoulder, wrist, upper, fore) {
+    var c = jointChoices(shoulder, wrist, upper, fore);
+    return c[0].y > c[1].y ? c[0] : c[1];
+  }
+
+  function solveElbowOut(shoulder, wrist, upper, fore, side) {
+    var c = jointChoices(shoulder, wrist, upper, fore);
+    return (c[0].x - c[1].x) * side >= 0 ? c[0] : c[1];
+  }
+
+  /* ============================================================
+     2. Poses de los 12 ejercicios
+     ============================================================ */
+
+  function poseCirculos(t) {
+    var angleNear = TAU * t;
+    var angleFar = angleNear + Math.PI;
+    var shN = P(170, 95);
+    var shF = P(150, 95);
+    function circleArm(sh, ang) {
+      var wrist = P(sh.x + Math.cos(ang) * 54, sh.y + Math.sin(ang) * 44);
+      var mid = P((sh.x + wrist.x) / 2, (sh.y + wrist.y) / 2);
+      var bend = P(Math.cos(ang + Math.PI / 2) * 5, Math.sin(ang + Math.PI / 2) * 5);
+      return [sh, P(mid.x + bend.x, mid.y + bend.y), wrist];
+    }
+    return {
+      head: { x: 160, y: 69, tilt: 0 },
+      torso: [P(160, 94), P(160, 146)],
+      arms: { near: circleArm(shN, angleNear), far: circleArm(shF, angleFar) },
+      legs: frontLegs(),
+      feet: frontFeet()
+    };
+  }
+
+  function poseAngeles(t) {
+    var s = wave(t);
+    var shN = P(170, 95);
+    var shF = P(150, 95);
+    var wN = lerp(P(215, 75), P(188, 32), s);
+    var wF = P(320 - wN.x, wN.y + 2);
+    var eN = solveElbowOut(shN, wN, 35, 37, 1);
+    var eF = solveElbowOut(shF, wF, 35, 37, -1);
+    return {
+      head: { x: 160, y: 69, tilt: 0 },
+      torso: [P(160, 94), P(160, 146)],
+      arms: {
+        near: [shN, eN, wN],
+        far: [shF, eF, wF]
+      },
+      legs: frontLegs(),
+      feet: frontFeet()
+    };
+  }
+
+  function poseApertura(t) {
+    var s = wave(t);
+    var sh = P(158 - 2 * s, 94 - 2 * s);
+    var hip = P(161, 146);
+    var shN = P(sh.x + 2, sh.y + 1);
+    var shF = P(sh.x - 2, sh.y + 2);
+    var wN = lerp(P(218, 96), P(191, 40), s);
+    var wF = P(wN.x - 5, wN.y + 4);
+    var eN = solveElbowOut(shN, wN, 33, 33, 1);
+    var eF = solveElbowOut(shF, wF, 33, 33, -1);
+    return {
+      head: { x: sh.x + 1, y: sh.y - 26, tilt: -7 * s },
+      torso: [sh, hip],
+      arms: {
+        near: [shN, eN, wN],
+        far: [shF, eF, wF]
+      },
+      legs: sideLegs(),
+      feet: sideFeet()
+    };
+  }
+
+  function poseDorsal(t) {
+    var s = wave(t);
+    var hipC = P(160, 146);
+    var sh = P(160 - 19 * s, 94 - s);
+    var shN = P(sh.x + 2, sh.y + 2);
+    var wN = lerp(P(171, 36), P(114, 49), s);
+    var eN = solveElbowOut(shN, wN, 31, 31, 1);
+    return {
+      head: { x: sh.x - 7 * s, y: sh.y - 26, tilt: 9 * s },
+      torso: [sh, hipC],
+      arms: {
+        near: [shN, eN, wN],
+        far: [
+          P(sh.x - 3, sh.y + 2),
+          P(sh.x + 25, sh.y + 30),
+          P(hipC.x + 11, hipC.y - 5)
+        ]
+      },
+      legs: frontLegs(),
+      feet: frontFeet()
+    };
+  }
+
+  function poseRotacion(t) {
+    var out = wave(t);
+    var theta = Math.PI - out * Math.PI * 0.68;
+    var elbowN = P(174, 127);
+    var wristN = P(
+      elbowN.x + Math.cos(theta) * 38,
+      elbowN.y - Math.sin(theta) * 38
+    );
+    var anchor = P(139, 150);
+    return {
+      head: { x: 160, y: 69, tilt: 0 },
+      torso: [P(160, 94), P(160, 146)],
+      arms: {
+        near: [P(168, 95), elbowN, wristN],
+        far: [P(152, 96), P(146, 128), P(147, 151)]
+      },
+      legs: frontLegs(),
+      feet: frontFeet(),
+      band: {
+        from: anchor,
+        to: wristN,
+        bend: P((anchor.x + wristN.x) / 2, Math.min(anchor.y, wristN.y) - 11)
+      }
+    };
+  }
+
+  function poseTobillos(t) {
+    var osc = Math.sin(TAU * t);
+    var k = Math.max(0, osc);
+    var punta = Math.max(0, -osc);
+    var frontHip = P(158 + 4 * k, 162 + 2 * k);
+    var frontAnkle = P(190, 209 - 9 * punta);
+    var frontKnee = solveKneeForward(frontHip, frontAnkle, 30.2, 30.2);
+    var backHip = P(150, 162);
+    var backAnkle = P(112, 209);
+    var sh = P(152 + 3 * k, 111 + 1.5 * k);
+    var shN = P(sh.x + 2, sh.y + 1);
+    var shF = P(sh.x - 2, sh.y + 2);
+    var wristN = P(220, 109);
+    var wristF = P(217, 111);
+    return {
+      head: { x: sh.x + 2, y: sh.y - 25, tilt: 4 },
+      torso: [sh, P(154 + 2 * k, 162 + 2 * k)],
+      arms: {
+        near: [shN, solveElbow(shN, wristN, 34, 34), wristN],
+        far: [shF, solveElbow(shF, wristF, 34, 34), wristF]
+      },
+      legs: {
+        near: [frontHip, frontKnee, frontAnkle],
+        far: [backHip, P(131, 185.5), backAnkle]
+      },
+      feet: {
+        near: [frontAnkle, P(206, 209)],
+        far: [backAnkle, P(128, 209)]
+      }
+    };
+  }
+
+  function poseHollow(t) {
+    var breathe = 0.5 + 0.5 * Math.sin(TAU * t);
+    var lift = 2 + 2.2 * breathe;
+    var hip = P(130, 185);
+    var sh = P(197, 179 - lift * 0.45);
+    var ankleN = P(48, 176 - lift * 1.5);
+    var ankleF = P(45, 173 - lift * 1.5);
+    return {
+      head: { x: 218, y: 172 - lift * 0.7, tilt: 0 },
+      torso: [sh, hip],
+      arms: {
+        near: [P(199, 180), P(228, 173 - lift), P(257, 166 - lift * 1.5)],
+        far: [P(195, 178), P(224, 170 - lift), P(252, 163 - lift * 1.5)]
+      },
+      legs: {
+        near: [hip, P(88, 180 - lift), ankleN],
+        far: [P(132, 182), P(84, 177 - lift), ankleF]
+      },
+      feet: {
+        near: [ankleN, P(36, 175 - lift * 1.5)],
+        far: [ankleF, P(33, 172 - lift * 1.5)]
+      }
+    };
+  }
+
+  function poseSuperman(t) {
+    var rise = wave(t);
+    var hip = P(190, 185 - rise);
+    var sh = P(126, 184 - 3 * rise);
+    var ankleN = P(272, 182 - 17 * rise);
+    var ankleF = P(266, 184 - 17 * rise);
+    return {
+      head: { x: 104, y: 180 - 4 * rise, tilt: 0 },
+      torso: [sh, hip],
+      arms: {
+        near: [P(128, 184 - 3 * rise), P(98, 194 - 11 * rise), P(68, 197 - 19 * rise)],
+        far: [P(124, 182 - 3 * rise), P(94, 192 - 11 * rise), P(64, 195 - 19 * rise)]
+      },
+      legs: {
+        near: [P(188, 185 - rise), P(232, 184 - 8 * rise), ankleN],
+        far: [P(192, 187 - rise), P(228, 186 - 8 * rise), ankleF]
+      },
+      feet: {
+        near: [ankleN, P(284, 181 - 18 * rise)],
+        far: [ankleF, P(278, 183 - 18 * rise)]
+      }
+    };
+  }
+
+  function poseOndulacion(t) {
+    var w = Math.sin(TAU * t);
+    var hip = P(185 + 2 * w, 146 - 0.8 * w);
+    var sh = P(176 + 6 * w, 94 + 0.8 * w);
+    var shoulderN = P(sh.x + 2, sh.y + 1);
+    var shoulderF = P(sh.x - 2, sh.y + 2);
+    var wristN = P(236, 104);
+    var wristF = P(233, 106);
+    var elbowN = solveElbow(shoulderN, wristN, 34, 34);
+    var elbowF = solveElbow(shoulderF, wristF, 34, 34);
+    return {
+      head: { x: sh.x + 5, y: sh.y - 26, tilt: 3 },
+      torso: [sh, hip],
+      arms: {
+        near: [shoulderN, elbowN, wristN],
+        far: [shoulderF, elbowF, wristF]
+      },
+      legs: {
+        near: [P(hip.x + 5, hip.y), P(185 + 1.5 * w, 178), P(176, 209)],
+        far: [P(hip.x - 5, hip.y), P(176 + 1.5 * w, 178), P(168, 209)]
+      },
+      feet: {
+        near: [P(176, 209), P(192, 209)],
+        far: [P(168, 209), P(184, 209)]
+      }
+    };
+  }
+
+  function posePatada(t) {
+    var a = Math.sin(TAU * t);
+    var ankleN = P(270, 181 - 9 * a);
+    var ankleF = P(264, 184 + 9 * a);
+    return {
+      head: { x: 104, y: 180, tilt: 0 },
+      torso: [P(126, 184), P(192, 185)],
+      arms: {
+        near: [P(128, 185), P(96, 188), P(64, 190)],
+        far: [P(124, 183), P(92, 186), P(60, 188)]
+      },
+      legs: {
+        near: [P(192, 185), P(232, 183 - 3 * a), ankleN],
+        far: [P(190, 187), P(228, 186 + 3 * a), ankleF]
+      },
+      feet: {
+        near: [ankleN, P(282, 180 - 10 * a)],
+        far: [ankleF, P(276, 185 + 10 * a)]
+      }
+    };
+  }
+
+  function posePuente(t) {
+    var up = wave(t);
+    var hipY = 185 - 23 * up;
+    var hipN = P(180, hipY);
+    var hipF = P(174, hipY + 2);
+    var ankleN = P(218, 202);
+    var ankleF = P(212, 203);
+    var kneeN = solveKnee(hipN, ankleN, 42, 42);
+    var kneeF = solveKnee(hipF, ankleF, 42, 42);
+    return {
+      head: { x: 101, y: 187, tilt: 0 },
+      torso: [P(120, 185), hipN],
+      arms: {
+        near: [P(122, 185), P(148, 192), P(176, 194)],
+        far: [P(124, 187), P(152, 193), P(180, 195)]
+      },
+      legs: {
+        near: [hipN, kneeN, ankleN],
+        far: [hipF, kneeF, ankleF]
+      },
+      feet: {
+        near: [ankleN, P(235, 202)],
+        far: [ankleF, P(229, 203)]
+      }
+    };
+  }
+
+  function poseDeadbug(t) {
+    var osc = Math.sin(TAU * t);
+    var eNear = Math.max(0, osc);
+    var eFar = Math.max(0, -osc);
+    var shN = P(130, 185);
+    var shF = P(116, 184);
+    var armNWrist = lerp(P(134, 120), P(65, 196), eNear);
+    var armFWrist = lerp(P(112, 119), P(51, 195), eFar);
+    var armNElbow = solveElbowOut(shN, armNWrist, 33, 33, 1);
+    var armFElbow = solveElbowOut(shF, armFWrist, 33, 33, -1);
+    var hipN = P(184, 185);
+    var hipF = P(192, 187);
+    var legNAnkle = lerp(P(243, 151), P(266, 194), eFar);
+    var legFAnkle = lerp(P(251, 153), P(272, 195), eNear);
+    var legNKnee = solveKnee(hipN, legNAnkle, 42, 42);
+    var legFKnee = solveKnee(hipF, legFAnkle, 42, 42);
+    return {
+      head: { x: 100, y: 187, tilt: 0 },
+      torso: [P(122, 185), P(188, 185)],
+      arms: {
+        near: [shN, armNElbow, armNWrist],
+        far: [shF, armFElbow, armFWrist]
+      },
+      legs: {
+        near: [hipN, legNKnee, legNAnkle],
+        far: [hipF, legFKnee, legFAnkle]
+      },
+      feet: {
+        near: [legNAnkle, P(legNAnkle.x + 12, legNAnkle.y + 1)],
+        far: [legFAnkle, P(legFAnkle.x + 12, legFAnkle.y + 1)]
+      }
+    };
+  }
+
+  /* ============================================================
+     3. Configuración visual de cada figura
+     ============================================================ */
+
+  var FIGURES = {
+    circulos: {
+      title: 'Círculos de brazos',
+      desc: 'De pie, con los brazos extendidos, dibuja círculos amplios y lentos; las articulaciones activas se ven en naranja.',
+      period: 6.6, freeze: 0.17, scene: 'floor',
+      focus: ['armNear', 'armFar'], pose: poseCirculos,
+      extra: '<ellipse class="guide-line" cx="160" cy="97" rx="58" ry="48" opacity=".32"/>'
+    },
+    angeles: {
+      title: 'Ángeles en la pared',
+      desc: 'De espaldas a la pared, los codos y las manos suben y bajan sin separarse de ella.',
+      period: 6, freeze: 0.5, scene: 'wall-back',
+      focus: ['armNear', 'armFar'], pose: poseAngeles,
+      extra: '<path class="guide-line" d="M224 84 C 234 63 220 42 202 27"/>'
+    },
+    apertura: {
+      title: 'Apertura torácica',
+      desc: 'De pie, los brazos se abren desde delante hasta arriba mientras el pecho se abre y el cuello queda largo.',
+      period: 6.4, freeze: 0.42, scene: 'floor',
+      focus: ['armNear', 'armFar', 'torso'], pose: poseApertura,
+      extra: '<path class="guide-line" d="M203 105 C 222 84 217 58 199 39"/>'
+    },
+    dorsal: {
+      title: 'Estiramiento de dorsal',
+      desc: 'Un brazo sube por encima de la cabeza y el tronco se inclina al lado contrario, alargando todo el costado.',
+      period: 7, freeze: 0.5, scene: 'floor',
+      focus: ['armNear', 'torso'], pose: poseDorsal,
+      extra: '<path class="guide-line" d="M151 146 C 133 122 127 90 129 58"/>'
+    },
+    rotacion: {
+      title: 'Rotación externa con banda',
+      desc: 'Con el codo pegado al cuerpo, el antebrazo gira hacia fuera contra una banda elástica opcional.',
+      period: 5.6, freeze: 0.55, scene: 'floor',
+      focus: ['armNear'], pose: poseRotacion,
+      extra: '<g aria-hidden="true"><circle class="band-anchor" cx="139" cy="150" r="4.5"/><path class="band-line" data-dyn-band d="M139 150 Q156 134 137 127"/><text class="scene-label" x="112" y="169">BANDA</text></g><path class="guide-line" d="M143 111 C 158 96 184 91 203 99"/>'
+    },
+    tobillos: {
+      title: 'Movilidad de tobillos',
+      desc: 'De pie ante la pared, la rodilla avanza sobre el pie y después el talón sube para trabajar la punta.',
+      period: 5.8, freeze: 0.25, scene: 'wall-lunge',
+      focus: ['legNear'], pose: poseTobillos,
+      extra: '<path class="guide-line" d="M200 190 C 212 194 213 200 203 206"/><text class="scene-label" x="197" y="221">PUNTA</text>'
+    },
+    hollow: {
+      title: 'Hollow body, forma de flecha',
+      desc: 'Boca arriba, brazos por encima de la cabeza y piernas estiradas; la lumbar queda pegada al suelo y todo el cuerpo forma una flecha.',
+      period: 6.8, freeze: 0.5, scene: 'mat', view: '0 140 320 90',
+      focus: ['torso'], pose: poseHollow,
+      extra: '<path class="guide-line" d="M146 200 C 170 201 190 200 214 199"/>'
+    },
+    superman: {
+      title: 'Superman',
+      desc: 'Boca abajo, brazos y piernas se alargan y se elevan un poco a la vez, sin tirar del cuello.',
+      period: 6.2, freeze: 0.5, scene: 'mat', view: '0 145 320 85',
+      focus: ['torso'], pose: poseSuperman,
+      extra: '<path class="guide-line" d="M130 168 C 160 155 204 156 240 168"/>'
+    },
+    ondulacion: {
+      title: 'Ondulación de pie contra la pared',
+      desc: 'Con las manos en la pared, el pecho se acerca y la cadera se aleja; después se invierte, como una ola.',
+      period: 6.6, freeze: 0.28, scene: 'wall-side',
+      focus: ['torso'], pose: poseOndulacion,
+      extra: '<path class="guide-line" d="M151 148 C 160 126 154 108 166 92"/>'
+    },
+    patada: {
+      title: 'Patada de crol tumbado',
+      desc: 'Boca abajo, las piernas baten alternativamente desde la cadera con los pies estirados.',
+      period: 1.9, freeze: 0.22, scene: 'mat', view: '0 150 320 80',
+      focus: ['legNear', 'legFar'], pose: posePatada,
+      extra: '<path class="guide-line" d="M286 171 q 9 5 0 10"/><path class="guide-line" d="M272 196 q 9 4 0 8"/>'
+    },
+    puente: {
+      title: 'Puente de glúteo',
+      desc: 'Boca arriba, los pies empujan el suelo y la cadera sube hasta alinear tronco y muslos.',
+      period: 5.2, freeze: 0.5, scene: 'mat', view: '0 135 320 95',
+      focus: ['torso', 'legNear', 'legFar'], pose: posePuente,
+      extra: '<path class="guide-line" d="M181 198 V178"/><path class="guide-arrow" d="M175 181l6-7 6 7z"/>'
+    },
+    deadbug: {
+      title: 'Dead bug',
+      desc: 'Boca arriba, un brazo y la pierna contraria se extienden y vuelven mientras la lumbar no se separa del suelo.',
+      period: 6.4, freeze: 0.27, scene: 'mat', view: '0 105 320 125',
+      focus: ['torso'], pose: poseDeadbug,
+      extra: '<path class="guide-line" d="M150 202 C 160 195 172 195 182 201"/>'
+    }
+  };
+
+  /* ============================================================
+     4. Construcción de las figuras SVG
+     ============================================================ */
+
+  function sceneMarkup(kind) {
+    var base = '<path class="soft-line" d="M20 30 C 38 23 54 37 72 30 S 108 23 126 30" opacity=".32"/>';
+    var floor = '<line class="floor-line" x1="14" y1="210" x2="306" y2="210"/><ellipse class="figure-shadow" cx="160" cy="216" rx="74" ry="5"/>';
+    var wallBack =
+      '<rect class="wall-panel" x="44" y="12" width="232" height="196" rx="10"/>' +
+      '<path class="wall-line" d="M44 70h232M44 128h232M44 181h232"/>' +
+      '<text class="scene-label" x="55" y="29">PARED</text>';
+    var wallSide =
+      '<rect class="wall-panel" x="238" y="18" width="64" height="192" rx="8"/>' +
+      '<path class="wall-line" d="M238 74h64M238 130h64M238 184h64"/>' +
+      '<text class="scene-label" x="246" y="34">PARED</text>';
+    var wallLunge =
+      '<rect class="wall-panel" x="222" y="18" width="80" height="192" rx="8"/>' +
+      '<path class="wall-line" d="M222 74h80M222 130h80M222 184h80"/>' +
+      '<text class="scene-label" x="230" y="34">PARED</text>';
+    var mat =
+      '<rect class="mat-panel" x="14" y="203" width="292" height="21" rx="10"/>' +
+      '<path class="mat-line" d="M28 210h264"/>' +
+      '<text class="scene-label" x="22" y="222">ESTERILLA</text>';
+    if (kind === 'wall-back') return base + wallBack + floor;
+    if (kind === 'wall-side') return base + floor + wallSide;
+    if (kind === 'wall-lunge') return base + floor + wallLunge;
+    if (kind === 'mat') return base + mat;
+    return base + floor;
+  }
+
+  function segMarkup(name, kind, part, far) {
+    var cls = 'seg ' + kind + '-seg' + (far ? ' far' : '');
+    if (far) {
+      return '<g class="' + cls + '" data-seg="' + name + '" data-part="' + part + '">' +
+        '<line class="focus-halo"/><line class="far-line"/></g>';
+    }
+    return '<g class="' + cls + '" data-seg="' + name + '" data-part="' + part + '">' +
+      '<line class="focus-halo"/><line class="limb-edge"/><line class="limb-fill"/></g>';
+  }
+
+  function buildFigure(container, key, index) {
+    var ex = FIGURES[key];
+    if (!ex) return null;
+
+    var farSide =
+      segMarkup('armFarUpper', 'arm', 'armFar', true) +
+      segMarkup('armFarFore', 'arm', 'armFar', true) +
+      segMarkup('legFarThigh', 'leg', 'legFar', true) +
+      segMarkup('legFarShin', 'leg', 'legFar', true) +
+      segMarkup('footFar', 'foot', 'legFar', true);
+
+    var nearSide =
+      segMarkup('legNearThigh', 'leg', 'legNear', false) +
+      segMarkup('legNearShin', 'leg', 'legNear', false) +
+      segMarkup('footNear', 'foot', 'legNear', false) +
+      '<g class="seg shorts-seg near" data-seg="shortsNear" data-part="legNear"><line class="shorts-line"/></g>' +
+      segMarkup('armNearUpper', 'arm', 'armNear', false) +
+      segMarkup('armNearFore', 'arm', 'armNear', false);
+
+    var joints = [
+      ['shoulderNear', 'armNear', 3.3], ['elbowNear', 'armNear', 3.6], ['wristNear', 'armNear', 3.1],
+      ['shoulderFar', 'armFar', 3.0], ['elbowFar', 'armFar', 3.3], ['wristFar', 'armFar', 2.9],
+      ['hipNear', 'torso', 3.7], ['kneeNear', 'legNear', 3.9], ['ankleNear', 'legNear', 3.2],
+      ['hipFar', 'torso', 3.4], ['kneeFar', 'legFar', 3.6], ['ankleFar', 'legFar', 3.0]
+    ].map(function (j) {
+      return '<circle class="joint" data-joint="' + j[0] + '" data-part="' + j[1] + '" r="' + j[2] + '"/>';
+    }).join('');
+
+    var uid = 'fig-' + key + '-' + index;
+    var svgInner =
+      '<title id="' + uid + '-t">' + ex.title + '</title>' +
+      '<desc id="' + uid + '-d">' + ex.desc + '</desc>' +
+      sceneMarkup(ex.scene) +
+      '<g class="figure">' +
+        '<g class="far-side">' + farSide + '</g>' +
+        '<g class="seg shorts-seg far" data-seg="shortsFar" data-part="legFar"><line class="shorts-line"/></g>' +
+        '<g class="torso" data-part="torso">' +
+          '<line class="focus-halo"/>' +
+          '<line class="torso-edge"/>' +
+          '<line class="torso-suit"/>' +
+        '</g>' +
+        '<line class="torso-shine"/>' +
+        '<line class="neck-edge"/><line class="neck-fill"/>' +
+        '<g class="near-side">' + nearSide + '</g>' +
+        '<g class="head-group">' +
+          '<circle class="head-skin" r="16"/>' +
+          '<path class="head-hair" d="M-16.5 -2 C -15 -15 -8 -20 0 -20 C 8 -20 15 -15 16.5 -2 C 10 -8.5 5 -10.5 0 -10.5 C -5 -10.5 -10 -8.5 -16.5 -2 Z"/>' +
+          '<circle class="head-ear" cx="-12.5" cy="3" r="3.6"/>' +
+        '</g>' +
+        '<g class="joints">' + joints + '</g>' +
+        (ex.extra || '') +
+      '</g>';
+
+    container.innerHTML =
+      '<svg class="fig-svg" viewBox="' + (ex.view || '0 0 320 230') + '" role="img" aria-labelledby="' + uid + '-t ' + uid + '-d">' +
+      svgInner + '</svg>';
+
+    var svg = container.querySelector('svg');
+    var segs = {};
+    svg.querySelectorAll('[data-seg]').forEach(function (g) {
+      segs[g.getAttribute('data-seg')] = Array.prototype.slice.call(g.querySelectorAll('line'));
+    });
+    var jointMap = {};
+    svg.querySelectorAll('[data-joint]').forEach(function (j) {
+      jointMap[j.getAttribute('data-joint')] = j;
+    });
+
+    svg.querySelectorAll('[data-part]').forEach(function (el) {
+      if (ex.focus.indexOf(el.getAttribute('data-part')) !== -1) el.classList.add('is-focus');
+    });
+
+    var cache = {
+      segs: segs,
+      joints: jointMap,
+      head: svg.querySelector('.head-group'),
+      neck: Array.prototype.slice.call(svg.querySelectorAll('.neck-edge, .neck-fill')),
+      torsoShine: svg.querySelector('.torso-shine') || null,
+      band: svg.querySelector('[data-dyn-band]')
+    };
+
+    var item = {
+      key: key, ex: ex, container: container, cache: cache, offset: index * 0.43,
+      visible: true, still: false
+    };
+    paint(item, ex.freeze);
+    return item;
+  }
+
+  function setLine(el, a, b) {
+    if (!el) return;
+    el.setAttribute('x1', a.x); el.setAttribute('y1', a.y);
+    el.setAttribute('x2', b.x); el.setAttribute('y2', b.y);
+  }
+
+  function setSeg(cache, name, a, b) {
+    var lines = cache.segs[name];
+    if (!lines) return;
+    for (var i = 0; i < lines.length; i++) setLine(lines[i], a, b);
+  }
+
+  function paint(item, t) {
+    var pose = item.ex.pose(t);
+    var c = item.cache;
+
+    setSeg(c, 'torso', pose.torso[0], pose.torso[1]);
+    setSeg(c, 'armNearUpper', pose.arms.near[0], pose.arms.near[1]);
+    setSeg(c, 'armNearFore', pose.arms.near[1], pose.arms.near[2]);
+    setSeg(c, 'armFarUpper', pose.arms.far[0], pose.arms.far[1]);
+    setSeg(c, 'armFarFore', pose.arms.far[1], pose.arms.far[2]);
+
+    setSeg(c, 'legNearThigh', pose.legs.near[0], pose.legs.near[1]);
+    setSeg(c, 'legNearShin', pose.legs.near[1], pose.legs.near[2]);
+    setSeg(c, 'legFarThigh', pose.legs.far[0], pose.legs.far[1]);
+    setSeg(c, 'legFarShin', pose.legs.far[1], pose.legs.far[2]);
+    setSeg(c, 'footNear', pose.feet.near[0], pose.feet.near[1]);
+    setSeg(c, 'footFar', pose.feet.far[0], pose.feet.far[1]);
+
+    setSeg(c, 'shortsNear', pose.legs.near[0], lerp(pose.legs.near[0], pose.legs.near[1], 0.38));
+    setSeg(c, 'shortsFar', pose.legs.far[0], lerp(pose.legs.far[0], pose.legs.far[1], 0.38));
+
+    var dx = pose.torso[1].x - pose.torso[0].x;
+    var dy = pose.torso[1].y - pose.torso[0].y;
+    var len = Math.hypot(dx, dy) || 1;
+    var ox = -dy / len * 5;
+    var oy = dx / len * 5;
+    if (c.torsoShine) {
+      var sa = lerp(pose.torso[0], pose.torso[1], 0.2);
+      var sb = lerp(pose.torso[0], pose.torso[1], 0.78);
+      setLine(c.torsoShine, P(sa.x + ox, sa.y + oy), P(sb.x + ox, sb.y + oy));
+    }
+
+    for (var i = 0; i < c.neck.length; i++) {
+      setLine(c.neck[i], PoseHead(pose), pose.torso[0]);
+    }
+
+    c.head.setAttribute('transform',
+      'translate(' + pose.head.x + ' ' + pose.head.y + ') rotate(' + (pose.head.tilt || 0) + ')');
+
+    var jp = {
+      shoulderNear: pose.arms.near[0], elbowNear: pose.arms.near[1], wristNear: pose.arms.near[2],
+      shoulderFar: pose.arms.far[0], elbowFar: pose.arms.far[1], wristFar: pose.arms.far[2],
+      hipNear: pose.legs.near[0], kneeNear: pose.legs.near[1], ankleNear: pose.legs.near[2],
+      hipFar: pose.legs.far[0], kneeFar: pose.legs.far[1], ankleFar: pose.legs.far[2]
+    };
+    Object.keys(jp).forEach(function (name) {
+      var el = c.joints[name];
+      if (!el) return;
+      el.setAttribute('cx', jp[name].x);
+      el.setAttribute('cy', jp[name].y);
+    });
+
+    if (c.band && pose.band) {
+      var b = pose.band;
+      c.band.setAttribute('d',
+        'M' + b.from.x + ' ' + b.from.y + ' Q' + b.bend.x + ' ' + b.bend.y + ' ' + b.to.x + ' ' + b.to.y);
+    }
+  }
+
+  function PoseHead(pose) { return { x: pose.head.x, y: pose.head.y }; }
+
+  /* ============================================================
+     5. Animación en bucle, reducción de movimiento e impresión
+     ============================================================ */
+
+  var figures = [];
+  var reduceMq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  var printMq = window.matchMedia ? window.matchMedia('print') : null;
+
+  document.querySelectorAll('.ex-figure[data-ex]').forEach(function (container, index) {
+    var item = buildFigure(container, container.getAttribute('data-ex'), index);
+    if (item) figures.push(item);
+  });
+
+  if ('IntersectionObserver' in window && figures.length) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        var found = figures.filter(function (f) { return f.container === entry.target; })[0];
+        if (found) found.visible = entry.isIntersecting;
+      });
+    }, { rootMargin: '120px 0px' });
+    figures.forEach(function (f) { io.observe(f.container); });
+  }
+
+  function freezeAll() {
+    figures.forEach(function (f) { paint(f, f.ex.freeze); f.still = true; });
+  }
+
+  window.addEventListener('beforeprint', freezeAll);
+  if (printMq && printMq.addEventListener) {
+    printMq.addEventListener('change', function (e) { if (e.matches) freezeAll(); });
+  }
+
+  function animate(now) {
+    var reduced = reduceMq && reduceMq.matches;
+    var printing = printMq && printMq.matches;
+    for (var i = 0; i < figures.length; i++) {
+      var f = figures[i];
+      if (reduced || printing) {
+        if (!f.still) { paint(f, f.ex.freeze); f.still = true; }
+        continue;
+      }
+      f.still = false;
+      if (!f.visible) continue;
+      var t = ((now / 1000 + f.offset) / f.ex.period) % 1;
+      paint(f, t);
+    }
+    requestAnimationFrame(animate);
+  }
+  requestAnimationFrame(animate);
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(function () { /* las figuras no dependen de fuentes externas */ });
+  }
+
+  /* ============================================================
+     6. Temporizador de las rutinas
+     ============================================================ */
+
+  var ROUTINES = {
+    movilidad: {
+      name: 'Movilidad y hombros',
+      prep: 15,
+      rest: 35,
+      cooldown: 60,
+      cooldownName: 'Respira y suelta',
+      cooldownCue: 'Respira lento por la nariz, suelta hombros y cuello. Si hay dolor, para. Bebe agua.',
+      exercises: [
+        { name: 'Círculos de brazos', dose: '2 × 30 s', secs: 90, cue: '2 series de 30 s. Círculos pequeños; cambia de sentido a mitad.' },
+        { name: 'Ángeles en la pared', dose: '2 × 10 reps', secs: 120, cue: '2 series de 10. Espalda en la pared; sube y baja sin arquear.' },
+        { name: 'Apertura torácica', dose: '2 × 8 reps', secs: 90, cue: '2 series de 8. Abre desde el pecho; cuello largo y hombros abajo.' },
+        { name: 'Estiramiento de dorsal', dose: '2 × 30 s por lado', secs: 120, cue: '30 s por lado. Inclínate al lado contrario y respira despacio.' },
+        { name: 'Rotación externa con banda', dose: '2 × 12 por lado', secs: 120, cue: '12 por lado. Codo pegado; gira solo el antebrazo. Banda opcional.' },
+        { name: 'Movilidad de tobillos', dose: '2 × 12 por lado', secs: 120, cue: '12 por lado. Rodilla sobre el pie; sube el talón y baja.' }
+      ]
+    },
+    core: {
+      name: 'Core y ondulación',
+      prep: 15,
+      rest: 35,
+      cooldown: 60,
+      cooldownName: 'Respira y suelta',
+      cooldownCue: 'Respira lento por la nariz, suelta hombros y cuello. Si hay dolor, para. Bebe agua.',
+      exercises: [
+        { name: 'Plancha hollow body', dose: '3 × 20 s', secs: 90, cue: '3 series de 20 s. Costillas abajo y lumbar pegada al suelo.' },
+        { name: 'Superman', dose: '3 × 20 s', secs: 90, cue: '3 series de 20 s. Alarga brazos y piernas; no tires del cuello.' },
+        { name: 'Ondulación de pie contra la pared', dose: '3 × 10 reps', secs: 120, cue: '3 series de 10. Una ola: esternón a la pared, cadera atrás.' },
+        { name: 'Patada de crol tumbado', dose: '3 × 30 s', secs: 120, cue: '3 series de 30 s. Patada corta desde la cadera; rodillas suaves.' },
+        { name: 'Puente de glúteo', dose: '3 × 12 reps', secs: 120, cue: '3 series de 12. Empuja con los talones y aprieta los glúteos.' },
+        { name: 'Dead bug', dose: '3 × 8 por lado', secs: 120, cue: '3 series de 8 por lado. Lumbar al suelo; alterna brazo y pierna.' }
+      ]
+    }
+  };
+
+  var PREP_CUE = 'Coloca una esterilla o una toalla. Comprueba que tienes espacio alrededor. Empezamos.';
+
+  var overlay = document.getElementById('rutinaTimer');
+  var panel = overlay.querySelector('.timer-panel');
+  var elRoutine = document.getElementById('timerRoutineName');
+  var elTotal = document.getElementById('timerTotal');
+  var elPhase = document.getElementById('timerPhaseLabel');
+  var elStep = document.getElementById('timerStepLabel');
+  var elCount = document.getElementById('timerCount');
+  var elExercise = document.getElementById('timerExercise');
+  var elCue = document.getElementById('timerCue');
+  var elFill = document.getElementById('timerFill');
+  var elDots = document.getElementById('timerDots');
+  var elNextBox = document.getElementById('timerNextBox');
+  var elNextLabel = document.getElementById('timerNextLabel');
+  var elNextName = document.getElementById('timerNextName');
+  var elNextDose = document.getElementById('timerNextDose');
+  var elControls = document.getElementById('timerControls');
+  var elDoneActions = document.getElementById('timerDoneActions');
+  var elPause = document.getElementById('timerPause');
+  var elSkip = document.getElementById('timerSkip');
+  var elEnd = document.getElementById('timerEnd');
+  var elClose = document.getElementById('timerClose');
+  var elRepeat = document.getElementById('timerRepeat');
+  var elCloseDone = document.getElementById('timerCloseDone');
+  var elStatus = document.getElementById('timerStatus');
+
+  var state = null;
+  var currentRoutineKey = 'movilidad';
+  var timerInterval = null;
+  var lastFocused = null;
+  var audioCtx = null;
+  var soundOn = false;
+  try { soundOn = localStorage.getItem('seco-pitido') === 'on'; } catch (err) { soundOn = false; }
+
+  function totalSeconds(R) {
+    var total = R.prep + R.cooldown;
+    for (var i = 0; i < R.exercises.length; i++) {
+      total += R.exercises[i].secs;
+      if (i < R.exercises.length - 1) total += R.rest;
+    }
+    return total;
+  }
+
+  function phaseDuration(R, phase, index) {
+    if (phase === 'prep') return R.prep;
+    if (phase === 'exercise') return R.exercises[index].secs;
+    if (phase === 'rest') return R.rest;
+    if (phase === 'cooldown') return R.cooldown;
+    return 0;
+  }
+
+  function formatClock(seconds) {
+    seconds = Math.max(0, Math.ceil(seconds));
+    var m = Math.floor(seconds / 60);
+    var s = seconds % 60;
+    return (m < 10 ? '0' + m : String(m)) + ':' + (s < 10 ? '0' + s : String(s));
+  }
+
+  function clockLabel(seconds) {
+    seconds = Math.max(0, Math.ceil(seconds));
+    var m = Math.floor(seconds / 60);
+    var s = seconds % 60;
+    return String(m) + ':' + (s < 10 ? '0' + s : String(s));
+  }
+
+  function elapsedFor(s) {
+    var R = ROUTINES[s.key];
+    if (s.phase === 'done') return totalSeconds(R);
+    var elapsed = R.prep;
+    var i;
+    if (s.phase === 'prep') return clamp(R.prep - s.remaining, 0, R.prep);
+    if (s.phase === 'exercise') {
+      for (i = 0; i < s.index; i++) elapsed += R.exercises[i].secs + R.rest;
+      return elapsed + (R.exercises[s.index].secs - s.remaining);
+    }
+    if (s.phase === 'rest') {
+      for (i = 0; i <= s.index; i++) elapsed += R.exercises[i].secs;
+      elapsed += s.index * R.rest;
+      return elapsed + (R.rest - s.remaining);
+    }
+    if (s.phase === 'cooldown') {
+      for (i = 0; i < R.exercises.length; i++) elapsed += R.exercises[i].secs + (i < R.exercises.length - 1 ? R.rest : 0);
+      return elapsed + (R.cooldown - s.remaining);
+    }
+    return totalSeconds(R);
+  }
+
+  function announce(text) {
+    if (elStatus) elStatus.textContent = text;
+  }
+
+  function getNext(s) {
+    var R = ROUTINES[s.key];
+    if (s.phase === 'prep') {
+      return { name: R.exercises[0].name, dose: R.exercises[0].dose, label: 'Primer ejercicio' };
+    }
+    if (s.phase === 'exercise') {
+      if (s.index < R.exercises.length - 1) {
+        return { name: R.exercises[s.index + 1].name, dose: R.exercises[s.index + 1].dose, label: 'A continuación' };
+      }
+      return { name: 'Vuelta a la calma', dose: R.cooldown + ' s', label: 'Después' };
+    }
+    if (s.phase === 'rest') {
+      return { name: R.exercises[s.index + 1].name, dose: R.exercises[s.index + 1].dose, label: 'Ahora toca' };
+    }
+    if (s.phase === 'cooldown') {
+      return { name: 'Rutina completada', dose: 'Fin', label: 'Después' };
+    }
+    return null;
+  }
+
+  function renderTimer(doAnnounce) {
+    if (!state) return;
+    var R = ROUTINES[state.key];
+    var s = state;
+    overlay.dataset.phase = s.phase;
+    elRoutine.textContent = R.name;
+    elPause.textContent = s.running ? 'Pausa' : 'Seguir';
+
+    if (s.phase === 'done') {
+      elPhase.textContent = 'Rutina completada';
+      elStep.textContent = '15 min completados';
+      elExercise.textContent = '¡Bien hecho!';
+      elCue.textContent = 'Has terminado la rutina. Bebe agua, respira y vuelve a lo tuyo. Si mañana tienes agujetas suaves, es normal.';
+      elNextBox.hidden = true;
+      elControls.hidden = true;
+      elDoneActions.hidden = false;
+      elDots.innerHTML = R.exercises.map(function () { return '<li class="timer-dot is-done"></li>'; }).join('');
+      elCount.textContent = '00:00';
+      elFill.style.width = '100%';
+      elTotal.textContent = 'Completada';
+      if (doAnnounce) announce('Rutina completada. Muy bien.');
+      return;
+    }
+
+    var label, name, cue, step, dots = '';
+    var completed = 0;
+    if (s.phase === 'prep') {
+      label = 'Preparación';
+      step = 'Empieza en un momento';
+      name = 'Prepara el espacio';
+      cue = PREP_CUE;
+    } else if (s.phase === 'exercise') {
+      label = 'Ejercicio';
+      step = (s.index + 1) + ' de ' + R.exercises.length;
+      name = R.exercises[s.index].name;
+      cue = R.exercises[s.index].cue;
+      completed = s.index;
+    } else if (s.phase === 'rest') {
+      label = 'Descanso';
+      step = 'Después del ' + (s.index + 1);
+      name = 'Descansa';
+      cue = 'Suelta los hombros y respira. Quedan ' + formatClock(s.remaining) + ' de descanso antes del siguiente.';
+      completed = s.index + 1;
+    } else {
+      label = 'Vuelta a la calma';
+      step = 'Último minuto';
+      name = R.cooldownName;
+      cue = R.cooldownCue;
+      completed = R.exercises.length;
+    }
+
+    elPhase.textContent = label;
+    elStep.textContent = step;
+    elExercise.textContent = name;
+    elCue.textContent = cue;
+    elNextBox.hidden = false;
+    elControls.hidden = false;
+    elDoneActions.hidden = true;
+
+    for (var i = 0; i < R.exercises.length; i++) {
+      var cls = 'timer-dot';
+      if (s.phase === 'exercise' && i === s.index) cls += ' is-now';
+      else if (i < completed) cls += ' is-done';
+      dots += '<li class="' + cls + '"></li>';
+    }
+    elDots.innerHTML = dots;
+
+    var next = getNext(s);
+    if (next) {
+      elNextLabel.textContent = next.label;
+      elNextName.textContent = next.name;
+      elNextDose.textContent = next.dose;
+    }
+
+    elCount.textContent = formatClock(s.remaining);
+    elTotal.textContent = 'Quedan ' + formatClock(Math.max(0, totalSeconds(R) - elapsedFor(s))) + (s.running ? '' : ' · en pausa');
+    var pct = clamp(elapsedFor(s) / totalSeconds(R) * 100, 0, 100);
+    elFill.style.width = pct + '%';
+
+    if (doAnnounce) {
+      if (s.phase === 'prep') announce('Preparación. La rutina empieza en quince segundos.');
+      else if (s.phase === 'rest') announce('Descanso. A continuación: ' + R.exercises[s.index + 1].name + '.');
+      else if (s.phase === 'cooldown') announce('Vuelta a la calma. Un minuto de respiración.');
+      else announce('Ejercicio ' + (s.index + 1) + ' de ' + R.exercises.length + ': ' + name + '.');
+    }
+  }
+
+  function renderClock() {
+    if (!state || state.phase === 'done') return;
+    var R = ROUTINES[state.key];
+    elCount.textContent = formatClock(state.remaining);
+    var elapsed = elapsedFor(state);
+    var total = totalSeconds(R);
+    elFill.style.width = clamp(elapsed / total * 100, 0, 100) + '%';
+    elTotal.textContent = 'Quedan ' + formatClock(Math.max(0, total - elapsed)) + (state.running ? '' : ' · en pausa');
+    if (state.phase === 'rest') {
+      elCue.textContent = 'Suelta los hombros y respira. Quedan ' + formatClock(state.remaining) + ' de descanso antes del siguiente.';
+    }
+  }
+
+  function beginPhase(phase, index, doAnnounce) {
+    if (!state) return;
+    var R = ROUTINES[state.key];
+    var duration = phaseDuration(R, phase, index);
+    state.phase = phase;
+    state.index = index;
+    state.remaining = duration;
+    state.running = true;
+    state.lastBeep = null;
+    state.endAt = performance.now() + duration * 1000;
+    renderTimer(doAnnounce !== false);
+    renderClock();
+  }
+
+  function finishRoutine() {
+    if (!state) return;
+    state.phase = 'done';
+    state.running = false;
+    state.remaining = 0;
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    renderTimer(true);
+    chimeDone();
+    elDoneActions.hidden = false;
+    setTimeout(function () { elRepeat.focus(); }, 40);
+  }
+
+  function advance() {
+    if (!state) return;
+    var R = ROUTINES[state.key];
+    chimeTransition();
+    if (state.phase === 'prep') {
+      beginPhase('exercise', 0);
+    } else if (state.phase === 'exercise') {
+      if (state.index >= R.exercises.length - 1) beginPhase('cooldown', 0);
+      else beginPhase('rest', state.index);
+    } else if (state.phase === 'rest') {
+      beginPhase('exercise', state.index + 1);
+    } else if (state.phase === 'cooldown') {
+      finishRoutine();
+    }
+  }
+
+  function tick() {
+    if (!state || !state.running || state.phase === 'done') return;
+    var remainingMs = state.endAt - performance.now();
+    if (remainingMs <= 0) {
+      state.remaining = 0;
+      elCount.textContent = '00:00';
+      advance();
+      return;
+    }
+    state.remaining = remainingMs / 1000;
+    renderClock();
+
+    if (soundOn) {
+      var sec = Math.ceil(state.remaining);
+      if (sec > 0 && sec <= 3 && state.lastBeep !== sec) {
+        state.lastBeep = sec;
+        tone(660, 0.075, 0, 0.045);
+      }
+    }
+  }
+
+  function openOverlay() {
+    if (overlay.hidden) lastFocused = document.activeElement;
+    overlay.hidden = false;
+    document.body.classList.add('timer-open');
+    setTimeout(function () {
+      var target = (state && state.phase === 'done') ? elRepeat : elPause;
+      if (target && target.getClientRects().length) target.focus();
+      else panel.focus();
+    }, 30);
+  }
+
+  function closeTimer() {
+    overlay.hidden = true;
+    document.body.classList.remove('timer-open');
+    if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+    if (state) state.running = false;
+    state = null;
+    if (lastFocused && typeof lastFocused.focus === 'function' && document.contains(lastFocused)) {
+      lastFocused.focus({ preventScroll: true });
+    }
+  }
+
+  function startRoutine(key) {
+    var R = ROUTINES[key];
+    if (!R) return;
+    currentRoutineKey = key;
+    if (soundOn) ensureAudio();
+    if (overlay.hidden) lastFocused = document.activeElement;
+    state = {
+      key: key,
+      phase: 'prep',
+      index: 0,
+      remaining: R.prep,
+      running: false,
+      lastBeep: null,
+      endAt: performance.now()
+    };
+    openOverlay();
+    beginPhase('prep', 0, true);
+    if (timerInterval) clearInterval(timerInterval);
+    timerInterval = setInterval(tick, 180);
+    setTimeout(function () { elPause.focus(); }, 60);
+    if (soundOn) tone(760, 0.09, 0, 0.04);
+  }
+
+  document.querySelectorAll('.js-start').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      startRoutine(btn.getAttribute('data-routine'));
+    });
+  });
+
+  elPause.addEventListener('click', function () {
+    if (!state || state.phase === 'done') return;
+    if (state.running) {
+      state.remaining = Math.max(0, (state.endAt - performance.now()) / 1000);
+      state.running = false;
+      elPause.textContent = 'Seguir';
+      announce('En pausa. Pulsa seguir cuando estés listo.');
+    } else {
+      state.endAt = performance.now() + state.remaining * 1000;
+      state.running = true;
+      elPause.textContent = 'Pausa';
+      announce('Seguimos.');
+    }
+    renderClock();
+  });
+
+  elSkip.addEventListener('click', function () {
+    if (!state || state.phase === 'done') return;
+    advance();
+  });
+
+  elEnd.addEventListener('click', closeTimer);
+  elClose.addEventListener('click', closeTimer);
+  elCloseDone.addEventListener('click', closeTimer);
+  elRepeat.addEventListener('click', function () {
+    if (currentRoutineKey) startRoutine(currentRoutineKey);
+  });
+
+  overlay.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') {
+      e.preventDefault();
+      closeTimer();
+      return;
+    }
+    if (e.key !== 'Tab') return;
+    var focusables = Array.prototype.slice.call(
+      panel.querySelectorAll('button:not([disabled]), a[href], [tabindex]:not([tabindex="-1"])')
+    ).filter(function (el) { return el.getClientRects().length > 0; });
+    if (!focusables.length) return;
+    var first = focusables[0];
+    var last = focusables[focusables.length - 1];
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first.focus();
+    }
+  });
+
+  /* ============================================================
+     7. Pitido opcional con WebAudio
+     ============================================================ */
+
+  function persistSound() {
+    try { localStorage.setItem('seco-pitido', soundOn ? 'on' : 'off'); } catch (err) {}
+  }
+
+  function syncSoundButtons() {
+    document.querySelectorAll('.js-sound').forEach(function (btn) {
+      btn.setAttribute('aria-pressed', String(soundOn));
+      var label = btn.querySelector('.sound-label');
+      if (label) label.textContent = soundOn ? 'Pitido activado' : 'Pitido apagado';
+      btn.setAttribute('aria-label', soundOn ? 'Desactivar el pitido' : 'Activar el pitido');
+    });
+  }
+
+  function ensureAudio() {
+    if (!audioCtx) {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return false;
+      try { audioCtx = new Ctx(); } catch (err) { return false; }
+    }
+    if (audioCtx.state === 'suspended') {
+      audioCtx.resume().catch(function () {});
+    }
+    return true;
+  }
+
+  function tone(freq, duration, delay, volume) {
+    if (!soundOn || !audioCtx) return;
+    try {
+      var t0 = audioCtx.currentTime + (delay || 0);
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = 'sine';
+      osc.frequency.value = freq;
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(volume || 0.04, t0 + 0.012);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(t0);
+      osc.stop(t0 + duration + 0.03);
+    } catch (err) {}
+  }
+
+  function chimeTransition() {
+    if (!soundOn) return;
+    tone(660, 0.09, 0, 0.04);
+    tone(880, 0.11, 0.12, 0.045);
+  }
+
+  function chimeDone() {
+    if (!soundOn) return;
+    tone(660, 0.12, 0, 0.045);
+    tone(880, 0.12, 0.16, 0.05);
+    tone(1046, 0.2, 0.33, 0.05);
+  }
+
+  document.querySelectorAll('.js-sound').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      soundOn = !soundOn;
+      if (soundOn) {
+        var ok = ensureAudio();
+        if (!ok) soundOn = false;
+      }
+      persistSound();
+      syncSoundButtons();
+      if (soundOn) tone(720, 0.08, 0, 0.045);
+    });
+  });
+
+  syncSoundButtons();
+
+  /* ============================================================
+     8. Estado inicial del temporizador
+     ============================================================ */
+
+  elCount.textContent = '00:15';
+  elFill.style.width = '0%';
+  if (elDots) {
+    elDots.innerHTML = '<li class="timer-dot"></li><li class="timer-dot"></li><li class="timer-dot"></li><li class="timer-dot"></li><li class="timer-dot"></li><li class="timer-dot"></li>';
+  }
+  syncSoundButtons();
+
+})();
+</script>
+</body>
+</html>

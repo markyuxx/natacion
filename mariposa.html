@@ -1,0 +1,3562 @@
+<!DOCTYPE html>
+<html lang="es" data-playing="true">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Guía visual y animada de la ondulación y la mariposa: dos patadas, keyhole, respiración baja, errores y ejercicios.">
+<title>Mariposa y ondulación · La ola que empuja</title>
+<style>
+/* ============================================================
+   MARIPOSA Y ONDULACIÓN
+   Página única, sin recursos externos. Dos visores laterales
+   (ondulación y mariposa) más una vista superior del keyhole.
+   Los ángulos y las articulaciones se interpolan con
+   requestAnimationFrame; las tiras de fases son fotogramas fijos.
+   ============================================================ */
+
+:root {
+  --paper: #f4efe4;
+  --paper-soft: #fbf7ee;
+  --card: #fffdf7;
+  --ink: #12333b;
+  --ink-soft: #355159;
+  --muted: #5e7479;
+  --line: #d8ddd4;
+  --water: #d7eef2;
+  --water-deep: #addbe2;
+  --teal: #0c7079;
+  --teal-deep: #084a54;
+  --mint: #9bd9cd;
+  --sun: #f3bf55;
+  --hot: #e65e3f;
+  --hot-deep: #a83b26;
+  --good: #0b7461;
+  --bad: #bd4c35;
+  --shadow: 0 22px 60px rgba(18, 51, 59, .10);
+  --shadow-soft: 0 10px 30px rgba(18, 51, 59, .07);
+  --radius-lg: clamp(22px, 3.5vw, 36px);
+  --radius-md: 18px;
+  --max: 1160px;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% -4%, rgba(155, 217, 205, .34), transparent 29rem),
+    radial-gradient(circle at 96% 14%, rgba(243, 191, 85, .16), transparent 24rem),
+    var(--paper);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+img, svg { display: block; max-width: 100%; }
+
+button, input { font: inherit; }
+button { cursor: pointer; }
+a { color: inherit; }
+
+h1, h2, h3, p, blockquote, figure { margin-top: 0; }
+
+h1, h2, h3 {
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  font-weight: 800;
+}
+
+p { text-wrap: pretty; }
+
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
+
+.wrap {
+  width: min(var(--max), calc(100% - 40px));
+  margin-inline: auto;
+}
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px !important;
+  height: 1px !important;
+  padding: 0 !important;
+  margin: -1px !important;
+  overflow: hidden !important;
+  clip: rect(0, 0, 0, 0) !important;
+  white-space: nowrap !important;
+  border: 0 !important;
+}
+
+.skip-link {
+  position: fixed;
+  left: 14px;
+  top: -100px;
+  z-index: 100;
+  background: var(--ink);
+  color: #fff;
+  border-radius: 0 0 12px 12px;
+  padding: 12px 18px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: top .2s ease;
+}
+.skip-link:focus { top: 0; }
+
+/* ---------- Navegación común ---------- */
+
+.topnav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(244, 239, 228, .92);
+  border-bottom: 1px solid rgba(18, 51, 59, .09);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: min(var(--max), calc(100% - 24px));
+  margin-inline: auto;
+  padding: 7px 0;
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  flex: 0 0 auto;
+  color: var(--teal-deep);
+  font-size: .68rem;
+  font-weight: 850;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.nav-brand svg { width: 23px; height: 23px; }
+
+.nav-scroller {
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  gap: 3px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+.nav-scroller::-webkit-scrollbar { display: none; }
+
+.nav-link {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 12px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: .78rem;
+  font-weight: 750;
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background .16s ease, color .16s ease;
+}
+.nav-link:hover { background: rgba(12, 112, 121, .08); }
+.nav-link[aria-current="page"] { background: var(--ink); color: var(--paper-soft); }
+
+/* ---------- Cabecera ---------- */
+
+.hero {
+  position: relative;
+  padding: clamp(20px, 3vw, 34px) 0 clamp(16px, 2.5vw, 28px);
+  overflow: hidden;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  right: -7rem;
+  top: 2rem;
+  width: clamp(15rem, 32vw, 28rem);
+  aspect-ratio: 1;
+  border: 1px solid rgba(12, 112, 121, .16);
+  border-radius: 50%;
+  box-shadow:
+    0 0 0 34px rgba(12, 112, 121, .035),
+    0 0 0 68px rgba(12, 112, 121, .025);
+  pointer-events: none;
+}
+
+.brandbar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding-bottom: clamp(16px, 3vw, 28px);
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: .76rem;
+  font-weight: 850;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.brandmark {
+  display: grid;
+  place-items: center;
+  width: 35px;
+  height: 35px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--sun);
+}
+.brandmark svg { width: 22px; height: 22px; }
+
+.brand-note {
+  color: var(--muted);
+  font-size: .76rem;
+  font-weight: 650;
+  letter-spacing: .04em;
+}
+
+.hero-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1.24fr) minmax(280px, .76fr);
+  align-items: end;
+  gap: clamp(18px, 5vw, 58px);
+}
+
+.eyebrow,
+.section-kicker,
+.mini-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 12px;
+  color: var(--teal);
+  font-size: .72rem;
+  font-weight: 850;
+  letter-spacing: .16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.eyebrow::before,
+.section-kicker::before {
+  content: "";
+  width: 26px;
+  height: 2px;
+  flex: 0 0 auto;
+  border-radius: 99px;
+  background: currentColor;
+}
+
+.eyebrow.on-dark { color: var(--sun); }
+
+h1 {
+  max-width: 10ch;
+  margin-bottom: 0;
+  color: var(--ink);
+  font-size: clamp(3.3rem, 8.8vw, 6.8rem);
+  letter-spacing: -.055em;
+}
+
+h1 em {
+  display: inline-block;
+  color: var(--teal);
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: 500;
+  letter-spacing: -.055em;
+}
+
+.hero-aside { max-width: 440px; padding-bottom: .25rem; }
+
+.lede {
+  margin-bottom: 18px;
+  color: var(--ink-soft);
+  font-size: clamp(1.02rem, 1.6vw, 1.18rem);
+  line-height: 1.55;
+}
+
+.hero-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-facts li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  min-height: 35px;
+  padding: 6px 11px;
+  border: 1px solid rgba(18, 51, 59, .13);
+  border-radius: 999px;
+  background: rgba(255, 253, 247, .62);
+  color: var(--ink-soft);
+  font-size: .76rem;
+  font-weight: 650;
+  line-height: 1.2;
+}
+.hero-facts strong { color: var(--teal-deep); font-size: .95rem; font-weight: 850; }
+
+/* ---------- Secciones ---------- */
+
+.section { padding: clamp(32px, 5.8vw, 72px) 0 0; scroll-margin-top: 74px; }
+
+.section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(270px, .7fr);
+  align-items: end;
+  gap: clamp(14px, 4vw, 54px);
+  margin-bottom: clamp(18px, 3vw, 28px);
+  break-after: avoid;
+}
+
+.section-head h2 {
+  max-width: 20ch;
+  margin-bottom: 0;
+  font-size: clamp(1.9rem, 4.4vw, 3.4rem);
+}
+
+.section-kicker { margin-bottom: 10px; }
+
+.section-kicker span {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--paper-soft);
+  font-size: .64rem;
+  letter-spacing: 0;
+}
+.section-kicker::before { display: none; }
+
+.section-lede {
+  max-width: 48ch;
+  margin-bottom: .35rem;
+  color: var(--muted);
+  font-size: clamp(.94rem, 1.25vw, 1.02rem);
+}
+
+/* ---------- Visores ---------- */
+
+.pool-card {
+  overflow: hidden;
+  border: 1px solid rgba(18, 51, 59, .12);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  break-inside: avoid;
+}
+
+.pool-stage {
+  position: relative;
+  background: var(--water);
+  isolation: isolate;
+}
+
+.side-svg { width: 100%; height: auto; }
+
+.stage-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(9px, 1.8vw, 18px);
+  pointer-events: none;
+}
+
+.hud-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 7px;
+}
+.hud-row--bottom { align-items: flex-end; }
+
+.hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 31px;
+  padding: 6px 10px;
+  border: 1px solid rgba(18, 51, 59, .12);
+  border-radius: 999px;
+  background: rgba(255, 253, 247, .88);
+  color: var(--ink);
+  box-shadow: 0 4px 15px rgba(18, 51, 59, .08);
+  font-size: clamp(.63rem, 1.2vw, .77rem);
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: .01em;
+  white-space: nowrap;
+}
+.hud-pill strong { color: var(--teal-deep); font-weight: 900; font-variant-numeric: tabular-nums; }
+
+.pulse-dot {
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--hot);
+  box-shadow: 0 0 0 4px rgba(230, 94, 63, .14);
+  animation: pulse 1.8s ease-in-out infinite;
+}
+html[data-playing="false"] .pulse-dot { animation-play-state: paused; opacity: .5; }
+
+@keyframes pulse {
+  0%, 100% { transform: scale(.75); opacity: .72; }
+  50% { transform: scale(1.12); opacity: 1; }
+}
+
+.kick-pill { gap: 9px; }
+.kick-dots { display: inline-flex; align-items: center; gap: 4px; }
+.kick-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(18, 51, 59, .2);
+  transition: transform .16s ease, background .16s ease;
+}
+.kick-dot.is-on { background: var(--hot); transform: scale(1.55); }
+
+/* ---------- Mandos ---------- */
+
+.control-deck {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px 22px;
+  padding: clamp(14px, 2.4vw, 20px) clamp(14px, 2.8vw, 26px);
+  background:
+    radial-gradient(circle at 90% 0%, rgba(155, 217, 205, .16), transparent 19rem),
+    var(--ink);
+  color: #faf5e9;
+}
+
+.control-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 13px;
+}
+
+.control-label {
+  color: rgba(255, 253, 247, .64);
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 18px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background .18s ease, color .18s ease, transform .18s ease, border-color .18s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+
+.btn-play {
+  min-width: 143px;
+  min-height: 52px;
+  gap: 9px;
+  background: var(--sun);
+  color: #1a2e31;
+  box-shadow: 0 5px 0 #b9882c;
+  font-size: .98rem;
+}
+.btn-play:hover { background: #ffd67a; }
+.btn-play:active { box-shadow: 0 2px 0 #b9882c; }
+
+.icon { width: 19px; height: 19px; flex: 0 0 auto; }
+html[data-playing="true"] .icon-play { display: none; }
+html[data-playing="false"] .icon-pause { display: none; }
+
+.speed-control { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+.segmented {
+  display: inline-flex;
+  gap: 2px;
+  padding: 4px;
+  border: 1px solid rgba(255, 253, 247, .16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .06);
+}
+
+.speed-btn {
+  min-width: 49px;
+  min-height: 44px;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 10px;
+  background: transparent;
+  color: #fffdf7;
+  font-size: .82rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  transition: background .16s ease, color .16s ease;
+}
+.speed-btn:hover { background: rgba(255, 255, 255, .12); }
+.speed-btn[aria-pressed="true"] {
+  background: var(--card);
+  color: var(--teal-deep);
+  box-shadow: 0 2px 0 rgba(0, 0, 0, .16);
+}
+
+.step-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.btn-step {
+  min-height: 46px;
+  gap: 7px;
+  padding: 0 13px;
+  border: 1px solid rgba(255, 253, 247, .25);
+  border-radius: 13px;
+  background: rgba(255, 255, 255, .065);
+  color: #fffdf7;
+  font-size: .82rem;
+  font-weight: 750;
+}
+.btn-step:hover { border-color: rgba(255, 253, 247, .5); background: rgba(255, 255, 255, .13); }
+
+/* ---------- Explicación de fase ---------- */
+
+.phase-readout {
+  display: grid;
+  grid-template-columns: minmax(74px, 92px) minmax(0, 1fr);
+  gap: clamp(16px, 3vw, 31px);
+  padding: clamp(17px, 3vw, 28px) clamp(16px, 3vw, 28px) clamp(15px, 2.5vw, 22px);
+  background:
+    linear-gradient(115deg, rgba(215, 238, 242, .22), transparent 58%),
+    var(--card);
+}
+
+.phase-count { padding-right: 18px; border-right: 1px solid var(--line); }
+
+.phase-count-label {
+  display: block;
+  color: var(--muted);
+  font-size: .63rem;
+  font-weight: 850;
+  letter-spacing: .15em;
+  text-transform: uppercase;
+}
+
+.phase-count strong {
+  display: inline-block;
+  margin: 3px 0 -3px;
+  color: var(--teal-deep);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.6rem, 5vw, 3.6rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.05em;
+  font-variant-numeric: tabular-nums;
+}
+
+.phase-count-total { color: var(--muted); font-size: .8rem; font-weight: 750; }
+.phase-content { min-width: 0; }
+
+.phase-topline {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px 14px;
+  margin-bottom: 1px;
+}
+
+.active-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 9px;
+  border: 1px solid rgba(230, 94, 63, .18);
+  border-radius: 999px;
+  background: #fff0e9;
+  color: var(--hot-deep);
+  font-size: .68rem;
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: .01em;
+}
+.active-chip::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--hot);
+}
+
+.phase-content h3 {
+  margin-bottom: 10px;
+  font-size: clamp(1.25rem, 2.3vw, 1.65rem);
+  letter-spacing: -.025em;
+}
+
+.phase-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 13px 25px;
+}
+
+.phase-point {
+  margin-bottom: 0;
+  color: var(--ink-soft);
+  font-size: clamp(.86rem, 1.2vw, .94rem);
+  line-height: 1.48;
+}
+.phase-point b {
+  display: block;
+  margin-bottom: 2px;
+  color: var(--teal);
+  font-size: .63rem;
+  font-weight: 850;
+  letter-spacing: .13em;
+  line-height: 1.35;
+  text-transform: uppercase;
+}
+.phase-point.why { padding-left: 13px; border-left: 2px solid var(--sun); }
+
+.phase-progress {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 5px;
+  margin-top: 17px;
+}
+.phase-seg { height: 4px; border-radius: 999px; background: #e4e7df; transition: background .22s ease; }
+.phase-seg.is-past { background: var(--mint); }
+.phase-seg.is-current { background: var(--hot); box-shadow: 0 0 0 3px rgba(230, 94, 63, .09); }
+
+/* ---------- Tira de fases ---------- */
+
+.strip-panel {
+  margin-top: clamp(14px, 2.2vw, 20px);
+  padding: clamp(13px, 2.2vw, 20px);
+  border: 1px solid rgba(18, 51, 59, .11);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  break-inside: avoid;
+}
+
+.strip-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 5px 14px;
+  margin-bottom: 11px;
+}
+.strip-head h3 {
+  margin: 0;
+  font-size: clamp(.95rem, 1.5vw, 1.12rem);
+  letter-spacing: -.015em;
+}
+.strip-head p { margin: 0; color: var(--muted); font-size: .76rem; }
+
+.strip-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.strip-card {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(18, 51, 59, .1);
+  border-radius: 12px;
+  background: #f7fbfa;
+  break-inside: avoid;
+}
+
+.strip-pose { overflow: hidden; background: #e2f2f4; }
+.strip-pose svg { width: 100%; height: auto; }
+
+.strip-meta { padding: 7px 9px 9px; }
+.strip-num {
+  display: block;
+  margin-bottom: 1px;
+  color: var(--teal);
+  font-size: .58rem;
+  font-weight: 900;
+  letter-spacing: .13em;
+}
+.strip-meta h4 { margin: 0 0 2px; font-size: .78rem; line-height: 1.2; letter-spacing: -.01em; }
+.strip-meta p { margin: 0; color: var(--muted); font-size: .68rem; line-height: 1.35; }
+
+/* ---------- Vista superior ---------- */
+
+.top-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+  overflow: hidden;
+  border: 1px solid rgba(18, 51, 59, .12);
+  border-radius: var(--radius-lg);
+  background: var(--card);
+  box-shadow: var(--shadow);
+  break-inside: avoid;
+}
+
+.top-visual { position: relative; min-width: 0; background: var(--water); }
+.top-svg { width: 100%; height: auto; }
+
+.top-hud {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  padding: clamp(10px, 2.2vw, 17px);
+  pointer-events: none;
+}
+.top-hud .hud-pill { font-size: clamp(.62rem, 1.3vw, .74rem); }
+
+.top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 9px 12px;
+  padding: 11px clamp(12px, 2.5vw, 18px);
+  border-top: 1px solid rgba(18, 51, 59, .1);
+  background: #eef7f5;
+}
+
+.top-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 29px;
+  color: var(--teal-deep);
+  font-size: clamp(.73rem, 1.3vw, .82rem);
+  font-weight: 760;
+  line-height: 1.3;
+}
+.status-dot {
+  width: 8px;
+  height: 8px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--teal);
+  box-shadow: 0 0 0 4px rgba(12, 112, 121, .10);
+}
+
+.btn-mini-play {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-height: 44px;
+  padding: 0 13px;
+  border: 1px solid rgba(18, 51, 59, .16);
+  border-radius: 999px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: .78rem;
+  font-weight: 800;
+  transition: background .18s ease, transform .18s ease;
+}
+.btn-mini-play:hover { background: #fff; transform: translateY(-1px); }
+.btn-mini-play .icon { width: 15px; height: 15px; }
+
+.top-copy { min-width: 0; padding: clamp(22px, 4vw, 42px); }
+.mini-label { margin-bottom: 11px; }
+.top-copy h3 {
+  max-width: 15ch;
+  margin-bottom: 11px;
+  font-size: clamp(1.5rem, 2.9vw, 2.2rem);
+}
+.top-copy > p { color: var(--muted); }
+
+.top-notes { margin: 22px 0 0; padding: 0; list-style: none; }
+.top-note {
+  display: grid;
+  grid-template-columns: 30px minmax(0, 1fr);
+  gap: 11px;
+  padding: 12px 0;
+  border-top: 1px solid var(--line);
+}
+.top-note:last-child { border-bottom: 1px solid var(--line); }
+.note-num {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid rgba(12, 112, 121, .22);
+  border-radius: 50%;
+  color: var(--teal);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: .95rem;
+}
+.top-note h4 { margin: 0 0 2px; font-size: .95rem; font-weight: 850; letter-spacing: -.01em; }
+.top-note p { margin-bottom: 0; color: var(--muted); font-size: .86rem; line-height: 1.45; }
+
+.top-tip {
+  margin: 18px 0 0;
+  padding: 12px 14px;
+  border-radius: 13px;
+  background: var(--paper);
+  color: var(--ink-soft);
+  font-size: .82rem;
+  line-height: 1.45;
+}
+.top-tip strong { color: var(--teal-deep); }
+
+/* ---------- Mal vs bien ---------- */
+
+.compare-section { padding-top: clamp(38px, 6vw, 76px); }
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(14px, 2.3vw, 24px);
+}
+
+.compare-card {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  padding: clamp(14px, 2.2vw, 20px);
+  border: 1px solid rgba(18, 51, 59, .11);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  break-inside: avoid;
+}
+
+.compare-head { display: flex; align-items: baseline; gap: 9px; margin-bottom: 12px; }
+.compare-head .compare-index { color: var(--teal); font-size: .63rem; font-weight: 850; letter-spacing: .13em; }
+.compare-head h3 { margin: 0; font-size: clamp(1.04rem, 1.7vw, 1.26rem); letter-spacing: -.02em; }
+
+.compare-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+
+.example {
+  position: relative;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  border: 1px solid rgba(18, 51, 59, .10);
+  border-radius: 14px;
+  background: #e4f3f5;
+}
+.example--bad { background: linear-gradient(145deg, rgba(189, 76, 53, .12), transparent 64%), #e5f2f3; }
+.example--good { background: linear-gradient(145deg, rgba(11, 116, 97, .12), transparent 64%), #e5f2f3; }
+.example svg { width: 100%; height: auto; }
+
+.example-badge {
+  position: absolute;
+  top: 7px;
+  left: 7px;
+  z-index: 1;
+  padding: 3px 7px;
+  border-radius: 999px;
+  font-size: .58rem;
+  font-weight: 900;
+  letter-spacing: .11em;
+  line-height: 1.25;
+  text-transform: uppercase;
+}
+.example--bad .example-badge { background: #fbe3dc; color: #923422; }
+.example--good .example-badge { background: #dcf2e9; color: #075c4d; }
+
+.compare-copy { margin: 12px 0 0; color: var(--muted); font-size: clamp(.8rem, 1.2vw, .89rem); line-height: 1.48; }
+.compare-copy strong { color: var(--ink); }
+
+/* ---------- Qué sentir ---------- */
+
+.feel-panel {
+  display: grid;
+  grid-template-columns: minmax(280px, .9fr) minmax(0, 1.1fr);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background: var(--ink);
+  color: #f9f4e8;
+  box-shadow: var(--shadow);
+  break-inside: avoid;
+}
+
+.feel-lead {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(22px, 4vw, 42px);
+  background:
+    radial-gradient(circle at 10% 10%, rgba(155, 217, 205, .18), transparent 19rem),
+    linear-gradient(150deg, #123d45, #0d2a31);
+}
+.feel-lead::after {
+  content: "";
+  position: absolute;
+  right: -4rem;
+  bottom: -7rem;
+  width: 18rem;
+  height: 18rem;
+  border: 1px solid rgba(155, 217, 205, .22);
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px rgba(155, 217, 205, .045), 0 0 0 68px rgba(155, 217, 205, .025);
+}
+.feel-lead .section-kicker { color: var(--sun); }
+.feel-lead .section-kicker span { background: var(--sun); color: var(--ink); }
+.feel-lead blockquote {
+  max-width: 12ch;
+  margin: 18px 0 16px;
+  color: #fffaf0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.65rem, 3.2vw, 2.65rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.14;
+  letter-spacing: -.035em;
+}
+.feel-lead p { max-width: 34ch; margin-bottom: 0; color: rgba(255, 253, 247, .67); font-size: .9rem; line-height: 1.55; }
+
+.feel-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-content: stretch;
+  gap: 1px;
+  background: rgba(255, 255, 255, .085);
+}
+.cue { min-width: 0; padding: clamp(16px, 2.5vw, 24px); background: var(--ink); break-inside: avoid; }
+.cue:nth-child(odd) { background: #143840; }
+.cue-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 9px;
+  color: var(--sun);
+  font-size: .63rem;
+  font-weight: 850;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+.cue-kicker::after { content: ""; width: 16px; height: 1px; background: rgba(243, 191, 85, .6); }
+.cue h3 { margin-bottom: 5px; color: #fffaf0; font-size: clamp(.98rem, 1.5vw, 1.08rem); letter-spacing: -.015em; }
+.cue p { margin-bottom: 0; color: rgba(255, 253, 247, .66); font-size: .8rem; line-height: 1.48; }
+
+/* ---------- Ejercicios ---------- */
+
+.drill-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(13px, 2vw, 21px);
+}
+
+.drill-card {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid rgba(18, 51, 59, .11);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  box-shadow: var(--shadow-soft);
+  break-inside: avoid;
+}
+
+.drill-media {
+  position: relative;
+  overflow: hidden;
+  background: #e3f2f4;
+  border-bottom: 1px solid rgba(18, 51, 59, .08);
+}
+.drill-media svg { width: 100%; height: auto; }
+
+.drill-num, .strip-overlay-num {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--card);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: .9rem;
+  box-shadow: 0 3px 10px rgba(18, 51, 59, .16);
+}
+
+.drill-chip {
+  position: absolute;
+  top: 10px;
+  right: 9px;
+  z-index: 1;
+  max-width: calc(100% - 53px);
+  padding: 3px 8px;
+  overflow: hidden;
+  border: 1px solid rgba(18, 51, 59, .09);
+  border-radius: 999px;
+  background: rgba(255, 253, 247, .9);
+  color: var(--teal-deep);
+  font-size: .58rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.drill-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: clamp(13px, 2vw, 17px);
+}
+.drill-body h3 { margin-bottom: 8px; font-size: clamp(1rem, 1.55vw, 1.13rem); letter-spacing: -.02em; }
+.drill-body p { margin-bottom: 5px; color: var(--muted); font-size: .82rem; line-height: 1.45; }
+.drill-body p:last-child { margin-bottom: 0; }
+.drill-body b { color: var(--ink); font-weight: 850; }
+
+/* ---------- Phelps y cierre ---------- */
+
+.phelps-panel {
+  display: grid;
+  grid-template-columns: minmax(260px, .78fr) minmax(0, 1.22fr);
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at 0% 0%, rgba(243, 191, 85, .2), transparent 24rem),
+    var(--teal-deep);
+  color: #fffaf0;
+  box-shadow: var(--shadow);
+  break-inside: avoid;
+}
+.phelps-lead { padding: clamp(23px, 4vw, 40px); }
+.phelps-lead .section-kicker { color: var(--sun); }
+.phelps-lead .section-kicker span { background: var(--sun); color: var(--ink); }
+.phelps-lead h2 { margin-bottom: 12px; font-size: clamp(1.8rem, 3.4vw, 2.7rem); }
+.phelps-lead p { max-width: 32ch; margin-bottom: 0; color: rgba(255, 253, 247, .7); font-size: .9rem; }
+.phelps-points { display: grid; align-content: stretch; gap: 1px; background: rgba(255, 255, 255, .12); }
+.phelps-point {
+  min-width: 0;
+  padding: clamp(16px, 2.5vw, 24px);
+  background: #0b4c55;
+  break-inside: avoid;
+}
+.phelps-point:nth-child(2) { background: #0d535c; }
+.phelps-point:nth-child(3) { background: #105a62; }
+.phelps-point span { display: block; margin-bottom: 4px; color: var(--sun); font-size: .62rem; font-weight: 850; letter-spacing: .13em; text-transform: uppercase; }
+.phelps-point h3 { margin-bottom: 5px; color: #fffaf0; font-size: clamp(1rem, 1.5vw, 1.12rem); }
+.phelps-point p { margin-bottom: 0; color: rgba(255, 253, 247, .72); font-size: .82rem; line-height: 1.48; }
+
+.closing { padding: clamp(34px, 5vw, 62px) 0 0; }
+.closing-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 32px;
+  padding: clamp(21px, 3.4vw, 31px) clamp(19px, 3.4vw, 34px);
+  border: 1px solid rgba(18, 51, 59, .12);
+  border-radius: var(--radius-md);
+  background: linear-gradient(110deg, rgba(155, 217, 205, .17), transparent 58%), var(--card);
+  break-inside: avoid;
+}
+.closing-card .eyebrow { margin-bottom: 8px; font-size: .66rem; }
+.closing-card h2 { max-width: 17ch; margin-bottom: 0; font-size: clamp(1.55rem, 3.1vw, 2.3rem); }
+.closing-copy { max-width: 58ch; color: var(--muted); font-size: .9rem; }
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 46px;
+  padding: 0 18px;
+  border: 1px solid rgba(18, 51, 59, .2);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: .82rem;
+  font-weight: 800;
+  text-decoration: none;
+  transition: background .18s ease, transform .18s ease;
+}
+.btn-ghost:hover { background: #fff; transform: translateY(-1px); }
+
+.site-footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px 22px;
+  padding: clamp(25px, 4vw, 42px) 0 clamp(26px, 4vw, 42px);
+  color: var(--muted);
+  font-size: .74rem;
+  line-height: 1.4;
+}
+.site-footer strong { color: var(--ink-soft); font-weight: 800; }
+
+/* ---------- Dibujo de los visores ---------- */
+
+.surface-line, .fly-surface { fill: none; stroke: #73b9c3; stroke-width: 2.4; opacity: .85; }
+.surface-highlight { fill: none; stroke: rgba(255, 255, 255, .7); stroke-width: 2; }
+.caustic { fill: none; stroke: rgba(133, 198, 206, .52); stroke-width: 2; }
+.lane-line { fill: none; stroke: rgba(96, 167, 177, .42); stroke-width: 1.5; stroke-dasharray: 3 11; }
+.pool-bottom { fill: none; stroke: rgba(12, 112, 121, .16); stroke-width: 3; }
+
+.dol-svg .scene-torso, .fly-svg .scene-torso { fill: none; stroke: #123b45; stroke-width: 62; stroke-linecap: round; stroke-linejoin: round; transition: stroke .18s ease; }
+.dol-svg .scene-torso-suit, .fly-svg .scene-torso-suit { fill: none; stroke: #1a5761; stroke-width: 36; stroke-linecap: round; opacity: .5; }
+.dol-svg .scene-shine, .fly-svg .scene-shine { fill: none; stroke: rgba(155, 217, 205, .42); stroke-width: 3; stroke-linecap: round; }
+
+.dol-svg .neck-line, .fly-svg .neck-line {
+  fill: none;
+  stroke: #123b45;
+  stroke-width: 27;
+  stroke-linecap: round;
+}
+
+.dol-svg .near-limb, .fly-svg .near-limb {
+  fill: none;
+  stroke: #0d6772;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke .18s ease, filter .18s ease;
+}
+.dol-svg .far-limb, .fly-svg .far-limb { fill: none; stroke: #548b91; stroke-linecap: round; stroke-linejoin: round; opacity: .45; }
+.dol-svg .near-leg-limb, .fly-svg .near-leg-limb {
+  fill: none;
+  stroke: #154c56;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke .18s ease, filter .18s ease;
+}
+.dol-svg .far-leg-limb, .fly-svg .far-leg-limb { fill: none; stroke: #497d84; stroke-linecap: round; stroke-linejoin: round; opacity: .42; }
+.dol-svg .foot-line, .fly-svg .foot-line { fill: none; stroke-linecap: round; }
+
+.dol-svg .joint, .fly-svg .joint {
+  fill: #fff7e9;
+  stroke: #123b45;
+  stroke-width: 3;
+  transition: fill .18s ease, stroke .18s ease;
+}
+.dol-svg .far-joint, .fly-svg .far-joint { fill: rgba(255, 247, 233, .62); stroke: #548b91; opacity: .6; }
+.dol-svg .hip-joint, .fly-svg .hip-joint { fill: #edc5a3; stroke: #0b343d; stroke-width: 3; }
+
+.head-skin { fill: #edc5a3; stroke: #0b343d; stroke-width: 3; }
+.head-cap { fill: #0c7079; }
+.head-shine { fill: rgba(255, 255, 255, .22); }
+.goggle-strap { fill: none; stroke: #0b343d; stroke-width: 4; stroke-linecap: round; }
+.goggle-lens { fill: #dff8fa; stroke: #0b343d; stroke-width: 2.5; }
+.head-detail { fill: none; stroke: #754530; stroke-width: 2; stroke-linecap: round; }
+.ear { fill: #e1b794; stroke: #0b343d; stroke-width: 2; }
+
+.dol-svg .is-active, .fly-svg .is-active {
+  stroke: var(--hot) !important;
+  filter: drop-shadow(0 0 6px rgba(230, 94, 63, .4));
+}
+.dol-svg circle.is-active, .fly-svg circle.is-active {
+  fill: var(--hot);
+  stroke: #fff5e7;
+  filter: drop-shadow(0 0 6px rgba(230, 94, 63, .45));
+}
+
+.wave-glow { fill: none; stroke: rgba(230, 94, 63, .18); stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+.wave-line { fill: none; stroke: var(--hot); stroke-width: 4.5; stroke-dasharray: 10 8; stroke-linecap: round; stroke-linejoin: round; }
+.wave-dot { fill: var(--hot); stroke: #fff6e9; stroke-width: 2; }
+.wave-arrow { fill: none; stroke: var(--hot); stroke-width: 3.2; stroke-linecap: round; stroke-linejoin: round; opacity: .9; }
+.wave-label {
+  fill: var(--hot-deep);
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 19px;
+  font-weight: 850;
+  letter-spacing: .04em;
+}
+
+.scene-focus { pointer-events: none; opacity: .9; }
+.focus-ring {
+  fill: none;
+  stroke: var(--hot);
+  stroke-width: 2.4;
+  stroke-dasharray: 4 5;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: focus-spin 9s linear infinite;
+}
+.focus-core { fill: rgba(230, 94, 63, .14); stroke: none; animation: focus-breathe 2.4s ease-in-out infinite; }
+@keyframes focus-spin { to { transform: rotate(360deg); } }
+@keyframes focus-breathe { 0%, 100% { opacity: .26; } 50% { opacity: .6; } }
+html[data-playing="false"] .focus-ring,
+html[data-playing="false"] .focus-core { animation-play-state: paused; }
+
+.bubble { fill: none; stroke: rgba(255, 255, 255, .72); stroke-width: 1.5; }
+.bubble-soft { fill: rgba(255, 255, 255, .4); stroke: rgba(93, 164, 174, .32); stroke-width: 1; }
+.bubble-rise { animation: bubble-rise 6s ease-in infinite; transform-box: fill-box; }
+@keyframes bubble-rise {
+  0% { transform: translateY(8px); opacity: 0; }
+  18% { opacity: .75; }
+  100% { transform: translateY(-52px); opacity: 0; }
+}
+
+.kick-fx { opacity: 0; transition: opacity .2s ease; }
+.kick-fx.is-on { opacity: 1; }
+.kick-fx .kick-stroke { fill: none; stroke: rgba(255, 255, 255, .82); stroke-width: 3; stroke-linecap: round; }
+.kick-fx .kick-drop { fill: rgba(255, 255, 255, .7); }
+
+.fly-air { fill: none; stroke: rgba(255, 255, 255, .66); stroke-width: 2; stroke-linecap: round; }
+.splash-fleck { fill: rgba(255, 255, 255, .65); }
+
+.top-svg .pool-ripple { fill: none; stroke: rgba(93, 164, 174, .4); stroke-width: 2; }
+.top-svg .centerline { fill: none; stroke: rgba(18, 51, 59, .2); stroke-width: 1.5; stroke-dasharray: 4 8; }
+.top-svg .top-body { fill: #123b45; }
+.top-svg .top-suit { fill: #1a5761; opacity: .55; }
+.top-svg .top-shoulder { fill: none; stroke: #0d6772; stroke-width: 22; stroke-linecap: round; }
+.top-svg .top-head { fill: #edc5a3; stroke: #0b343d; stroke-width: 3; }
+.top-svg .top-cap { fill: #0c7079; }
+.top-svg .top-lens { fill: #dff8fa; stroke: #0b343d; stroke-width: 2; }
+.top-svg .top-arm { fill: none; stroke: #0d6772; stroke-width: 13; stroke-linecap: round; stroke-linejoin: round; }
+.top-svg .top-leg { fill: none; stroke: #154c56; stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; }
+.top-svg .top-joint { fill: #fff7e9; stroke: #123b45; stroke-width: 2.5; }
+.top-svg .hand-path { fill: none; stroke: rgba(230, 94, 63, .38); stroke-width: 2; stroke-dasharray: 4 6; stroke-linecap: round; }
+.top-svg .hand-marker { fill: var(--hot); stroke: #fff6e9; stroke-width: 2; }
+.top-svg .hourglass { fill: rgba(243, 191, 85, .1); stroke: rgba(168, 59, 38, .4); stroke-width: 1.8; stroke-dasharray: 5 5; }
+.top-label {
+  fill: #28535b;
+  font-family: ui-sans-serif, system-ui, sans-serif;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: .01em;
+}
+.top-label.hot { fill: var(--hot-deep); }
+.top-small { font-size: 14px; font-weight: 650; fill: #466b70; }
+
+/* ---------- Miniaturas estáticas y ejercicios ---------- */
+
+.mini-svg { width: 100%; height: auto; }
+.mini-svg .m-water { fill: rgba(199, 234, 239, .55); }
+.mini-svg .m-surface { fill: none; stroke: #73b9c3; stroke-width: 2; }
+.mini-svg .m-torso { fill: none; stroke: #174d57; stroke-width: 16; stroke-linecap: round; stroke-linejoin: round; }
+.mini-svg .m-torso-suit { fill: none; stroke: #1a5761; stroke-width: 8; stroke-linecap: round; opacity: .5; }
+.mini-svg .m-limb { fill: none; stroke: #0d6772; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; }
+.mini-svg .m-leg { fill: none; stroke: #154c56; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
+.mini-svg .m-far { opacity: .42; }
+.mini-svg .m-bad { stroke: var(--bad); }
+.mini-svg .m-good { stroke: var(--good); }
+.mini-svg .m-head { fill: #edc5a3; stroke: #183f48; stroke-width: 2.4; }
+.mini-svg .m-cap { fill: #0c7079; }
+.mini-svg .m-lens { fill: #dff8fa; stroke: #183f48; stroke-width: 1.6; }
+.mini-svg .m-joint { fill: #fff7e9; stroke: #183f48; stroke-width: 2; }
+.mini-svg .m-wave { fill: none; stroke: var(--hot); stroke-width: 2.6; stroke-dasharray: 5 4; stroke-linecap: round; }
+.mini-svg .m-ghost { fill: none; stroke: rgba(11, 116, 97, .3); stroke-width: 2; stroke-dasharray: 4 5; stroke-linecap: round; }
+.mini-svg .m-line { fill: none; stroke: rgba(18, 51, 59, .24); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.mini-svg .m-arrow { fill: none; stroke: var(--bad); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.mini-svg .m-arrow-good { stroke: var(--good); }
+.mini-svg .m-label { fill: #28535b; font-family: ui-sans-serif, system-ui, sans-serif; font-size: 9px; font-weight: 750; letter-spacing: .01em; }
+.mini-svg .m-label-bad { fill: var(--bad); font-size: 9px; font-weight: 850; }
+.mini-svg .m-label-good { fill: var(--good); font-size: 9px; font-weight: 850; }
+.mini-svg .m-fin { fill: rgba(243, 191, 85, .75); stroke: #a77828; stroke-width: 1.4; }
+.mini-svg .m-board { fill: #f3bf55; stroke: #a77828; stroke-width: 2; }
+.mini-svg .m-accent { stroke: var(--sun); }
+.mini-svg .m-bubble { fill: rgba(255, 255, 255, .7); stroke: rgba(93, 164, 174, .35); stroke-width: 1; }
+.mini-svg .m-kick { fill: none; stroke: var(--hot); stroke-width: 2.4; stroke-linecap: round; }
+.mini-svg .m-kick-tag { fill: var(--hot-deep); font-size: 8px; font-weight: 850; }
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1000px) {
+  .drill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .strip-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 880px) {
+  .hero-grid { grid-template-columns: 1fr; gap: 16px; }
+  h1 { max-width: none; font-size: clamp(3.2rem, 12.5vw, 5.1rem); }
+  .hero-aside { max-width: 58ch; }
+  .eyebrow { margin-bottom: 9px; }
+  .section-head { grid-template-columns: 1fr; gap: 8px; }
+  .section-lede { max-width: 62ch; }
+  .top-panel { grid-template-columns: 1fr; }
+  .top-copy { padding: clamp(19px, 4vw, 34px); }
+  .top-copy h3 { max-width: 18ch; }
+  .feel-panel { grid-template-columns: 1fr; }
+  .feel-lead blockquote { max-width: 15ch; }
+  .phelps-panel { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 720px) {
+  .nav-brand span { display: none; }
+  .nav-inner { width: calc(100% - 16px); gap: 4px; }
+  .nav-brand svg { width: 26px; height: 26px; }
+  .nav-link { padding-inline: 10px; font-size: .75rem; }
+  .control-deck { align-items: stretch; }
+  .control-group { width: 100%; justify-content: space-between; }
+  .control-group.transport { align-items: center; }
+  .btn-play { flex: 1 1 130px; }
+  .speed-control { flex: 1 1 185px; justify-content: space-between; }
+  .segmented { flex: 1 1 auto; justify-content: space-between; }
+  .speed-btn { flex: 1 1 0; }
+  .control-group.stepper { align-items: center; }
+  .step-actions { flex: 1 1 220px; }
+  .btn-step { flex: 1 1 0; }
+  .phase-readout { grid-template-columns: 1fr; gap: 12px; }
+  .phase-count {
+    display: flex;
+    align-items: baseline;
+    gap: 7px;
+    padding: 0 0 8px;
+    border-right: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .phase-count strong { margin: 0; font-size: 2.3rem; }
+  .phase-count-label { font-size: .6rem; }
+  .phase-count-total { font-size: .74rem; }
+  .phase-content h3 { margin-bottom: 8px; }
+  .phase-progress { margin-top: 13px; }
+  .compare-grid { grid-template-columns: 1fr; }
+  .top-bar { justify-content: space-between; }
+  .strip-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Móvil: recorta el ancho muerto del visor lateral y gana altura de escena.
+   El viewBox y el aspect-ratio los calcula el JS a partir del bbox real
+   del nadador (con 8 % de aire); en escritorio no se aplica nada de esto. */
+@media (max-width: 600px) {
+  .pool-stage.is-side-zoom {
+    aspect-ratio: var(--zoom-aspect, 1.65);
+    overflow: hidden;
+  }
+  .pool-stage.is-side-zoom > .side-svg {
+    width: 100%;
+    height: 100%;
+  }
+  .pool-stage.is-side-zoom .stage-hud {
+    padding: 10px 11px;
+  }
+  .pool-stage.is-side-zoom .hud-pill {
+    max-width: 100%;
+    white-space: normal;
+  }
+}
+
+@media (max-width: 560px) {
+  .wrap { width: calc(100% - 24px); }
+  .brand-note { display: none; }
+  .hero { padding-top: 14px; }
+  h1 { font-size: clamp(2.95rem, 14vw, 4rem); }
+  .hero-facts li { font-size: .7rem; padding-inline: 9px; }
+  .section { padding-top: 32px; }
+  .section-head h2 { font-size: clamp(1.8rem, 8vw, 2.35rem); }
+  .stage-hud { padding: 8px; }
+  .hud-row { gap: 5px; }
+  .hud-pill { min-height: 27px; padding: 5px 8px; font-size: .6rem; gap: 6px; }
+  .phase-grid { grid-template-columns: 1fr; gap: 10px; }
+  .phase-point.why { padding-left: 0; padding-top: 8px; border-top: 1px solid #ece5d8; border-left: 0; }
+  .phase-readout { padding: 15px 13px; }
+  .phase-topline { justify-content: flex-start; }
+  .control-deck { padding: 13px 12px 16px; gap: 13px; }
+  .control-group { gap: 8px; }
+  .control-label { font-size: .61rem; }
+  .btn-play { min-height: 48px; min-width: 0; font-size: .88rem; }
+  .speed-control { flex-basis: 100%; }
+  .segmented { flex: 1 1 auto; }
+  .btn-step { min-height: 44px; padding-inline: 9px; font-size: .75rem; }
+  .top-hud .hud-pill { font-size: .59rem; }
+  .top-status { font-size: .72rem; }
+  .btn-mini-play { font-size: .72rem; padding-inline: 11px; }
+  .top-copy { padding: 18px 14px 22px; }
+  .top-note { grid-template-columns: 26px minmax(0, 1fr); gap: 9px; }
+  .note-num { width: 25px; height: 25px; font-size: .85rem; }
+  .compare-card { padding: 12px; }
+  .compare-head { margin-bottom: 9px; }
+  .compare-copy { margin-top: 9px; }
+  .example-badge { top: 5px; left: 5px; padding: 2px 6px; font-size: .52rem; }
+  .feel-list { grid-template-columns: 1fr; }
+  .cue { padding: 15px 17px; }
+  .feel-lead { padding: 22px 19px; }
+  .drill-grid { grid-template-columns: 1fr; }
+  .drill-body h3 { font-size: 1.04rem; }
+  .strip-meta { padding: 6px 7px 8px; }
+  .strip-meta h4 { font-size: .72rem; }
+  .strip-meta p { font-size: .63rem; }
+  .closing-card { align-items: flex-start; }
+  .site-footer { font-size: .68rem; }
+}
+
+@media (max-width: 380px) {
+  .hud-pill .hide-xs { display: none; }
+  .speed-btn { min-width: 0; font-size: .76rem; }
+  .btn-step { font-size: .71rem; gap: 4px; }
+  .btn-mini-play .play-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; }
+  .btn-mini-play { width: 45px; padding: 0; }
+  .nav-link { padding-inline: 9px; font-size: .72rem; }
+  .strip-grid { grid-template-columns: 1fr; }
+  .strip-card { display: grid; grid-template-columns: 110px minmax(0, 1fr); }
+  .strip-pose { height: 100%; }
+  .strip-pose svg { height: 100%; object-fit: cover; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+
+/* ---------- Impresión / PDF ---------- */
+
+@page { size: 110mm 196mm; margin: 6mm; }
+
+@media print {
+  html, body {
+    background: #fff !important;
+    color: #12333b;
+    overflow: visible;
+    font-size: 9.5pt;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .topnav, .skip-link, .control-deck, .stage-hud, .top-hud,
+  .btn-mini-play, .top-bar, .phase-progress, .site-footer,
+  .hero-facts, .brand-note, #stepAnnounce, .strip-head p { display: none !important; }
+
+  .wrap { width: 100%; }
+  .hero { padding: 0 0 4mm; overflow: visible; }
+  .hero::after { display: none; }
+  .brandbar { padding-bottom: 2mm; }
+  h1 { max-width: none; font-size: 25pt; }
+  .hero-grid { grid-template-columns: 1fr 1fr; gap: 5mm; }
+  .hero-aside { max-width: none; }
+  .lede { margin-bottom: 0; font-size: 9pt; }
+  .section { padding-top: 5mm; }
+  .section-head { margin-bottom: 3mm; gap: 4mm; }
+  .section-head h2 { font-size: 17pt; }
+  .section-kicker { margin-bottom: 2mm; font-size: 7.5pt; }
+  .section-lede { font-size: 8.5pt; }
+
+  .pool-card, .top-panel, .compare-card, .drill-card, .strip-panel,
+  .feel-panel, .phelps-panel, .closing-card, .example, .cue, .phelps-point {
+    break-inside: avoid;
+    box-shadow: none !important;
+  }
+
+  .pool-card, .top-panel, .strip-panel, .compare-card, .drill-card,
+  .feel-panel, .phelps-panel, .closing-card { border: 1px solid #b9c8c2; }
+
+  .phase-readout { padding: 3mm; gap: 4mm; grid-template-columns: 14mm minmax(0, 1fr); }
+  .phase-count { padding-right: 2mm; }
+  .phase-count strong { font-size: 20pt; }
+  .phase-content h3 { font-size: 11pt; margin-bottom: 1.5mm; }
+  .phase-grid { gap: 2mm 5mm; }
+  .phase-point { font-size: 8pt; line-height: 1.35; }
+  .phase-point b { font-size: 6.2pt; }
+  .active-chip { font-size: 6.5pt; }
+  .side-svg, .top-svg { max-height: 92mm; width: 100%; }
+
+  .strip-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 1.5mm; }
+  .strip-meta { padding: 1.5mm; }
+  .strip-meta h4 { font-size: 7pt; }
+  .strip-meta p { font-size: 6pt; }
+  .strip-num { font-size: 5.5pt; }
+
+  .compare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm; }
+  .compare-card { padding: 3mm; }
+  .compare-pair { gap: 1.5mm; }
+  .example-badge { font-size: 5.5pt; padding: 1mm 1.5mm; }
+  .compare-copy { font-size: 7.5pt; margin-top: 2mm; }
+
+  .drill-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3mm; }
+  .drill-body { padding: 2.5mm; }
+  .drill-body h3 { font-size: 9pt; }
+  .drill-body p { font-size: 7.5pt; }
+
+  .feel-panel { grid-template-columns: 1fr 1.4fr; }
+  .feel-lead { padding: 4mm; }
+  .feel-lead blockquote { font-size: 16pt; margin: 2mm 0; }
+  .feel-lead p { font-size: 7.5pt; }
+  .cue { padding: 3mm; }
+  .cue h3 { font-size: 9pt; }
+  .cue p { font-size: 7pt; }
+
+  .phelps-panel { grid-template-columns: 1fr 1.5fr; }
+  .phelps-lead { padding: 4mm; }
+  .phelps-lead h2 { font-size: 16pt; }
+  .phelps-lead p { font-size: 8pt; }
+  .phelps-point { padding: 3mm; }
+  .phelps-point h3 { font-size: 9pt; }
+  .phelps-point p { font-size: 7.5pt; }
+
+  .closing { padding-top: 4mm; }
+  .closing-card { padding: 3mm; }
+  .closing-card h2 { font-size: 14pt; }
+  .closing-copy { font-size: 7.5pt; }
+  .btn-ghost { display: none; }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+<nav class="topnav" aria-label="Secciones del sitio">
+  <div class="nav-inner">
+    <a class="nav-brand" href="index.html" aria-label="Inicio, nadar mejor">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M3 14c2.4-3.7 4.5 2.3 7 0s4.7 2.6 7 0 3.5.4 4 1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+        <circle cx="8" cy="7.5" r="2.2" fill="currentColor"/>
+      </svg>
+      <span>Nadar mejor</span>
+    </a>
+    <div class="nav-scroller">
+      <a class="nav-link" href="index.html">Inicio</a>
+      <a class="nav-link" href="crol.html">Crol</a>
+      <a class="nav-link" href="espalda.html">Espalda</a>
+      <a class="nav-link" href="braza.html">Braza</a>
+      <a class="nav-link" href="mariposa.html" aria-current="page">Mariposa</a>
+      <a class="nav-link" href="virajes.html">Virajes</a>
+      <a class="nav-link" href="seco.html">En seco</a>
+      <a class="nav-link" href="sesiones.html">Sesiones</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="brandbar">
+      <span class="brand">
+        <span class="brandmark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none">
+            <path d="M3 14c2.4-3.7 4.5 2.3 7 0s4.7 2.6 7 0 3.5.4 4 1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="8" cy="7.5" r="2.2" fill="currentColor"/>
+          </svg>
+        </span>
+        Mariposa a la vista
+      </span>
+      <span class="brand-note">Guía visual · ondulación y mariposa</span>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">Ondulación + mariposa</p>
+        <h1>Dos patadas.<br><em>Una ola.</em></h1>
+      </div>
+      <div class="hero-aside">
+        <p class="lede">La mariposa no se nada con los brazos: se nada con una ola que nace en el pecho y termina en los pies. Primero verás esa ola sola, bajo el agua. Después, la brazada completa con sus dos patadas.</p>
+        <ul class="hero-facts" aria-label="Resumen de la guía">
+          <li><strong>2</strong> patadas por brazada</li>
+          <li><strong>1</strong> onda: pecho → pies</li>
+          <li><strong>25 m</strong> de piscina</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="contenido">
+  <section class="wrap section" id="ondulacion" aria-labelledby="ondulacion-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>01</span> La ondulación</p>
+        <h2 id="ondulacion-title">La ola nace en el pecho</h2>
+      </div>
+      <p class="section-lede">Después de cada viraje, el nadador sale en flecha y se impulsa con una ondulación (la patada de delfín): brazos pegados a las orejas, abdominales firmes y una ola que baja del esternón a la cadera y termina en un latigazo de pies. Las dos fases de la patada empujan, no solo la de bajada. Es el recurso que Michael Phelps convirtió en arma: muchos metros bajo el agua antes de sacar la cabeza.</p>
+    </div>
+
+    <div class="pool-card">
+      <div class="pool-stage">
+        <svg id="dolphinSvg" class="side-svg dol-svg" viewBox="0 0 1000 520" role="img" aria-labelledby="dolSvgTitle dolSvgDesc">
+          <title id="dolSvgTitle">Ondulación subacuática vista de lado</title>
+          <desc id="dolSvgDesc">Un nadador bajo el agua avanza hacia la izquierda con los brazos estirados por delante de la cabeza. Una línea naranja de puntos sigue la onda que nace en el pecho, pasa por la cadera y termina en los pies. Las piernas se doblan poco y los pies azotan como una aleta, primero hacia abajo y después hacia arriba.</desc>
+          <defs>
+            <linearGradient id="dolAir" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#eaf5f4"/>
+              <stop offset="1" stop-color="#d9edef"/>
+            </linearGradient>
+            <linearGradient id="dolWater" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d4edf1"/>
+              <stop offset="1" stop-color="#a9d8e0"/>
+            </linearGradient>
+            <linearGradient id="dolWall" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#9ccbd3"/>
+              <stop offset="1" stop-color="#c5e5e9"/>
+            </linearGradient>
+          </defs>
+
+          <rect width="1000" height="520" fill="url(#dolAir)"/>
+          <rect y="70" width="1000" height="450" fill="url(#dolWater)"/>
+          <rect x="0" y="70" width="74" height="450" fill="url(#dolWall)" opacity=".8"/>
+          <path d="M74 70 L74 520" fill="none" stroke="rgba(18,51,59,.18)" stroke-width="3"/>
+          <path d="M0 214 L74 214 M0 330 L74 330 M0 446 L74 446" fill="none" stroke="rgba(18,51,59,.1)" stroke-width="2"/>
+
+          <g class="caustic" opacity=".5">
+            <path d="M103 160c45-17 88 17 134 0s88 12 135-2 102 10 150-3 110 8 158-1"/>
+            <path d="M190 362c39-13 77 12 117 1s82 10 123-2 89 5 128-1"/>
+            <path d="M64 468c46-14 88 11 135 0s88 8 133-2 91 8 137-2 92 8 138-1"/>
+          </g>
+          <g class="lane-line" opacity=".8">
+            <path d="M74 410 C 280 399, 500 418, 1000 398"/>
+            <path d="M74 486 C 260 476, 500 492, 1000 472"/>
+          </g>
+          <path class="surface-line" d="M0 70 C 45 64, 88 76, 137 69 S 228 64, 276 70 S 365 77, 414 69 S 505 64, 553 70 S 645 77, 694 69 S 786 64, 834 70 S 925 77, 1000 69"/>
+          <path class="surface-highlight" d="M0 69 C 54 63, 99 74, 149 68 S 231 64, 279 69 S 365 76, 416 68 S 501 64, 554 69 S 641 76, 694 68 S 778 64, 833 69 S 922 75, 1000 68"/>
+
+          <g opacity=".75">
+            <circle class="bubble-soft" cx="235" cy="138" r="5"/>
+            <circle class="bubble-soft" cx="214" cy="118" r="3"/>
+            <circle class="bubble-soft" cx="258" cy="105" r="2.5"/>
+            <circle class="bubble-soft" cx="918" cy="384" r="4"/>
+            <circle class="bubble-soft" cx="942" cy="358" r="2.5"/>
+            <circle class="bubble-soft" cx="120" cy="350" r="3"/>
+          </g>
+
+          <g id="dolFarArm">
+            <path id="dolFarArmPath" class="far-limb" stroke-width="21" d=""/>
+            <circle id="dolFarElbow" class="far-joint" r="6" cx="0" cy="0"/>
+            <circle id="dolFarWrist" class="far-joint" r="4.5" cx="0" cy="0"/>
+          </g>
+
+          <g id="dolFarLeg">
+            <path id="dolFarLegPath" class="far-leg-limb" stroke-width="28" d=""/>
+            <path id="dolFarFootPath" class="far-leg-limb foot-line" stroke-width="12" d=""/>
+          </g>
+
+          <line id="dolNeck" class="neck-line" x1="390" y1="255" x2="430" y2="250"/>
+          <path id="dolTorso" class="scene-torso" d=""/>
+          <path id="dolTorsoShine" class="scene-shine" d=""/>
+          <path id="dolTorsoSuit" class="scene-torso-suit" d="" opacity=".28"/>
+          <circle id="dolHipJoint" class="hip-joint" cx="626" cy="252" r="15"/>
+
+          <g id="dolHead" transform="translate(322 262) rotate(-8)">
+            <circle class="head-skin" cx="0" cy="0" r="33"/>
+            <path class="head-cap" d="M-31 -8 C-30 -27, -12 -34, 8 -31 C26 -28, 33 -16, 31 -3 C12 -14, -13 -17, -31 -8 Z"/>
+            <path d="M-17 -25 C-6 -32, 8 -30, 17 -23" fill="none" stroke="rgba(255,255,255,.26)" stroke-width="3" stroke-linecap="round"/>
+            <ellipse class="ear" cx="27" cy="4" rx="6.5" ry="9.5"/>
+            <line class="goggle-strap" x1="-7" y1="-4" x2="31" y2="-5"/>
+            <rect class="goggle-lens" x="-35" y="-12" width="29" height="17" rx="8"/>
+            <circle cx="-21" cy="-3.5" r="2.8" fill="#12333b"/>
+            <path class="head-detail" d="M-32 8 Q-24 12, -15 9"/>
+            <path class="head-detail" d="M-27 1 Q-31 4, -26 7"/>
+            <path class="head-detail" d="M-20 17 Q-11 22, -1 19"/>
+          </g>
+
+          <g id="dolNearLeg">
+            <path id="dolNearLegPath" class="near-leg-limb" stroke-width="33" d=""/>
+            <path id="dolNearFootPath" class="near-leg-limb foot-line" stroke-width="14" d=""/>
+            <circle id="dolKneeJoint" class="joint" cx="752" cy="252" r="8"/>
+            <circle id="dolAnkleJoint" class="joint" cx="852" cy="260" r="5.5"/>
+          </g>
+
+          <g id="dolArmNear">
+            <path id="dolArmNearPath" class="near-limb" stroke-width="23" d=""/>
+            <circle id="dolArmNearElbow" class="joint" cx="318" cy="245" r="7"/>
+            <circle id="dolArmNearWrist" class="joint" cx="198" cy="240" r="5"/>
+            <circle id="dolArmNearShoulder" class="joint" cx="444" cy="238" r="8"/>
+          </g>
+
+          <g id="dolWave" aria-hidden="true">
+            <path id="dolWaveGlow" class="wave-glow" d=""/>
+            <path id="dolWaveLine" class="wave-line" d=""/>
+            <circle id="dolWaveDot1" class="wave-dot" cx="0" cy="0" r="5"/>
+            <circle id="dolWaveDot2" class="wave-dot" cx="0" cy="0" r="5"/>
+            <circle id="dolWaveDot3" class="wave-dot" cx="0" cy="0" r="5"/>
+          </g>
+
+          <g opacity=".9" aria-hidden="true">
+            <circle class="bubble bubble-rise" cx="291" cy="286" r="5" style="animation-delay:-1s"/>
+            <circle class="bubble bubble-rise" cx="279" cy="304" r="3" style="animation-delay:-3.4s"/>
+            <circle class="bubble bubble-rise" cx="901" cy="303" r="4" style="animation-delay:-2.2s"/>
+            <circle class="bubble bubble-rise" cx="918" cy="321" r="2.5" style="animation-delay:-4.6s"/>
+          </g>
+
+          <g id="dolFocus" class="scene-focus" aria-hidden="true">
+            <circle id="dolFocusCore" class="focus-core" cx="438" cy="252" r="27"/>
+            <circle id="dolFocusRing" class="focus-ring" cx="438" cy="252" r="25"/>
+          </g>
+        </svg>
+
+        <div class="stage-hud" aria-hidden="true">
+          <div class="hud-row">
+            <span class="hud-pill"><span class="pulse-dot"></span>Bajo el agua · lateral</span>
+            <span class="hud-pill">Onda <strong>pecho → cadera → pies</strong></span>
+          </div>
+          <div class="hud-row hud-row--bottom">
+            <span class="hud-pill"><span class="hide-xs">Flecha:</span> brazos a las orejas</span>
+            <span class="hud-pill">Abajo + arriba <strong>empujan</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-deck">
+        <div class="control-group transport">
+          <button class="btn btn-play" type="button" data-play aria-pressed="true" aria-label="Pausar la animación">
+            <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" fill="currentColor"/></svg>
+            <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
+            <span class="play-label">Pausar</span>
+          </button>
+          <div class="speed-control">
+            <span class="control-label" id="dolSpeedLabel">Velocidad</span>
+            <div class="segmented" role="group" aria-labelledby="dolSpeedLabel">
+              <button class="speed-btn" type="button" data-speed="1" aria-pressed="true">1×</button>
+              <button class="speed-btn" type="button" data-speed="0.5" aria-pressed="false">0,5×</button>
+              <button class="speed-btn" type="button" data-speed="0.25" aria-pressed="false">0,25×</button>
+            </div>
+          </div>
+        </div>
+        <div class="control-group stepper">
+          <span class="control-label">Paso a paso</span>
+          <div class="step-actions">
+            <button class="btn-step" type="button" data-step="-1" data-view="dolphin" aria-label="Fase anterior de la ondulación">← Anterior</button>
+            <button class="btn-step" type="button" data-step="1" data-view="dolphin" aria-label="Siguiente fase de la ondulación">Siguiente →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-readout">
+        <div class="phase-count" aria-hidden="true">
+          <span class="phase-count-label">Fase</span>
+          <strong id="dolPhaseNumber">01</strong>
+          <span class="phase-count-total">/ 05</span>
+        </div>
+        <div class="phase-content">
+          <div class="phase-topline">
+            <span class="active-chip">Parte activa: <strong id="dolActivePart">pecho</strong></span>
+          </div>
+          <h3 id="dolPhaseTitle">El pecho abre la ola</h3>
+          <div class="phase-grid">
+            <p class="phase-point"><b>Qué hacer</b><span id="dolWhat">Brazos en flecha, costillas abajo. Hunde un poco el esternón y deja que la cadera suba sola.</span></p>
+            <p class="phase-point why"><b>Por qué avanza</b><span id="dolWhy">La ola viaja por todo el cuerpo; si empieza en el pecho, mueve más agua que una patada suelta de rodillas.</span></p>
+          </div>
+          <div class="phase-progress" id="dolProgress" aria-hidden="true">
+            <span class="phase-seg is-current"></span><span class="phase-seg"></span><span class="phase-seg"></span><span class="phase-seg"></span><span class="phase-seg"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p id="dolAnnounce" class="visually-hidden" aria-live="polite"></p>
+
+    <div class="strip-panel">
+      <div class="strip-head">
+        <h3>La ondulación, fotograma a fotograma</h3>
+        <p>La ola no se para: estas cinco poses te ayudan a reconocer por dónde pasa.</p>
+      </div>
+      <div class="strip-grid">
+        <article class="strip-card">
+          <div class="strip-pose" data-mini="dolphin" data-t="0.10"></div>
+          <div class="strip-meta"><span class="strip-num">01</span><h4>El pecho</h4><p>El esternón inicia el descenso.</p></div>
+        </article>
+        <article class="strip-card">
+          <div class="strip-pose" data-mini="dolphin" data-t="0.28"></div>
+          <div class="strip-meta"><span class="strip-num">02</span><h4>La cadera</h4><p>La ola pasa por el centro; abdomen firme.</p></div>
+        </article>
+        <article class="strip-card">
+          <div class="strip-pose" data-mini="dolphin" data-t="0.46"></div>
+          <div class="strip-meta"><span class="strip-num">03</span><h4>Las rodillas</h4><p>Se doblan poco y no se separan.</p></div>
+        </article>
+        <article class="strip-card">
+          <div class="strip-pose" data-mini="dolphin" data-t="0.64"></div>
+          <div class="strip-meta"><span class="strip-num">04</span><h4>Patada abajo</h4><p>Extiende y azota los pies hacia atrás.</p></div>
+        </article>
+        <article class="strip-card">
+          <div class="strip-pose" data-mini="dolphin" data-t="0.83"></div>
+          <div class="strip-meta"><span class="strip-num">05</span><h4>Patada arriba</h4><p>El pie sube relajado y también empuja.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="mariposa" aria-labelledby="mariposa-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>02</span> La mariposa</p>
+        <h2 id="mariposa-title">Dos patadas, una brazada</h2>
+      </div>
+      <p class="section-lede">La mariposa completa es simétrica: las dos manos entran a la vez, al ancho de los hombros, y las dos piernas patalean juntas. Hay dos patadas por brazada: la primera coincide con la entrada de las manos y la segunda con el final del empuje. Entre las dos, la cadera sube y el pecho se mantiene cerca del agua. El recobro (la vuelta de los brazos por fuera del agua) es bajo y relajado.</p>
+    </div>
+
+    <div class="pool-card">
+      <div class="pool-stage">
+        <svg id="flySvg" class="side-svg fly-svg" viewBox="0 0 1000 520" role="img" aria-labelledby="flySvgTitle flySvgDesc">
+          <title id="flySvgTitle">Mariposa vista de lado, con dos patadas por brazada</title>
+          <desc id="flySvgDesc">Un nadador hace mariposa hacia la izquierda. Las manos entran al ancho de los hombros mientras da la primera patada. Los codos se mantienen altos en el agarre y las manos dibujan un keyhole. Al final del empuje da la segunda patada, la cabeza ya está bajando y los brazos vuelven bajos y relajados por encima del agua.</desc>
+          <defs>
+            <linearGradient id="flyAir" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#eaf5f4"/>
+              <stop offset="1" stop-color="#d9edef"/>
+            </linearGradient>
+            <linearGradient id="flyWater" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#d4edf1"/>
+              <stop offset="1" stop-color="#addbe2"/>
+            </linearGradient>
+          </defs>
+
+          <rect width="1000" height="520" fill="url(#flyAir)"/>
+          <rect y="200" width="1000" height="320" fill="url(#flyWater)"/>
+          <g class="caustic" opacity=".5">
+            <path d="M35 278c44-17 88 17 133 0s87 12 134-2 102 10 149-3"/>
+            <path d="M563 360c39-13 77 12 117 1s82 10 123-2 89 5 128-1"/>
+            <path d="M35 470c46-14 88 11 135 0s88 8 133-2 91 8 137-2 91 8 137-1"/>
+          </g>
+          <g class="lane-line" opacity=".7">
+            <path d="M0 420 C 240 409, 480 428, 1000 408"/>
+            <path d="M0 492 C 230 482, 480 500, 1000 480"/>
+          </g>
+          <path class="fly-surface" d="M0 200 C 45 194, 88 206, 137 199 S 228 194, 276 200 S 365 207, 414 199 S 505 194, 553 200 S 645 207, 694 199 S 786 194, 834 200 S 925 207, 1000 199"/>
+          <path class="surface-highlight" d="M0 199 C 54 193, 99 204, 149 198 S 231 194, 279 199 S 365 206, 416 198 S 501 194, 554 199 S 641 206, 694 198 S 778 194, 833 199 S 922 205, 1000 198"/>
+
+          <g opacity=".8">
+            <circle class="bubble-soft" cx="163" cy="250" r="4"/>
+            <circle class="bubble-soft" cx="145" cy="272" r="2.5"/>
+            <circle class="bubble-soft" cx="930" cy="318" r="3.5"/>
+            <circle class="bubble-soft" cx="268" cy="222" r="3"/>
+          </g>
+
+          <g id="flyFarArm">
+            <path id="flyFarArmPath" class="far-limb" stroke-width="20" d=""/>
+            <circle id="flyFarElbow" class="far-joint" r="5.5" cx="0" cy="0"/>
+            <circle id="flyFarWrist" class="far-joint" r="4" cx="0" cy="0"/>
+          </g>
+
+          <g id="flyFarLeg">
+            <path id="flyFarLegPath" class="far-leg-limb" stroke-width="26" d=""/>
+            <path id="flyFarFootPath" class="far-leg-limb foot-line" stroke-width="12" d=""/>
+          </g>
+
+          <line id="flyNeck" class="neck-line" x1="0" y1="0" x2="0" y2="0"/>
+          <path id="flyTorso" class="scene-torso" d=""/>
+          <path id="flyTorsoShine" class="scene-shine" d=""/>
+          <path id="flyTorsoSuit" class="scene-torso-suit" d="" opacity=".3"/>
+          <circle id="flyHipJoint" class="hip-joint" cx="678" cy="242" r="15"/>
+
+          <g id="flyHead" transform="translate(350 244) rotate(0)">
+            <circle class="head-skin" cx="0" cy="0" r="31"/>
+            <path class="head-cap" d="M-29 -7 C-28 -26 -10 -33 9 -29 C25 -26 31 -15 29 -3 C10 -14 -11 -16 -29 -7 Z"/>
+            <path d="M-15 -25 C-4 -31 8 -29 16 -22" fill="none" stroke="rgba(255,255,255,.26)" stroke-width="3" stroke-linecap="round"/>
+            <ellipse class="ear" cx="25" cy="4" rx="6" ry="9"/>
+            <line class="goggle-strap" x1="-5" y1="-4" x2="29" y2="-5"/>
+            <rect class="goggle-lens" x="-34" y="-11" width="27" height="16" rx="8"/>
+            <circle cx="-20" cy="-3" r="2.6" fill="#12333b"/>
+            <path class="head-detail" d="M-31 8 Q-25 13 -17 10"/>
+            <path class="head-detail" d="M-28 1 Q-32 4 -27 7"/>
+            <path class="head-detail" d="M-14 17 Q-4 23 6 19"/>
+          </g>
+
+          <g id="flyNearLeg">
+            <path id="flyNearLegPath" class="near-leg-limb" stroke-width="33" d=""/>
+            <path id="flyNearFootPath" class="near-leg-limb foot-line" stroke-width="14" d=""/>
+            <circle id="flyKneeJoint" class="joint" cx="800" cy="250" r="8"/>
+            <circle id="flyAnkleJoint" class="joint" cx="910" cy="255" r="5.5"/>
+          </g>
+
+          <g id="flyArmNear">
+            <path id="flyArmNearPath" class="near-limb" stroke-width="24" d=""/>
+            <circle id="flyArmNearElbow" class="joint" cx="0" cy="0" r="7"/>
+            <circle id="flyArmNearWrist" class="joint" cx="0" cy="0" r="5"/>
+            <circle id="flyArmNearShoulder" class="joint" cx="0" cy="0" r="8"/>
+          </g>
+
+          <g id="flyKickFx" class="kick-fx" aria-hidden="true">
+            <path class="kick-stroke" d="M-32 22 Q -4 48 34 18"/>
+            <path class="kick-stroke" d="M-22 36 Q 4 58 30 34"/>
+            <circle class="kick-drop" cx="-18" cy="12" r="4"/>
+            <circle class="kick-drop" cx="13" cy="6" r="3"/>
+            <circle class="kick-drop" cx="36" cy="27" r="2.6"/>
+          </g>
+
+          <g class="splash-fleck" aria-hidden="true">
+            <path class="fly-air" d="M310 197 Q 325 183 344 198"/>
+            <circle cx="300" cy="192" r="2.4"/>
+            <circle cx="317" cy="184" r="1.8"/>
+            <circle cx="337" cy="184" r="2"/>
+          </g>
+
+          <g id="flyFocus" class="scene-focus" aria-hidden="true">
+            <circle id="flyFocusCore" class="focus-core" cx="0" cy="0" r="25"/>
+            <circle id="flyFocusRing" class="focus-ring" cx="0" cy="0" r="23"/>
+          </g>
+        </svg>
+
+        <div class="stage-hud" aria-hidden="true">
+          <div class="hud-row">
+            <span class="hud-pill"><span class="pulse-dot"></span>Mariposa · lateral</span>
+            <span class="hud-pill kick-pill"><strong id="flyKickLabel">Patada 1 · entrada</strong><span class="kick-dots"><span class="kick-dot is-on" id="flyKickDot1"></span><span class="kick-dot" id="flyKickDot2"></span></span></span>
+          </div>
+          <div class="hud-row hud-row--bottom">
+            <span class="hud-pill"><span class="hide-xs">Ritmo:</span> 2 patadas <strong>/ 1 brazada</strong></span>
+            <span class="hud-pill">Cabeza abajo <strong>antes de entrar</strong></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="control-deck">
+        <div class="control-group transport">
+          <button class="btn btn-play" type="button" data-play aria-pressed="true" aria-label="Pausar la animación">
+            <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" fill="currentColor"/></svg>
+            <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
+            <span class="play-label">Pausar</span>
+          </button>
+          <div class="speed-control">
+            <span class="control-label" id="flySpeedLabel">Velocidad</span>
+            <div class="segmented" role="group" aria-labelledby="flySpeedLabel">
+              <button class="speed-btn" type="button" data-speed="1" aria-pressed="true">1×</button>
+              <button class="speed-btn" type="button" data-speed="0.5" aria-pressed="false">0,5×</button>
+              <button class="speed-btn" type="button" data-speed="0.25" aria-pressed="false">0,25×</button>
+            </div>
+          </div>
+        </div>
+        <div class="control-group stepper">
+          <span class="control-label">Paso a paso</span>
+          <div class="step-actions">
+            <button class="btn-step" type="button" data-step="-1" data-view="fly" aria-label="Fase anterior de la mariposa">← Anterior</button>
+            <button class="btn-step" type="button" data-step="1" data-view="fly" aria-label="Siguiente fase de la mariposa">Siguiente →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="phase-readout">
+        <div class="phase-count" aria-hidden="true">
+          <span class="phase-count-label">Fase</span>
+          <strong id="flyPhaseNumber">01</strong>
+          <span class="phase-count-total">/ 05</span>
+        </div>
+        <div class="phase-content">
+          <div class="phase-topline">
+            <span class="active-chip">Parte activa: <strong id="flyActivePart">manos y pies</strong></span>
+          </div>
+          <h3 id="flyPhaseTitle">Entrada + primera patada</h3>
+          <div class="phase-grid">
+            <p class="phase-point"><b>Qué hacer</b><span id="flyWhat">Entra con las dos manos al ancho de los hombros, dedos delante. Al mismo tiempo, da la primera patada hacia abajo y deja la cabeza baja.</span></p>
+            <p class="phase-point why"><b>Por qué avanza</b><span id="flyWhy">La patada de entrada engancha el impulso justo cuando las manos se clavan; el cuerpo no pierde velocidad entre brazada y brazada.</span></p>
+          </div>
+          <div class="phase-progress" id="flyProgress" aria-hidden="true">
+            <span class="phase-seg is-current"></span><span class="phase-seg"></span><span class="phase-seg"></span><span class="phase-seg"></span><span class="phase-seg"></span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <p id="flyAnnounce" class="visually-hidden" aria-live="polite"></p>
+
+    <div class="strip-panel">
+      <div class="strip-head">
+        <h3>La mariposa, fotograma a fotograma</h3>
+        <p>Fíjate en el codo y en la cadera: son los dos detalles que cambian todo.</p>
+      </div>
+      <div class="strip-grid">
+        <article class="strip-card">
+          <div class="strip-pose" data-mini="fly" data-t="0.03"></div>
+          <div class="strip-meta"><span class="strip-num">01</span><h4>Entrada</h4><p>Ancho de hombros; primera patada.</p></div>
+        </article>
+        <article class="strip-card">
+          <div class="strip-pose" data-mini="fly" data-t="0.22"></div>
+          <div class="strip-meta"><span class="strip-num">02</span><h4>Agarre</h4><p>Codo alto: el antebrazo agarra el agua.</p></div>
+        </article>
+        <article class="strip-card">
+          <div class="strip-pose" data-mini="fly" data-t="0.42"></div>
+          <div class="strip-meta"><span class="strip-num">03</span><h4>Tirón</h4><p>Pecho fuera, barbilla baja, cadera arriba.</p></div>
+        </article>
+        <article class="strip-card">
+          <div class="strip-pose" data-mini="fly" data-t="0.62"></div>
+          <div class="strip-meta"><span class="strip-num">04</span><h4>Empuje</h4><p>Manos hacia atrás; segunda patada.</p></div>
+        </article>
+        <article class="strip-card">
+          <div class="strip-pose" data-mini="fly" data-t="0.82"></div>
+          <div class="strip-meta"><span class="strip-num">05</span><h4>Recobro</h4><p>Brazos bajos y sueltos; cabeza abajo.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="keyhole" aria-labelledby="keyhole-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>03</span> Desde arriba</p>
+        <h2 id="keyhole-title">El keyhole: un reloj de arena</h2>
+      </div>
+      <p class="section-lede">Visto desde arriba, las manos no van en línea recta. Entran separadas, se abren, se juntan bajo el pecho y vuelven a separarse hacia la cadera. Ese recorrido con forma de ojo de cerradura (keyhole) agarra agua en todas las direcciones. Y sí: la entrada es al ancho de los hombros, nunca con las manos juntas ni cruzadas.</p>
+    </div>
+
+    <div class="top-panel">
+      <div class="top-visual">
+        <div class="pool-stage">
+          <svg id="topSvg" class="top-svg" viewBox="0 0 700 470" role="img" aria-labelledby="topSvgTitle topSvgDesc">
+            <title id="topSvgTitle">Mariposa vista desde arriba: entrada ancha y recorrido en keyhole</title>
+            <desc id="topSvgDesc">Vista cenital de un nadador de mariposa. Las manos entran a la anchura de los hombros, se abren hacia los lados, se juntan bajo el pecho y vuelven a abrirse al empujar hacia la cadera. Dos líneas de puntos naranjas muestran el recorrido en forma de reloj de arena.</desc>
+            <defs>
+              <linearGradient id="topWater" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#d8eff2"/>
+                <stop offset="1" stop-color="#b7e0e6"/>
+              </linearGradient>
+              <linearGradient id="topSuitGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#15525c"/>
+                <stop offset="1" stop-color="#0f3b45"/>
+              </linearGradient>
+            </defs>
+            <rect width="700" height="470" fill="url(#topWater)"/>
+            <g class="pool-ripple" opacity=".7">
+              <path d="M24 92c42-16 82 16 124 0s83 12 124-2 84 10 125-3 83 11 124-2"/>
+              <path d="M30 390c42-14 82 13 123 1s84 11 125-2 85 9 126-1 84 7 124-2"/>
+              <path d="M108 189c33-11 65 10 99 1s69 8 105-2 70 5 105-1"/>
+            </g>
+            <line x1="30" y1="42" x2="670" y2="42" stroke="rgba(18,51,59,.15)" stroke-width="3" stroke-dasharray="14 10"/>
+            <line x1="30" y1="428" x2="670" y2="428" stroke="rgba(18,51,59,.15)" stroke-width="3" stroke-dasharray="14 10"/>
+            <line class="centerline" x1="34" y1="235" x2="666" y2="235"/>
+
+            <g id="topBody">
+              <path class="top-body" d="M282 210 C272 222 270 247 272 264 C274 284 290 296 312 298 L456 293 C475 290 487 278 487 262 L487 208 C486 192 474 181 456 179 L312 174 C290 175 274 188 272 208 Z"/>
+              <path class="top-suit" d="M300 206 C296 230 298 270 312 286 L456 281 C468 266 472 230 468 203 Z"/>
+              <path class="top-shoulder" d="M300 205 L300 276" opacity=".5"/>
+              <circle class="top-joint" cx="318" cy="200" r="7"/>
+              <circle class="top-joint" cx="318" cy="276" r="7"/>
+              <circle class="top-joint" cx="474" cy="210" r="5.5"/>
+              <circle class="top-joint" cx="474" cy="266" r="5.5"/>
+              <path class="centerline" d="M287 235 L475 235"/>
+            </g>
+
+            <g id="topHead">
+              <ellipse class="top-head" cx="223" cy="236" rx="35" ry="44"/>
+              <path class="top-cap" d="M190 228 C189 204 204 190 224 190 C246 190 259 205 258 228 C246 216 235 211 223 211 C209 211 199 216 190 228 Z"/>
+              <path d="M204 210 C212 201 221 198 231 199" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="3" stroke-linecap="round"/>
+              <ellipse class="top-lens" cx="210" cy="235" rx="12" ry="9"/>
+              <ellipse class="top-lens" cx="238" cy="235" rx="12" ry="9"/>
+              <path d="M222 232 L226 232" stroke="#183f48" stroke-width="2"/>
+              <path d="M214 262 Q224 267 234 262" fill="none" stroke="#754530" stroke-width="2" stroke-linecap="round"/>
+              <path d="M223 244 L223 253" stroke="#183f48" stroke-width="1.8" stroke-linecap="round"/>
+            </g>
+
+            <path id="topGuideL" class="hand-path" d=""/>
+            <path id="topGuideR" class="hand-path" d=""/>
+
+            <g id="topLegs">
+              <path id="topLegLPath" class="top-leg" d=""/>
+              <path id="topLegRPath" class="top-leg" d=""/>
+              <circle id="topKneeL" class="top-joint" r="6" cx="0" cy="0"/>
+              <circle id="topKneeR" class="top-joint" r="6" cx="0" cy="0"/>
+              <circle id="topAnkleL" class="top-joint" r="4.5" cx="0" cy="0"/>
+              <circle id="topAnkleR" class="top-joint" r="4.5" cx="0" cy="0"/>
+            </g>
+
+            <g id="topArms">
+              <path id="topArmLPath" class="top-arm" d=""/>
+              <path id="topArmRPath" class="top-arm" d=""/>
+              <circle id="topElbowL" class="top-joint" r="6.5" cx="0" cy="0"/>
+              <circle id="topElbowR" class="top-joint" r="6.5" cx="0" cy="0"/>
+              <circle id="topHandL" class="hand-marker" r="7" cx="0" cy="0"/>
+              <circle id="topHandR" class="hand-marker" r="7" cx="0" cy="0"/>
+            </g>
+
+            <path class="hourglass" d="M286 168 C338 192 338 278 286 304 M286 168 C234 192 234 278 286 304 M286 168 L286 304" opacity=".55"/>
+            <path d="M167 366 L146 380 L172 386" fill="none" stroke="#a83b26" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <text class="top-label hot" x="184" y="382">entrada ancha</text>
+            <text class="top-label" x="514" y="82">manos rápidas</text>
+            <text class="top-small" x="514" y="100">fuera y adelante</text>
+            <text class="top-label" x="300" y="335">keyhole</text>
+            <text class="top-small" x="300" y="353">manos bajo el pecho</text>
+            <text class="top-label hot" x="512" y="382">segunda patada</text>
+            <text class="top-small" x="512" y="400">al final del empuje</text>
+
+            <g opacity=".75">
+              <circle class="bubble-soft" cx="149" cy="185" r="3.4"/>
+              <circle class="bubble-soft" cx="621" cy="155" r="3"/>
+              <circle class="bubble-soft" cx="100" cy="331" r="2.4"/>
+              <circle class="bubble-soft" cx="583" cy="330" r="2.6"/>
+            </g>
+          </svg>
+          <div class="top-hud" aria-hidden="true">
+            <span class="hud-pill">Vista superior · cenital</span>
+            <span class="hud-pill">Manos <strong>al ancho de hombros</strong></span>
+          </div>
+        </div>
+        <div class="top-bar">
+          <span class="top-status" id="topStatus"><span class="status-dot"></span><span id="topStatusText">Entrada ancha · primera patada</span></span>
+          <button class="btn-mini-play" type="button" data-play aria-pressed="true" aria-label="Pausar la animación">
+            <svg class="icon icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.4v14H7zM13.6 5H17v14h-3.4z" fill="currentColor"/></svg>
+            <svg class="icon icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L19 12z" fill="currentColor"/></svg>
+            <span class="play-label">Pausar</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="top-copy">
+        <p class="mini-label">Lo que no se ve de lado</p>
+        <h3>Un ojo de cerradura</h3>
+        <p>Desde arriba se entiende el agarre: las manos entran separadas, se abren para agarrar agua y se juntan bajo el pecho. Después empujan hacia atrás y hacia fuera, hasta la cadera. Si las manos entran juntas o cruzadas, el cuerpo se desequilibra y pierdes el agarre antes de empezar.</p>
+        <ul class="top-notes">
+          <li class="top-note">
+            <span class="note-num" aria-hidden="true">1</span>
+            <div>
+              <h4>Entrada al ancho de hombros</h4>
+              <p>Los brazos caen por fuera de la línea de los hombros, con los dedos primero. No se cruzan delante de la cara.</p>
+            </div>
+          </li>
+          <li class="top-note">
+            <span class="note-num" aria-hidden="true">2</span>
+            <div>
+              <h4>El codo alto durante el agarre</h4>
+              <p>El codo se queda cerca de la superficie y el antebrazo cae hacia el fondo. La mano agarra, el codo no se hunde.</p>
+            </div>
+          </li>
+          <li class="top-note">
+            <span class="note-num" aria-hidden="true">3</span>
+            <div>
+              <h4>La salida es ancha</h4>
+              <p>Al final del empuje, las manos pasan cerca de la cadera y salen por los lados, no por delante del pecho.</p>
+            </div>
+          </li>
+        </ul>
+        <p class="top-tip"><strong>Fíjate en las líneas de puntos:</strong> dibujan un reloj de arena. Si tu recorrido es una línea recta o una X, estás empujando agua en la dirección equivocada.</p>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section compare-section" id="errores" aria-labelledby="errores-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>04</span> Mal vs. bien</p>
+        <h2 id="errores-title">Cinco errores que rompen la ola</h2>
+      </div>
+      <p class="section-lede">No intentes corregirlo todo a la vez. Elige un error, míralo en el agua y vuelve a esta página. La diferencia entre mal y bien suele estar en una sola articulación: el pecho, la cabeza, la cadera o la entrada de las manos.</p>
+    </div>
+
+    <div class="compare-grid">
+      <article class="compare-card">
+        <div class="compare-head">
+          <span class="compare-index">01</span>
+          <h3>Patada solo de rodillas</h3>
+        </div>
+        <div class="compare-pair">
+          <figure class="example example--bad">
+            <span class="example-badge">Mal</span>
+            <svg class="mini-svg" viewBox="0 0 260 145" role="img" aria-label="Error: patada solo de rodillas, con las piernas dobladas y el cuerpo recto">
+              <rect class="m-water" y="36" width="260" height="109"/>
+              <path class="m-surface" d="M0 36 C 40 31 70 40 105 35 S 170 31 205 36 S 250 40 260 35"/>
+              <line class="m-torso" x1="72" y1="78" x2="150" y2="78"/>
+              <circle class="m-head" cx="55" cy="80" r="16"/>
+              <path class="m-cap" d="M40 76 C40 66 50 61 60 63 C70 65 73 71 72 78 C62 72 51 71 40 76Z"/>
+              <line class="m-limb" x1="72" y1="73" x2="28" y2="67"/>
+              <line class="m-leg" x1="150" y1="78" x2="199" y2="78"/>
+              <line class="m-leg m-bad" x1="199" y1="78" x2="211" y2="122"/>
+              <line class="m-leg m-bad" x1="211" y1="122" x2="228" y2="128"/>
+              <circle class="m-joint" cx="199" cy="78" r="3.2"/>
+              <path class="m-arrow" d="M214 88 q16 18 -3 31"/>
+              <text class="m-label-bad" x="158" y="140">solo rodillas</text>
+            </svg>
+          </figure>
+          <figure class="example example--good">
+            <span class="example-badge">Bien</span>
+            <svg class="mini-svg" viewBox="0 0 260 145" role="img" aria-label="Bien: la onda recorre el cuerpo y las rodillas acompañan">
+              <rect class="m-water" y="36" width="260" height="109"/>
+              <path class="m-surface" d="M0 36 C 40 31 70 40 105 35 S 170 31 205 36 S 250 40 260 35"/>
+              <path class="m-torso" d="M74 80 Q 110 68 152 76"/>
+              <circle class="m-head" cx="56" cy="82" r="16"/>
+              <path class="m-cap" d="M41 78 C41 68 51 63 61 65 C71 67 74 73 73 80 C63 74 52 73 41 78Z"/>
+              <path class="m-limb" d="M76 74 Q 50 66 26 68"/>
+              <path class="m-leg" d="M152 76 Q 176 62 198 66 L224 82 L238 76"/>
+              <circle class="m-joint" cx="198" cy="66" r="3.2"/>
+              <path class="m-wave" d="M78 62 Q 112 45 150 57 T 232 55"/>
+              <text class="m-label-good" x="170" y="140">onda completa</text>
+            </svg>
+          </figure>
+        </div>
+        <p class="compare-copy"><strong>Qué cambia:</strong> en el error, toda la patada sale de la rodilla y el muslo no se mueve. En el acierto, el pecho inicia la ola, la cadera la sigue y la rodilla solo se dobla un poco para que el pie termine el latigazo.</p>
+      </article>
+
+      <article class="compare-card">
+        <div class="compare-head">
+          <span class="compare-index">02</span>
+          <h3>Cabeza muy alta al respirar</h3>
+        </div>
+        <div class="compare-pair">
+          <figure class="example example--bad">
+            <span class="example-badge">Mal</span>
+            <svg class="mini-svg" viewBox="0 0 260 145" role="img" aria-label="Error: la cabeza sale muy alta al respirar y las piernas se hunden">
+              <rect class="m-water" y="40" width="260" height="105"/>
+              <path class="m-surface" d="M0 40 C 40 35 70 44 105 39 S 170 35 205 40 S 250 44 260 39"/>
+              <line class="m-torso" x1="84" y1="54" x2="154" y2="84"/>
+              <circle class="m-head" cx="59" cy="28" r="17"/>
+              <path class="m-cap" d="M43 24 C43 13 54 8 65 10 C76 12 79 19 78 26 C67 20 55 19 43 24Z"/>
+              <line class="m-limb" x1="86" y1="52" x2="38" y2="44"/>
+              <line class="m-leg" x1="154" y1="84" x2="198" y2="110"/>
+              <line class="m-leg" x1="198" y1="110" x2="224" y2="126"/>
+              <circle class="m-joint" cx="198" cy="110" r="3"/>
+              <path class="m-arrow" d="M38 46 q-12 -14 1 -28"/>
+              <path class="m-arrow" d="M190 106 q18 13 34 10"/>
+              <text class="m-label-bad" x="82" y="140">cabeza alta · pies abajo</text>
+            </svg>
+          </figure>
+          <figure class="example example--good">
+            <span class="example-badge">Bien</span>
+            <svg class="mini-svg" viewBox="0 0 260 145" role="img" aria-label="Bien: la barbilla queda cerca del agua y el cuerpo se mantiene plano">
+              <rect class="m-water" y="38" width="260" height="107"/>
+              <path class="m-surface" d="M0 38 C 40 33 70 42 105 37 S 170 33 205 38 S 250 42 260 37"/>
+              <line class="m-torso" x1="82" y1="62" x2="154" y2="64"/>
+              <circle class="m-head" cx="57" cy="59" r="17"/>
+              <path class="m-cap" d="M41 55 C41 44 52 39 63 41 C74 43 77 50 76 57 C65 51 53 50 41 55Z"/>
+              <line class="m-limb" x1="84" y1="59" x2="36" y2="55"/>
+              <line class="m-leg" x1="154" y1="64" x2="198" y2="58"/>
+              <line class="m-leg" x1="198" y1="58" x2="226" y2="68"/>
+              <circle class="m-joint" cx="198" cy="58" r="3"/>
+              <path class="m-wave" d="M84 48 Q 120 38 154 46 T 226 44"/>
+              <path class="m-arrow m-arrow-good" d="M42 88 q18 -10 34 -2"/>
+              <text class="m-label-good" x="90" y="140">barbilla al ras · cadera arriba</text>
+            </svg>
+          </figure>
+        </div>
+        <p class="compare-copy"><strong>Qué cambia:</strong> levantar la cabeza como una tortuga hunde la cadera y frena el avance. La respiración baja lleva la barbilla hacia delante, casi rozando el agua; la cabeza no se empuja hacia arriba y el cuerpo sigue plano.</p>
+      </article>
+
+      <article class="compare-card">
+        <div class="compare-head">
+          <span class="compare-index">03</span>
+          <h3>Una sola patada</h3>
+        </div>
+        <div class="compare-pair">
+          <figure class="example example--bad">
+            <span class="example-badge">Mal</span>
+            <svg class="mini-svg" viewBox="0 0 260 145" role="img" aria-label="Error: una sola patada por brazada">
+              <rect class="m-water" y="36" width="260" height="109"/>
+              <path class="m-surface" d="M0 36 C 40 31 70 40 105 35 S 170 31 205 36 S 250 40 260 35"/>
+              <line class="m-torso" x1="74" y1="76" x2="152" y2="78"/>
+              <circle class="m-head" cx="57" cy="78" r="16"/>
+              <path class="m-cap" d="M42 74 C42 64 52 59 62 61 C72 63 75 69 74 76 C64 70 53 69 42 74Z"/>
+              <line class="m-limb" x1="76" y1="71" x2="28" y2="64"/>
+              <line class="m-leg" x1="152" y1="78" x2="198" y2="74"/>
+              <line class="m-leg" x1="198" y1="74" x2="226" y2="86"/>
+              <circle class="m-joint" cx="198" cy="74" r="3"/>
+              <path class="m-arrow" d="M196 96 Q 220 114 240 88"/>
+              <text class="m-label-bad" x="202" y="140">1 patada</text>
+            </svg>
+          </figure>
+          <figure class="example example--good">
+            <span class="example-badge">Bien</span>
+            <svg class="mini-svg" viewBox="0 0 260 145" role="img" aria-label="Bien: dos patadas por brazada, a la entrada y al final del empuje">
+              <rect class="m-water" y="36" width="260" height="109"/>
+              <path class="m-surface" d="M0 36 C 40 31 70 40 105 35 S 170 31 205 36 S 250 40 260 35"/>
+              <line class="m-torso" x1="74" y1="76" x2="152" y2="78"/>
+              <circle class="m-head" cx="57" cy="78" r="16"/>
+              <path class="m-cap" d="M42 74 C42 64 52 59 62 61 C72 63 75 69 74 76 C64 70 53 69 42 74Z"/>
+              <line class="m-limb" x1="76" y1="71" x2="28" y2="64"/>
+              <line class="m-leg" x1="152" y1="78" x2="198" y2="74"/>
+              <line class="m-leg" x1="198" y1="74" x2="226" y2="86"/>
+              <circle class="m-joint" cx="198" cy="74" r="3"/>
+              <path class="m-arrow m-arrow-good" d="M188 94 Q 210 108 229 86"/>
+              <path class="m-arrow m-arrow-good" d="M197 106 Q 219 121 238 100"/>
+              <text class="m-label-good" x="201" y="140">2 patadas</text>
+              <text class="m-label-good" x="232" y="84">1</text>
+              <text class="m-label-good" x="241" y="102">2</text>
+            </svg>
+          </figure>
+        </div>
+        <p class="compare-copy"><strong>Qué cambia:</strong> la mariposa tiene dos acentos por brazada, no uno. La primera patada llega con la entrada de las manos; la segunda, al final del empuje, cuando la cadera sube. Si solo das una, el cuerpo pierde el ritmo y la siguiente brazada sale tarde.</p>
+      </article>
+
+      <article class="compare-card">
+        <div class="compare-head">
+          <span class="compare-index">04</span>
+          <h3>Brazos juntos o cruzados</h3>
+        </div>
+        <div class="compare-pair">
+          <figure class="example example--bad">
+            <span class="example-badge">Mal</span>
+            <svg class="mini-svg" viewBox="0 0 260 145" role="img" aria-label="Error: las manos entran juntas y se cruzan delante de la cabeza">
+              <rect class="m-water" y="0" width="260" height="145"/>
+              <path class="m-surface" d="M0 18 C 45 14 80 22 120 17 S 195 14 260 19" opacity=".5"/>
+              <line class="m-line" x1="14" y1="75" x2="244" y2="75"/>
+              <line class="m-torso" x1="80" y1="75" x2="166" y2="75"/>
+              <circle class="m-head" cx="60" cy="75" r="17"/>
+              <path class="m-cap" d="M44 71 C44 61 54 56 65 58 C76 60 79 67 77 73 C66 67 55 66 44 71Z"/>
+              <path class="m-limb m-bad" d="M87 63 Q 54 54 23 81"/>
+              <path class="m-limb m-bad" d="M87 87 Q 54 96 23 69"/>
+              <circle class="m-joint" cx="50" cy="57" r="3"/>
+              <circle class="m-joint" cx="50" cy="93" r="3"/>
+              <path class="m-arrow" d="M18 56 q15 20 0 39"/>
+              <text class="m-label-bad" x="92" y="134">se cruzan</text>
+            </svg>
+          </figure>
+          <figure class="example example--good">
+            <span class="example-badge">Bien</span>
+            <svg class="mini-svg" viewBox="0 0 260 145" role="img" aria-label="Bien: las manos entran al ancho de los hombros sin cruzarse">
+              <rect class="m-water" y="0" width="260" height="145"/>
+              <path class="m-surface" d="M0 18 C 45 14 80 22 120 17 S 195 14 260 19" opacity=".5"/>
+              <line class="m-line" x1="14" y1="75" x2="244" y2="75"/>
+              <line class="m-torso" x1="80" y1="75" x2="166" y2="75"/>
+              <circle class="m-head" cx="60" cy="75" r="17"/>
+              <path class="m-cap" d="M44 71 C44 61 54 56 65 58 C76 60 79 67 77 73 C66 67 55 66 44 71Z"/>
+              <path class="m-limb m-good" d="M87 63 Q 54 54 22 46"/>
+              <path class="m-limb m-good" d="M87 87 Q 54 96 22 104"/>
+              <circle class="m-joint" cx="50" cy="57" r="3"/>
+              <circle class="m-joint" cx="50" cy="93" r="3"/>
+              <path class="m-line" d="M18 44 L18 106"/>
+              <text class="m-label-good" x="82" y="134">al ancho de hombros</text>
+            </svg>
+          </figure>
+        </div>
+        <p class="compare-copy"><strong>Qué cambia:</strong> los brazos juntos o cruzados hacen que los hombros se cierren y el cuerpo se retuerza. Al ancho de los hombros, cada brazo agarra su propio trozo de agua y la tracción es simétrica. Los dedos entran primero, sin separarse de la línea del hombro.</p>
+      </article>
+
+      <article class="compare-card">
+        <div class="compare-head">
+          <span class="compare-index">05</span>
+          <h3>Piernas hundidas al final</h3>
+        </div>
+        <div class="compare-pair">
+          <figure class="example example--bad">
+            <span class="example-badge">Mal</span>
+            <svg class="mini-svg" viewBox="0 0 260 145" role="img" aria-label="Error: al final de la brazada las piernas quedan hundidas y el cuerpo inclinado">
+              <rect class="m-water" y="36" width="260" height="109"/>
+              <path class="m-surface" d="M0 36 C 40 31 70 40 105 35 S 170 31 205 36 S 250 40 260 35"/>
+              <line class="m-torso" x1="82" y1="58" x2="154" y2="88"/>
+              <circle class="m-head" cx="58" cy="54" r="16"/>
+              <path class="m-cap" d="M43 50 C43 40 53 35 63 37 C73 39 76 45 75 52 C65 46 54 45 43 50Z"/>
+              <path class="m-limb" d="M84 58 L120 88 L166 86"/>
+              <line class="m-leg" x1="154" y1="88" x2="198" y2="110"/>
+              <line class="m-leg" x1="198" y1="110" x2="224" y2="130"/>
+              <circle class="m-joint" cx="198" cy="110" r="3"/>
+              <path class="m-arrow" d="M190 108 q16 15 33 15"/>
+              <text class="m-label-bad" x="150" y="140">piernas abajo</text>
+            </svg>
+          </figure>
+          <figure class="example example--good">
+            <span class="example-badge">Bien</span>
+            <svg class="mini-svg" viewBox="0 0 260 145" role="img" aria-label="Bien: las piernas terminan cerca de la superficie y el cuerpo queda largo">
+              <rect class="m-water" y="36" width="260" height="109"/>
+              <path class="m-surface" d="M0 36 C 40 31 70 40 105 35 S 170 31 205 36 S 250 40 260 35"/>
+              <line class="m-torso" x1="82" y1="68" x2="154" y2="70"/>
+              <circle class="m-head" cx="58" cy="70" r="16"/>
+              <path class="m-cap" d="M43 66 C43 56 53 51 63 53 C73 55 76 61 75 68 C65 62 54 61 43 66Z"/>
+              <path class="m-limb" d="M84 72 L122 92 L168 86"/>
+              <line class="m-leg" x1="154" y1="70" x2="198" y2="62"/>
+              <line class="m-leg" x1="198" y1="62" x2="226" y2="72"/>
+              <circle class="m-joint" cx="198" cy="62" r="3"/>
+              <path class="m-wave" d="M84 56 Q 122 44 158 54 T 228 50"/>
+              <path class="m-arrow m-arrow-good" d="M202 90 q18 -10 30 -16"/>
+              <text class="m-label-good" x="150" y="140">cerca de la superficie</text>
+            </svg>
+          </figure>
+        </div>
+        <p class="compare-copy"><strong>Qué cambia:</strong> si la cabeza y el pecho suben demasiado al final del empuje, la cadera y las piernas se van al fondo y la siguiente patada empuja hacia abajo, no hacia atrás. Mantén la cadera alta y termina el empuje largo, con los pies cerca de la superficie.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" id="sensaciones" aria-labelledby="sensaciones-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>05</span> Qué sentir</p>
+        <h2 id="sensaciones-title">Menos fuerza. Más onda.</h2>
+      </div>
+      <p class="section-lede">La mariposa cansa cuando se pelea contra el agua. Estas seis sensaciones te dicen si el movimiento viene del sitio correcto. Si una falla, vuelve al visor y mira la fase.</p>
+    </div>
+
+    <div class="feel-panel">
+      <div class="feel-lead">
+        <p class="section-kicker"><span>La idea</span> El cuerpo entero</p>
+        <blockquote>No patalees: deja pasar la ola.</blockquote>
+        <p>El pecho abre el camino, la cadera responde y los pies cierran el gesto. Los brazos solo agarran el agua que la ola ya puso en movimiento. Cuando todo va encadenado, la mariposa se siente larga y rítmica, no como una pelea.</p>
+      </div>
+      <div class="feel-list">
+        <article class="cue">
+          <p class="cue-kicker">01 · pecho</p>
+          <h3>Presión bajo el esternón</h3>
+          <p>Al empezar, notas como si alguien te empujara suavemente el centro del pecho hacia el fondo. Es el arranque de la ola, no una patada.</p>
+        </article>
+        <article class="cue">
+          <p class="cue-kicker">02 · cadera</p>
+          <h3>La cadera sube sola</h3>
+          <p>La cadera responde al pecho. Imagina que llevas una ola bajo el ombligo: sube y baja, y los pies van detrás.</p>
+        </article>
+        <article class="cue">
+          <p class="cue-kicker">03 · rodillas</p>
+          <h3>Rodillas blandas, no bisagras</h3>
+          <p>Se doblan poco y no se separan. El pie, como una aleta, termina el movimiento. Si las rodillas hacen todo el trabajo, la ola se rompe.</p>
+        </article>
+        <article class="cue">
+          <p class="cue-kicker">04 · ritmo</p>
+          <h3>Dos acentos por brazada</h3>
+          <p>Uno cuando las manos entran y otro cuando terminan de empujar. Cuenta «uno, y dos» y deja que las patadas caigan en esos dos momentos.</p>
+        </article>
+        <article class="cue">
+          <p class="cue-kicker">05 · cabeza</p>
+          <h3>La barbilla, al ras</h3>
+          <p>Para respirar, lleva la barbilla hacia delante, no la coronilla hacia arriba. Antes de que las manos entren, la cabeza ya está otra vez abajo.</p>
+        </article>
+        <article class="cue">
+          <p class="cue-kicker">06 · recobro</p>
+          <h3>Brazos bajos y sueltos</h3>
+          <p>Las manos salen por los lados y viajan cerca del agua, con los hombros relajados. Un recobro bajo gasta menos y prepara una entrada ancha.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap section" id="ejercicios" aria-labelledby="ejercicios-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>06</span> Ejercicios</p>
+        <h2 id="ejercicios-title">Cinco paradas para aprenderla</h2>
+      </div>
+      <p class="section-lede">Hazlos en el orden que quieras, pero uno por sesión y con pausas. Las aletas cortas y la tabla son tus amigos aquí: te dejan sentir la onda sin pelearte con el ritmo. Empieza por 15 m y descansa lo necesario.</p>
+    </div>
+
+    <div class="drill-grid">
+      <article class="drill-card">
+        <div class="drill-media">
+          <span class="drill-num" aria-hidden="true">1</span>
+          <span class="drill-chip">con aletas</span>
+          <svg class="mini-svg" viewBox="0 0 260 155" role="img" aria-label="Ondulación boca abajo con aletas y la opción de hacerla de lado">
+            <rect class="m-water" y="24" width="260" height="131"/>
+            <path class="m-surface" d="M0 24 C 42 19 76 28 116 23 S 190 19 260 25"/>
+            <line class="m-torso" x1="74" y1="74" x2="152" y2="76"/>
+            <circle class="m-head" cx="57" cy="76" r="16"/>
+            <path class="m-cap" d="M42 72 C42 62 52 57 62 59 C72 61 75 67 74 74 C64 68 53 67 42 72Z"/>
+            <path class="m-limb" d="M76 70 Q 50 62 26 64"/>
+            <line class="m-leg" x1="152" y1="76" x2="196" y2="72"/>
+            <line class="m-leg" x1="196" y1="72" x2="222" y2="84"/>
+            <circle class="m-joint" cx="196" cy="72" r="3"/>
+            <path class="m-fin" d="M216 76 L246 66 L250 86 L222 88 Z"/>
+            <path class="m-wave" d="M78 60 Q 112 44 150 56 T 232 52"/>
+            <path class="m-arrow m-arrow-good" d="M110 40 q16 -12 30 0"/>
+            <text class="m-label" x="126" y="36">de lado</text>
+            <text class="m-label" x="82" y="148">boca abajo · aletas cortas</text>
+          </svg>
+        </div>
+        <div class="drill-body">
+          <h3>Ondulación boca abajo y de lado</h3>
+          <p><b>Cómo:</b> boca abajo, brazos en flecha y aletas cortas. Haz 4 × 15 m de ondulación continua; alterna un largo boca abajo y otro de lado, con la cadera alta.</p>
+          <p><b>Fíjate en:</b> que la ola empiece en el pecho y que las rodillas no se abran ni se doblen de más.</p>
+        </div>
+      </article>
+
+      <article class="drill-card">
+        <div class="drill-media">
+          <span class="drill-num" aria-hidden="true">2</span>
+          <span class="drill-chip">en vertical</span>
+          <svg class="mini-svg" viewBox="0 0 260 155" role="img" aria-label="Ondulación vertical con los brazos hacia arriba y las piernas haciendo la ola">
+            <rect class="m-water" y="22" width="260" height="133"/>
+            <path class="m-surface" d="M0 22 C 42 17 76 26 116 21 S 190 17 260 23"/>
+            <line class="m-torso" x1="130" y1="62" x2="130" y2="105" style="stroke-width:22"/>
+            <circle class="m-head" cx="130" cy="54" r="15"/>
+            <path class="m-cap" d="M115 50 C115 40 124 35 134 37 C144 39 147 45 146 52 C136 46 125 45 115 50Z"/>
+            <path class="m-limb" d="M121 65 Q 112 48 112 30"/>
+            <path class="m-limb" d="M139 65 Q 148 48 148 30"/>
+            <path class="m-leg" d="M124 103 Q 112 126 120 143"/>
+            <path class="m-leg" d="M136 103 Q 146 126 139 143"/>
+            <circle class="m-joint" cx="130" cy="104" r="3.4"/>
+            <path class="m-arrow m-arrow-good" d="M160 70 q10 18 0 34"/>
+            <path class="m-arrow m-arrow-good" d="M100 70 q-10 18 0 34"/>
+            <circle class="m-bubble" cx="160" cy="44" r="3"/>
+            <circle class="m-bubble" cx="174" cy="60" r="2"/>
+            <text class="m-label" x="88" y="148">vertical · sin tocar el fondo</text>
+          </svg>
+        </div>
+        <div class="drill-body">
+          <h3>Ondulación vertical</h3>
+          <p><b>Cómo:</b> en vertical, brazos estirados arriba, da 6–8 ondulaciones suaves como un delfín. Sube y baja por la columna sin tocar el fondo; descansa entre series.</p>
+          <p><b>Fíjate en:</b> que el pecho y la cadera viajen juntos. Las rodillas acompañan la onda, no la inventan.</p>
+        </div>
+      </article>
+
+      <article class="drill-card">
+        <div class="drill-media">
+          <span class="drill-num" aria-hidden="true">3</span>
+          <span class="drill-chip">un brazo</span>
+          <svg class="mini-svg" viewBox="0 0 260 155" role="img" aria-label="Mariposa con un brazo: un brazo estirado delante y el otro haciendo la brazada">
+            <rect class="m-water" y="32" width="260" height="123"/>
+            <path class="m-surface" d="M0 32 C 42 27 76 36 116 31 S 190 27 260 33"/>
+            <line class="m-torso" x1="76" y1="76" x2="154" y2="78"/>
+            <circle class="m-head" cx="59" cy="78" r="16"/>
+            <path class="m-cap" d="M44 74 C44 64 54 59 64 61 C74 63 77 69 76 76 C66 70 55 69 44 74Z"/>
+            <path class="m-limb m-far" d="M80 70 Q 50 60 24 62"/>
+            <path class="m-limb" d="M84 78 Q 118 102 156 84" style="stroke:#e65e3f"/>
+            <circle class="m-joint" cx="112" cy="94" r="3.2"/>
+            <line class="m-leg" x1="154" y1="78" x2="198" y2="74"/>
+            <line class="m-leg" x1="198" y1="74" x2="226" y2="86"/>
+            <circle class="m-joint" cx="198" cy="74" r="3"/>
+            <path class="m-wave" d="M86 62 Q 120 48 156 58 T 226 54"/>
+            <circle cx="146" cy="56" r="9" fill="#fff0e9" stroke="#e65e3f" stroke-width="1.5"/>
+            <text x="146" y="60" text-anchor="middle" fill="#a83b26" font-size="11" font-weight="800">1</text>
+            <text class="m-label" x="88" y="148">un brazo · cambia cada 25 m</text>
+          </svg>
+        </div>
+        <div class="drill-body">
+          <h3>Mariposa con un brazo</h3>
+          <p><b>Cómo:</b> un brazo estirado delante; el otro hace la brazada completa mientras das las dos patadas. Recupera bajo y cambia de brazo cada 25 m.</p>
+          <p><b>Fíjate en:</b> que la mano entre ancha, el codo aguante alto y la cadera suba al final del empuje. El brazo quieto te recuerda la línea.</p>
+        </div>
+      </article>
+
+      <article class="drill-card">
+        <div class="drill-media">
+          <span class="drill-num" aria-hidden="true">4</span>
+          <span class="drill-chip">3 · 3 · 3</span>
+          <svg class="mini-svg" viewBox="0 0 260 155" role="img" aria-label="Ejercicio 3-3-3: tres brazadas izquierda, tres derecha y tres completas">
+            <rect class="m-water" y="0" width="260" height="155"/>
+            <g transform="translate(62 58)">
+              <circle class="m-head" cx="-10" cy="0" r="8"/>
+              <line class="m-torso" x1="0" y1="0" x2="26" y2="0" style="stroke-width:8"/>
+              <line class="m-limb" x1="4" y1="-4" x2="-20" y2="-10" style="stroke-width:4"/>
+              <line class="m-limb m-bad" x1="4" y1="4" x2="20" y2="14" style="stroke-width:4"/>
+              <line class="m-leg" x1="26" y1="0" x2="42" y2="-4" style="stroke-width:5"/>
+              <text class="m-label" x="-16" y="42">3 izq.</text>
+            </g>
+            <g transform="translate(132 58)">
+              <circle class="m-head" cx="-10" cy="0" r="8"/>
+              <line class="m-torso" x1="0" y1="0" x2="26" y2="0" style="stroke-width:8"/>
+              <line class="m-limb m-bad" x1="4" y1="-4" x2="20" y2="-14" style="stroke-width:4"/>
+              <line class="m-limb" x1="4" y1="4" x2="-20" y2="10" style="stroke-width:4"/>
+              <line class="m-leg" x1="26" y1="0" x2="42" y2="4" style="stroke-width:5"/>
+              <text class="m-label" x="-16" y="42">3 der.</text>
+            </g>
+            <g transform="translate(202 58)">
+              <circle class="m-head" cx="-10" cy="0" r="8"/>
+              <line class="m-torso" x1="0" y1="0" x2="26" y2="0" style="stroke-width:8"/>
+              <line class="m-limb" x1="4" y1="-4" x2="-20" y2="-10" style="stroke-width:4"/>
+              <line class="m-limb" x1="4" y1="4" x2="-20" y2="10" style="stroke-width:4"/>
+              <line class="m-leg" x1="26" y1="0" x2="42" y2="0" style="stroke-width:5"/>
+              <text class="m-label" x="-22" y="42">3 completas</text>
+            </g>
+            <text class="m-label" x="24" y="130">misma entrada · misma patada en los dos lados</text>
+          </svg>
+        </div>
+        <div class="drill-body">
+          <h3>3-3-3</h3>
+          <p><b>Cómo:</b> 3 brazadas solo con el brazo izquierdo, 3 solo con el derecho y 3 completas. Mantén las dos patadas por brazada y el recobro bajo.</p>
+          <p><b>Fíjate en:</b> la simetría. La mano izquierda y la derecha deben entrar al mismo ancho y empujar hasta el mismo punto.</p>
+        </div>
+      </article>
+
+      <article class="drill-card">
+        <div class="drill-media">
+          <span class="drill-num" aria-hidden="true">5</span>
+          <span class="drill-chip">con tabla</span>
+          <svg class="mini-svg" viewBox="0 0 260 155" role="img" aria-label="Ondulación con tabla: brazos estirados sobre la tabla y piernas haciendo la ola">
+            <rect class="m-water" y="28" width="260" height="127"/>
+            <path class="m-surface" d="M0 28 C 42 23 76 32 116 27 S 190 23 260 29"/>
+            <rect class="m-board" x="18" y="27" width="66" height="13" rx="6"/>
+            <line class="m-torso" x1="88" y1="74" x2="158" y2="76"/>
+            <circle class="m-head" cx="70" cy="73" r="16"/>
+            <path class="m-cap" d="M55 69 C55 59 65 54 75 56 C85 58 88 64 87 71 C77 65 66 64 55 69Z"/>
+            <path class="m-limb" d="M88 68 Q 64 60 46 55"/>
+            <path class="m-limb" d="M88 78 Q 66 72 50 62"/>
+            <line class="m-leg" x1="158" y1="76" x2="202" y2="72"/>
+            <line class="m-leg" x1="202" y1="72" x2="228" y2="84"/>
+            <circle class="m-joint" cx="202" cy="72" r="3"/>
+            <path class="m-wave" d="M90 60 Q 124 44 162 56 T 234 52"/>
+            <path class="m-arrow m-arrow-good" d="M190 92 q18 -8 30 -16"/>
+            <text class="m-label" x="28" y="20">tabla</text>
+            <text class="m-label" x="82" y="148">cara abajo · cadera alta</text>
+          </svg>
+        </div>
+        <div class="drill-body">
+          <h3>Ondulación con tabla</h3>
+          <p><b>Cómo:</b> agarra la tabla por delante, brazos estirados y cara abajo. Haz 4 × 15 m de ondulación sin doblar la cadera; la tabla solo acompaña.</p>
+          <p><b>Fíjate en:</b> que la tabla no se hunda. El pecho empuja la ola, la cadera sube y los pies cierran el latigazo cerca de la superficie.</p>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="wrap section" id="phelps" aria-labelledby="phelps-title">
+    <div class="phelps-panel">
+      <div class="phelps-lead">
+        <p class="section-kicker"><span>07</span> Lo que hace Phelps</p>
+        <h2 id="phelps-title">La ola como arma</h2>
+        <p>Michael Phelps ganó buena parte de su ventaja debajo del agua y en los detalles de la mariposa. No hay que imitar su físico: se puede copiar la idea.</p>
+      </div>
+      <div class="phelps-points">
+        <article class="phelps-point">
+          <span>01 · bajo el agua</span>
+          <h3>Ondulación excepcional</h3>
+          <p>Salía de cada pared en flecha y mantenía la ondulación muchos metros, con una ola larga que recorría todo el cuerpo. Esa fase submarina le permitía conservar la velocidad del viraje antes de sacar la cabeza.</p>
+        </article>
+        <article class="phelps-point">
+          <span>02 · la brazada</span>
+          <h3>Larga, sin acortar el agua</h3>
+          <p>Entraba lejos y agarraba largo, con los codos altos, y llevaba el empuje hasta la cadera. No cortaba la brazada para subir a respirar antes de tiempo.</p>
+        </article>
+        <article class="phelps-point">
+          <span>03 · el recobro</span>
+          <h3>Bajo y muy relajado</h3>
+          <p>Los brazos volvían por fuera, cerca del agua, con los hombros sueltos. Esa relajación le dejaba guardar energía para el ritmo de dos patadas y para el siguiente ciclo.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap closing">
+    <div class="closing-card">
+      <div>
+        <p class="eyebrow">Antes de cerrar</p>
+        <h2>Primero la ola. Después, la mariposa entera.</h2>
+      </div>
+      <p class="closing-copy">Si la mariposa se te atasca, vuelve a la ondulación: brazos en flecha, pecho que abre la ola y dos patadas que se sienten como una sola. Cuando la onda salga sola, la brazada tendrá sitio para ser larga y relajada.</p>
+      <a class="btn-ghost" href="#ondulacion">Volver al visor ↑</a>
+    </div>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <p><strong>Mariposa a la vista</strong> · guía visual para nadar mejor en una piscina de 25 m.</p>
+  <p>Sin conexión · sin material externo · imprime esta página y llévala al vaso.</p>
+</footer>
+
+<script>
+/*
+  Motor de la página:
+  - Dos poses paramétricas: ondulación (pez / delfín) y mariposa.
+  - Los ángulos articulares salen de fotogramas clave interpolados.
+  - La ola se dibuja como una línea naranja que recorre pecho, cadera y pies.
+  - La vista superior, los controles y las tiras de fases se sincronizan.
+*/
+(() => {
+  'use strict';
+
+  const TAU = Math.PI * 2;
+  const DEG = Math.PI / 180;
+  const DOL_CYCLE = 2800;
+  const FLY_CYCLE = 5200;
+  const MIRROR_Y = 235;
+  const reduceMotion = window.matchMedia &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const state = {
+    playing: !reduceMotion,
+    speed: 1,
+    lastTime: 0,
+    dol: 0.10,
+    fly: 0.03,
+    activeD: -1,
+    activeF: -1,
+    resumeAfterPrint: false
+  };
+
+  const DOL_STEPS = [0.10, 0.28, 0.46, 0.64, 0.83];
+  const FLY_STEPS = [0.03, 0.22, 0.42, 0.62, 0.82];
+
+  const DOL_PHASES = [
+    {
+      title: 'El pecho abre la ola',
+      part: 'pecho y esternón',
+      ids: ['dolTorsoShine', 'dolArmNearShoulder'],
+      what: 'Brazos en flecha, costillas abajo. Hunde un poco el esternón y deja que la cadera suba sola.',
+      why: 'La ola viaja por todo el cuerpo; si empieza en el pecho, mueve más agua que una patada suelta de rodillas.'
+    },
+    {
+      title: 'La cadera se suma',
+      part: 'cadera y abdomen',
+      ids: ['dolTorsoShine', 'dolHipJoint'],
+      what: 'Mantén el abdomen firme y deja que la cadera pase por el mismo camino, un poco más tarde que el pecho.',
+      why: 'La cadera aporta la masa que hace de bisagra; el impulso no se queda en el torso.'
+    },
+    {
+      title: 'Las rodillas acompañan',
+      part: 'muslos y rodillas',
+      ids: ['dolNearLegPath', 'dolKneeJoint'],
+      what: 'Las rodillas se doblan poco, sin separarse, mientras la ola llega a los muslos. Los pies esperan detrás.',
+      why: 'Una flexión moderada guarda el latigazo para el final; doblar solo las rodillas rompe la ola.'
+    },
+    {
+      title: 'Patada descendente',
+      part: 'pies y tobillos',
+      ids: ['dolNearLegPath', 'dolNearFootPath', 'dolAnkleJoint'],
+      what: 'Extiende las piernas y azota los pies hacia abajo y atrás, con el empeine relajado.',
+      why: 'El agua empujada hacia atrás y abajo devuelve impulso hacia delante. Es una de las dos fases propulsivas.'
+    },
+    {
+      title: 'Patada ascendente',
+      part: 'pies y tobillo',
+      ids: ['dolNearFootPath', 'dolAnkleJoint'],
+      what: 'Deja que los pies suban sin doblar la espalda; el tobillo se relaja y la planta busca el agua.',
+      why: 'La subida también empuja si el pie está flexible. Abajo y arriba forman una sola ola continua.'
+    }
+  ];
+
+  const FLY_PHASES = [
+    {
+      title: 'Entrada + primera patada',
+      part: 'manos y pies',
+      ids: ['flyArmNearWrist', 'flyKneeJoint', 'flyAnkleJoint', 'flyNearFootPath'],
+      kick: 1,
+      kickText: 'Patada 1 · entrada',
+      top: 'Entrada ancha · primera patada',
+      what: 'Entra con las dos manos al ancho de los hombros, dedos delante. Al mismo tiempo, da la primera patada hacia abajo y deja la cabeza baja.',
+      why: 'La patada de entrada engancha el impulso justo cuando las manos se clavan; el cuerpo no pierde velocidad entre brazada y brazada.'
+    },
+    {
+      title: 'Agarre con codo alto',
+      part: 'codos y antebrazos',
+      ids: ['flyArmNearElbow', 'flyArmNearWrist'],
+      kick: 0,
+      kickText: 'Sin patada · agarre',
+      top: 'Codo alto · keyhole',
+      what: 'Abre las manos hacia fuera y deja el codo cerca de la superficie. El antebrazo cae casi vertical y agarra el agua.',
+      why: 'Con el codo alto empujas con toda la palma y el antebrazo, no solo con la mano.'
+    },
+    {
+      title: 'Tirón + respiración',
+      part: 'pecho, cadera y manos',
+      ids: ['flyTorsoShine', 'flyHipJoint', 'flyArmNearWrist'],
+      kick: 0,
+      kickText: 'Sin patada · tirón',
+      top: 'Barbilla baja · cadera arriba',
+      what: 'Lleva las manos hacia el centro bajo el pecho. Saca la barbilla hacia delante, cerca del agua, y mantén la cadera alta.',
+      why: 'La cabeza baja no hunde las piernas; el pecho y la cadera siguen la línea del agua y el tirón empuja hacia atrás.'
+    },
+    {
+      title: 'Empuje + segunda patada',
+      part: 'manos, cadera y pies',
+      ids: ['flyKneeJoint', 'flyAnkleJoint', 'flyNearFootPath', 'flyNearLegPath'],
+      kick: 2,
+      kickText: 'Patada 2 · salida',
+      top: 'Empuje atrás · segunda patada',
+      what: 'Termina el empuje con las manos hacia la cadera y da la segunda patada. La cabeza ya está empezando a bajar.',
+      why: 'La segunda patada coincide con el final del empuje: el cuerpo sale largo y con la cadera alta, listo para el recobro.'
+    },
+    {
+      title: 'Recobro bajo',
+      part: 'hombros y brazos',
+      ids: ['flyArmNearElbow', 'flyArmNearShoulder', 'flyArmNearWrist'],
+      kick: 0,
+      kickText: 'Piernas arriba',
+      top: 'Recobro bajo · cabeza abajo',
+      what: 'Saca las manos por fuera y llévalas cerca del agua, con los hombros sueltos. La cabeza y la mirada ya están abajo antes de que las manos entren.',
+      why: 'Un recobro bajo y relajado gasta menos energía y prepara la entrada ancha. Si la cabeza llega alta, todo el ciclo se rompe.'
+    }
+  ];
+
+  // Fotogramas clave del brazo de mariposa, en grados de pantalla.
+  // 180° = izquierda (delante), 90° = abajo, 0° = atrás, 270° = arriba.
+  const FLY_ARM_KEYS = [
+    { t: 0.00, upper: 188, fore: 186 },
+    { t: 0.10, upper: 185, fore: 150 },
+    { t: 0.24, upper: 150, fore: 92 },
+    { t: 0.38, upper: 108, fore: 55 },
+    { t: 0.50, upper: 55, fore: 355 },
+    { t: 0.62, upper: 15, fore: 0 },
+    { t: 0.72, upper: 300, fore: 160 },
+    { t: 0.80, upper: 255, fore: 160 },
+    { t: 0.88, upper: 215, fore: 175 },
+    { t: 0.96, upper: 193, fore: 185 },
+    { t: 1.00, upper: 188, fore: 186 }
+  ];
+
+  // Recorrido de una mano visto desde arriba (lado "de arriba" del cuerpo).
+  const TOP_HAND_KEYS = [
+    { t: 0.00, x: 118, y: 207 },
+    { t: 0.03, x: 118, y: 207 },
+    { t: 0.10, x: 152, y: 170 },
+    { t: 0.24, x: 210, y: 138 },
+    { t: 0.38, x: 326, y: 219 },
+    { t: 0.50, x: 382, y: 202 },
+    { t: 0.62, x: 462, y: 208 },
+    { t: 0.72, x: 432, y: 136 },
+    { t: 0.82, x: 318, y: 126 },
+    { t: 0.92, x: 205, y: 152 },
+    { t: 1.00, x: 118, y: 207 }
+  ];
+
+  const TOP_ELBOW_KEYS = [
+    { t: 0.00, x: 215, y: 198 },
+    { t: 0.03, x: 215, y: 198 },
+    { t: 0.10, x: 248, y: 156 },
+    { t: 0.24, x: 260, y: 124 },
+    { t: 0.38, x: 300, y: 150 },
+    { t: 0.50, x: 355, y: 160 },
+    { t: 0.62, x: 410, y: 186 },
+    { t: 0.72, x: 386, y: 128 },
+    { t: 0.82, x: 282, y: 118 },
+    { t: 0.92, x: 205, y: 140 },
+    { t: 1.00, x: 215, y: 198 }
+  ];
+
+  const $ = (id) => document.getElementById(id);
+  const clamp = (v, min, max) => Math.min(max, Math.max(min, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const smooth = (t) => t * t * (3 - 2 * t);
+  const normalize01 = (v) => ((v % 1) + 1) % 1;
+  const circDist = (a, b) => {
+    const d = Math.abs(a - b);
+    return Math.min(d, 1 - d);
+  };
+  const pulse = (t, center, width) => {
+    const d = circDist(t, center) / width;
+    return Math.exp(-d * d);
+  };
+
+  function lerpAngle(a, b, t) {
+    let d = (b - a) % 360;
+    if (d > 180) d -= 360;
+    if (d < -180) d += 360;
+    return a + d * t;
+  }
+
+  function pointAt(origin, angleDeg, length) {
+    const a = angleDeg * DEG;
+    return { x: origin.x + Math.cos(a) * length, y: origin.y + Math.sin(a) * length };
+  }
+
+  function polyPath(points) {
+    return points.map((p, i) =>
+      (i ? 'L ' : 'M ') + p.x.toFixed(1) + ' ' + p.y.toFixed(1)
+    ).join(' ');
+  }
+
+  // Curva suave que pasa por los puntos intermedios (sirve para la columna y la onda).
+  function curveThrough(points) {
+    if (!points.length) return '';
+    let d = 'M ' + points[0].x.toFixed(1) + ' ' + points[0].y.toFixed(1);
+    for (let i = 1; i < points.length - 1; i += 1) {
+      const p = points[i];
+      const next = points[i + 1];
+      const mx = (p.x + next.x) / 2;
+      const my = (p.y + next.y) / 2;
+      d += ' Q ' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + ' ' + mx.toFixed(1) + ' ' + my.toFixed(1);
+    }
+    const last = points[points.length - 1];
+    d += ' L ' + last.x.toFixed(1) + ' ' + last.y.toFixed(1);
+    return d;
+  }
+
+  function setLine(node, a, b) {
+    if (!node) return;
+    node.setAttribute('x1', a.x.toFixed(1));
+    node.setAttribute('y1', a.y.toFixed(1));
+    node.setAttribute('x2', b.x.toFixed(1));
+    node.setAttribute('y2', b.y.toFixed(1));
+  }
+
+  function setCircle(node, p, r) {
+    if (!node) return;
+    node.setAttribute('cx', p.x.toFixed(1));
+    node.setAttribute('cy', p.y.toFixed(1));
+    if (r) node.setAttribute('r', r.toFixed(1));
+  }
+
+  function setPath(node, points, curved) {
+    if (!node) return;
+    node.setAttribute('d', curved ? curveThrough(points) : polyPath(points));
+  }
+
+  function sampleKeys(keys, t) {
+    const p = normalize01(t);
+    let i = 0;
+    while (i < keys.length - 2 && p >= keys[i + 1].t) i += 1;
+    const a = keys[i];
+    const b = keys[i + 1];
+    const span = Math.max(0.0001, b.t - a.t);
+    const local = smooth(clamp((p - a.t) / span, 0, 1));
+    return { a, b, local };
+  }
+
+  function sampleXY(keys, t) {
+    const s = sampleKeys(keys, t);
+    return {
+      x: lerp(s.a.x, s.b.x, s.local),
+      y: lerp(s.a.y, s.b.y, s.local)
+    };
+  }
+
+  function mirror(p) {
+    return { x: p.x, y: 2 * MIRROR_Y - p.y };
+  }
+
+  function nearestStep(t, steps) {
+    let best = 0;
+    let bestD = 10;
+    steps.forEach((step, index) => {
+      const d = circDist(t, step);
+      if (d < bestD) { bestD = d; best = index; }
+    });
+    return best;
+  }
+
+  // ---------- Poses ----------
+
+  function dolphinPose(t) {
+    const phase = normalize01(t);
+    const wave = (delay, amp) => amp * Math.sin(TAU * phase - delay);
+
+    const chest = { x: 440, y: 252 + wave(0, 10) };
+    const neck = { x: 395, y: chest.y + 3 };
+    const waist = { x: 536, y: 252 + wave(0.55, 16) };
+    const hip = { x: 630, y: 252 + wave(1.12, 21) };
+    const knee = { x: 752, y: 252 + wave(1.85, 27) };
+
+    // La rodilla se flexiona hacia arriba (el talón se acerca a la superficie)
+    // y luego se extiende en el latigazo. Nunca se dobla al revés.
+    const thighAngle = Math.atan2(knee.y - hip.y, knee.x - hip.x);
+    const flexDeg = 12 + 26 * Math.max(0, Math.sin(TAU * phase - 2.2));
+    const shinAngle = thighAngle - flexDeg * DEG;
+    const ankle = {
+      x: knee.x + 112 * Math.cos(shinAngle),
+      y: knee.y + 112 * Math.sin(shinAngle)
+    };
+    const footFlexDeg = 12 + 18 * Math.sin(TAU * phase - 2.85);
+    const footAngle = shinAngle + footFlexDeg * DEG;
+    const toe = {
+      x: ankle.x + 40 * Math.cos(footAngle),
+      y: ankle.y + 40 * Math.sin(footAngle)
+    };
+
+    const head = { x: 326, y: chest.y + 12 + wave(0.1, 3) };
+    const shoulder = { x: 444, y: chest.y - 6 };
+    const armWave = 5 * Math.sin(TAU * phase - 0.4);
+    const elbow = { x: 318, y: shoulder.y - 12 + armWave };
+    const wrist = { x: 198, y: elbow.y - 5 + armWave * 0.4 };
+    const hand = { x: 164, y: wrist.y - 3 };
+
+    const farShoulder = { x: 451, y: shoulder.y + 8 };
+    const farElbow = { x: 324, y: elbow.y + 9 };
+    const farWrist = { x: 204, y: wrist.y + 9 };
+    const farHand = { x: 170, y: hand.y + 9 };
+    const farHip = { x: 630, y: hip.y + 6 };
+    const farKnee = { x: 754, y: knee.y + 7 };
+    const farAnkle = { x: ankle.x, y: ankle.y + 6 };
+    const farToe = { x: toe.x, y: toe.y + 5 };
+
+    const wavePoints = [
+      { x: chest.x, y: chest.y - 34 },
+      { x: waist.x, y: waist.y - 34 },
+      { x: hip.x, y: hip.y - 32 },
+      { x: knee.x, y: knee.y - 24 },
+      { x: ankle.x, y: ankle.y - 18 },
+      { x: toe.x, y: toe.y - 13 }
+    ];
+
+    return {
+      chest, neck, waist, hip, knee, ankle, toe, head,
+      shoulder, elbow, wrist, hand,
+      farShoulder, farElbow, farWrist, farHand,
+      farHip, farKnee, farAnkle, farToe,
+      wavePoints
+    };
+  }
+
+  function flyArmAngles(t) {
+    const s = sampleKeys(FLY_ARM_KEYS, t);
+    let upper = lerpAngle(s.a.upper, s.b.upper, s.local);
+    let fore = lerpAngle(s.a.fore, s.b.fore, s.local);
+    const bend = ((fore - upper + 540) % 360) - 180;
+    if (Math.abs(bend) > 145) {
+      fore = upper + Math.sign(bend) * 145;
+    }
+    return { upper, fore };
+  }
+
+  function solveFlyArm(shoulder, angles) {
+    const elbow = pointAt(shoulder, angles.upper, 94);
+    const wrist = pointAt(elbow, angles.fore, 86);
+    const tip = pointAt(wrist, angles.fore + 8, 30);
+    return { elbow, wrist, tip };
+  }
+
+  function flyPose(t) {
+    const phase = normalize01(t);
+    const breathRaw = clamp(1 - Math.pow(circDist(phase, 0.45) / 0.18, 2), 0, 1);
+    const breath = smooth(breathRaw);
+
+    const chestY = 236 + 3 * Math.sin(2 * TAU * phase - 0.4);
+    const hipY = 239 + 6 * Math.sin(2 * TAU * phase - 1.1);
+    const chest = { x: 448, y: chestY };
+    const neck = { x: 404, y: chestY + 3 };
+    const waist = { x: 562, y: (chestY + hipY) / 2 + 4 };
+    const hip = { x: 678, y: hipY };
+    const head = { x: 352, y: chestY + 7 - 7 * breath };
+    const headRot = 26 * breath;
+
+    const shoulder = { x: 455, y: chestY - 3 };
+    const farShoulder = { x: 443, y: chestY + 7 };
+    const angles = flyArmAngles(phase);
+    const near = solveFlyArm(shoulder, angles);
+    const far = solveFlyArm(farShoulder, angles);
+
+    // Dos patadas: las piernas empujan hacia abajo en la entrada y en la salida,
+    // y las rodillas se cargan antes de cada acento. Nunca se doblan al revés.
+    const thighDeg = 4 +
+      10 * pulse(phase, 0.02, 0.12) +
+      10 * pulse(phase, 0.60, 0.12) -
+      4 * pulse(phase, 0.30, 0.15);
+    const thighAngle = thighDeg * DEG;
+    const flexDeg = 3 +
+      32 * pulse(phase, 0.86, 0.06) +
+      32 * pulse(phase, 0.46, 0.07) +
+      4 * pulse(phase, 0.24, 0.10);
+    const shinAngle = thighAngle - flexDeg * DEG;
+    const knee = {
+      x: hip.x + 118 * Math.cos(thighAngle),
+      y: hip.y + 118 * Math.sin(thighAngle)
+    };
+    const ankle = {
+      x: knee.x + 108 * Math.cos(shinAngle),
+      y: knee.y + 108 * Math.sin(shinAngle)
+    };
+    const footAngle = shinAngle + (10 + 12 * Math.sin(2 * TAU * phase + 0.2)) * DEG;
+    const toe = {
+      x: ankle.x + 36 * Math.cos(footAngle),
+      y: ankle.y + 36 * Math.sin(footAngle)
+    };
+
+    const farHip = { x: 678, y: hipY + 5 };
+    const farKnee = { x: knee.x, y: knee.y + 5 };
+    const farAnkle = { x: ankle.x, y: ankle.y + 5 };
+    const farToe = { x: toe.x, y: toe.y + 4 };
+
+    return {
+      breath, chest, neck, waist, hip, head, headRot,
+      shoulder, farShoulder, near, far,
+      knee, ankle, toe, farHip, farKnee, farAnkle, farToe
+    };
+  }
+
+  // ---------- Interfaz de fases ----------
+
+  const DOL_ALL_IDS = Array.from(new Set(DOL_PHASES.flatMap((p) => p.ids)));
+  const FLY_ALL_IDS = Array.from(new Set(FLY_PHASES.flatMap((p) => p.ids)));
+
+  function applyActive(allIds, activeIds) {
+    allIds.forEach((id) => {
+      const node = $(id);
+      if (node) node.classList.remove('is-active');
+    });
+    activeIds.forEach((id) => {
+      const node = $(id);
+      if (node) node.classList.add('is-active');
+    });
+  }
+
+  function updateProgress(containerId, index) {
+    const segments = document.querySelectorAll('#' + containerId + ' .phase-seg');
+    segments.forEach((segment, i) => {
+      segment.classList.toggle('is-current', i === index);
+      segment.classList.toggle('is-past', i < index);
+    });
+  }
+
+  function setDolPhase(index, announce) {
+    const phase = DOL_PHASES[index];
+    if (!phase) return;
+    state.activeD = index;
+    $('dolPhaseNumber').textContent = String(index + 1).padStart(2, '0');
+    $('dolActivePart').textContent = phase.part;
+    $('dolPhaseTitle').textContent = phase.title;
+    $('dolWhat').textContent = phase.what;
+    $('dolWhy').textContent = phase.why;
+    updateProgress('dolProgress', index);
+    applyActive(DOL_ALL_IDS, phase.ids);
+    if (announce) {
+      $('dolAnnounce').textContent =
+        'Fase ' + (index + 1) + ' de 5: ' + phase.title + '. Parte activa: ' + phase.part + '.';
+    }
+  }
+
+  function setFlyPhase(index, announce) {
+    const phase = FLY_PHASES[index];
+    if (!phase) return;
+    state.activeF = index;
+    $('flyPhaseNumber').textContent = String(index + 1).padStart(2, '0');
+    $('flyActivePart').textContent = phase.part;
+    $('flyPhaseTitle').textContent = phase.title;
+    $('flyWhat').textContent = phase.what;
+    $('flyWhy').textContent = phase.why;
+    $('flyKickLabel').textContent = phase.kickText;
+    $('flyKickDot1').classList.toggle('is-on', phase.kick === 1);
+    $('flyKickDot2').classList.toggle('is-on', phase.kick === 2);
+    $('flyKickFx').classList.toggle('is-on', index === 0 || index === 3);
+    $('topStatusText').textContent = phase.top;
+    updateProgress('flyProgress', index);
+    applyActive(FLY_ALL_IDS, phase.ids);
+    if (announce) {
+      $('flyAnnounce').textContent =
+        'Fase ' + (index + 1) + ' de 5: ' + phase.title + '. Parte activa: ' + phase.part + '.';
+    }
+  }
+
+  // ---------- Dibujo: ondulación ----------
+
+  function renderDolphin() {
+    const p = dolphinPose(state.dol);
+
+    setPath($('dolWaveGlow'), p.wavePoints, true);
+    setPath($('dolWaveLine'), p.wavePoints, true);
+    setCircle($('dolWaveDot1'), p.wavePoints[0], 5);
+    setCircle($('dolWaveDot2'), p.wavePoints[2], 5);
+    setCircle($('dolWaveDot3'), p.wavePoints[5], 5);
+
+    setPath($('dolTorso'), [p.neck, p.chest, p.waist, p.hip], true);
+    setPath($('dolTorsoShine'), [
+      { x: p.neck.x, y: p.neck.y - 22 },
+      { x: p.chest.x, y: p.chest.y - 25 },
+      { x: p.waist.x, y: p.waist.y - 23 },
+      { x: p.hip.x, y: p.hip.y - 19 }
+    ], true);
+    setPath($('dolTorsoSuit'), [p.chest, p.waist, p.hip], true);
+
+    setLine($('dolNeck'),
+      { x: p.head.x + 25, y: p.head.y + 1 },
+      { x: p.chest.x - 16, y: p.chest.y });
+    $('dolHead').setAttribute('transform',
+      'translate(' + p.head.x.toFixed(1) + ' ' + p.head.y.toFixed(1) + ') rotate(-8)');
+    setCircle($('dolHipJoint'), p.hip, 15);
+
+    setPath($('dolNearLegPath'), [p.hip, p.knee, p.ankle]);
+    setPath($('dolNearFootPath'), [p.ankle, p.toe]);
+    setCircle($('dolKneeJoint'), p.knee);
+    setCircle($('dolAnkleJoint'), p.ankle);
+    setPath($('dolFarLegPath'), [p.farHip, p.farKnee, p.farAnkle]);
+    setPath($('dolFarFootPath'), [p.farAnkle, p.farToe]);
+
+    setPath($('dolArmNearPath'), [p.shoulder, p.elbow, p.wrist, p.hand]);
+    setCircle($('dolArmNearElbow'), p.elbow);
+    setCircle($('dolArmNearWrist'), p.wrist);
+    setCircle($('dolArmNearShoulder'), p.shoulder);
+    setPath($('dolFarArmPath'), [p.farShoulder, p.farElbow, p.farWrist, p.farHand]);
+    setCircle($('dolFarElbow'), p.farElbow);
+    setCircle($('dolFarWrist'), p.farWrist);
+
+    const index = nearestStep(state.dol, DOL_STEPS);
+    if (index !== state.activeD) setDolPhase(index, false);
+
+    const focusPoints = [p.chest, p.hip, p.knee, p.ankle, p.toe];
+    const focusRadii = [29, 29, 25, 22, 22];
+    setCircle($('dolFocusCore'), focusPoints[index], focusRadii[index] + 4);
+    setCircle($('dolFocusRing'), focusPoints[index], focusRadii[index]);
+  }
+
+  // ---------- Dibujo: mariposa ----------
+
+  function renderFly() {
+    const p = flyPose(state.fly);
+
+    setPath($('flyTorso'), [p.neck, p.chest, p.waist, p.hip], true);
+    setPath($('flyTorsoShine'), [
+      { x: p.neck.x, y: p.neck.y - 20 },
+      { x: p.chest.x, y: p.chest.y - 23 },
+      { x: p.waist.x, y: p.waist.y - 21 },
+      { x: p.hip.x, y: p.hip.y - 17 }
+    ], true);
+    setPath($('flyTorsoSuit'), [p.chest, p.waist, p.hip], true);
+    setLine($('flyNeck'),
+      { x: p.head.x + 22, y: p.head.y + 1 },
+      { x: p.chest.x - 18, y: p.chest.y });
+    $('flyHead').setAttribute('transform',
+      'translate(' + p.head.x.toFixed(1) + ' ' + p.head.y.toFixed(1) + ') rotate(' + p.headRot.toFixed(1) + ')');
+    setCircle($('flyHipJoint'), p.hip, 15);
+
+    setPath($('flyNearLegPath'), [p.hip, p.knee, p.ankle]);
+    setPath($('flyNearFootPath'), [p.ankle, p.toe]);
+    setCircle($('flyKneeJoint'), p.knee);
+    setCircle($('flyAnkleJoint'), p.ankle);
+    setPath($('flyFarLegPath'), [p.farHip, p.farKnee, p.farAnkle]);
+    setPath($('flyFarFootPath'), [p.farAnkle, p.farToe]);
+
+    setPath($('flyArmNearPath'), [p.shoulder, p.near.elbow, p.near.wrist, p.near.tip]);
+    setCircle($('flyArmNearElbow'), p.near.elbow);
+    setCircle($('flyArmNearWrist'), p.near.wrist);
+    setCircle($('flyArmNearShoulder'), p.shoulder);
+    setPath($('flyFarArmPath'), [p.farShoulder, p.far.elbow, p.far.wrist, p.far.tip]);
+    setCircle($('flyFarElbow'), p.far.elbow);
+    setCircle($('flyFarWrist'), p.far.wrist);
+
+    $('flyKickFx').setAttribute('transform',
+      'translate(' + (p.ankle.x + 16).toFixed(1) + ' ' + (p.ankle.y + 6).toFixed(1) + ')');
+
+    const index = nearestStep(state.fly, FLY_STEPS);
+    if (index !== state.activeF) setFlyPhase(index, false);
+
+    const focusPoints = [p.near.wrist, p.near.elbow, p.chest, p.ankle, p.near.wrist];
+    const focusRadii = [24, 25, 30, 23, 24];
+    setCircle($('flyFocusCore'), focusPoints[index], focusRadii[index] + 4);
+    setCircle($('flyFocusRing'), focusPoints[index], focusRadii[index]);
+
+    renderTop();
+  }
+
+  // ---------- Dibujo: vista superior ----------
+
+  function renderTop() {
+    const handL = sampleXY(TOP_HAND_KEYS, state.fly);
+    const elbowL = sampleXY(TOP_ELBOW_KEYS, state.fly);
+    const handR = mirror(handL);
+    const elbowR = mirror(elbowL);
+    const shoulderL = { x: 310, y: 207 };
+    const shoulderR = { x: 310, y: 263 };
+
+    setPath($('topArmLPath'), [shoulderL, elbowL, handL]);
+    setPath($('topArmRPath'), [shoulderR, elbowR, handR]);
+    setCircle($('topElbowL'), elbowL);
+    setCircle($('topElbowR'), elbowR);
+    setCircle($('topHandL'), handL);
+    setCircle($('topHandR'), handR);
+
+    const swing = Math.sin(2 * TAU * state.fly - 0.9);
+    const hipL = { x: 474, y: 214 };
+    const kneeL = { x: 575, y: 205 + 4 * swing };
+    const ankleL = { x: 636, y: 214 + 7 * swing };
+    const toeL = { x: 658, y: 207 + 9 * swing };
+    const hipR = mirror(hipL);
+    const kneeR = mirror(kneeL);
+    const ankleR = mirror(ankleL);
+    const toeR = mirror(toeL);
+
+    setPath($('topLegLPath'), [hipL, kneeL, ankleL, toeL]);
+    setPath($('topLegRPath'), [hipR, kneeR, ankleR, toeR]);
+    setCircle($('topKneeL'), kneeL);
+    setCircle($('topKneeR'), kneeR);
+    setCircle($('topAnkleL'), ankleL);
+    setCircle($('topAnkleR'), ankleR);
+  }
+
+  // ---------- Encuadre móvil de los visores laterales ----------
+  // En pantallas ≤ 600 px se recorta el viewBox al bbox real del nadador
+  // (muestreado en todo el ciclo, con 8 % de aire) y la escena gana altura.
+  // En escritorio se restaura el viewBox original y no se toca nada más.
+
+  const mobileSideQuery = window.matchMedia('(max-width: 600px)');
+  const sideViews = [
+    {
+      key: 'dolphin',
+      svg: $('dolphinSvg'),
+      stage: $('dolphinSvg').closest('.pool-stage'),
+      ids: ['dolFarArm', 'dolFarLeg', 'dolNeck', 'dolTorso', 'dolTorsoShine',
+        'dolTorsoSuit', 'dolHipJoint', 'dolHead', 'dolNearLeg', 'dolArmNear', 'dolFocus'],
+      render: renderDolphin,
+      getT: () => state.dol,
+      setT: (t) => { state.dol = t; }
+    },
+    {
+      key: 'fly',
+      svg: $('flySvg'),
+      stage: $('flySvg').closest('.pool-stage'),
+      ids: ['flyFarArm', 'flyFarLeg', 'flyNeck', 'flyTorso', 'flyTorsoShine',
+        'flyTorsoSuit', 'flyHipJoint', 'flyHead', 'flyNearLeg', 'flyArmNear', 'flyFocus'],
+      render: renderFly,
+      getT: () => state.fly,
+      setT: (t) => { state.fly = t; }
+    }
+  ];
+  const sideBoxes = new Map();
+  let sideZoomFrame = 0;
+
+  function measureSideBox(view) {
+    const svg = view.svg;
+    if (!svg) return null;
+    const oldT = view.getT();
+    const oldViewBox = svg.getAttribute('viewBox');
+    svg.setAttribute('viewBox', '0 0 1000 520');
+
+    let left = Infinity;
+    let top = Infinity;
+    let right = -Infinity;
+    let bottom = -Infinity;
+    const samples = 32;
+    for (let i = 0; i < samples; i += 1) {
+      view.setT(i / samples);
+      view.render();
+      view.ids.forEach((id) => {
+        const node = $(id);
+        if (!node) return;
+        const r = node.getBoundingClientRect();
+        if (!r.width && !r.height) return;
+        left = Math.min(left, r.left);
+        top = Math.min(top, r.top);
+        right = Math.max(right, r.right);
+        bottom = Math.max(bottom, r.bottom);
+      });
+    }
+
+    let box = null;
+    const ctm = svg.getScreenCTM();
+    if (ctm && isFinite(left) && isFinite(right)) {
+      const inv = ctm.inverse();
+      const point = svg.createSVGPoint();
+      const corners = [];
+      [[left, top], [right, top], [left, bottom], [right, bottom]].forEach((pair) => {
+        point.x = pair[0];
+        point.y = pair[1];
+        corners.push(point.matrixTransform(inv));
+      });
+      const xs = corners.map((p) => p.x);
+      const ys = corners.map((p) => p.y);
+      // El bbox de pantalla incluye el trazo, pero dejamos 4 uds de margen
+      // para puntas redondeadas y halos de foco.
+      box = {
+        x1: Math.min(...xs) - 4,
+        y1: Math.min(...ys) - 4,
+        x2: Math.max(...xs) + 4,
+        y2: Math.max(...ys) + 4
+      };
+    }
+
+    svg.setAttribute('viewBox', oldViewBox || '0 0 1000 520');
+    view.setT(oldT);
+    view.render();
+    return box;
+  }
+
+  function sideFrameBox(view) {
+    if (sideBoxes.has(view.key)) return sideBoxes.get(view.key);
+    const b = measureSideBox(view);
+    if (!b) return null;
+    const swimmerW = b.x2 - b.x1;
+    // 8 % de aire a cada lado del nadador.
+    const width = Math.min(1000, swimmerW * 1.16);
+    const center = (b.x1 + b.x2) / 2;
+    const x = Math.max(0, Math.min(1000 - width, center - width / 2));
+    const frame = { x, width };
+    sideBoxes.set(view.key, frame);
+    return frame;
+  }
+
+  function applySideZoom() {
+    const mobile = mobileSideQuery.matches;
+    sideViews.forEach((view) => {
+      if (!view.svg || !view.stage) return;
+      if (!mobile) {
+        view.stage.classList.remove('is-side-zoom');
+        view.stage.style.removeProperty('--zoom-aspect');
+        view.svg.setAttribute('viewBox', '0 0 1000 520');
+        view.svg.removeAttribute('preserveAspectRatio');
+        return;
+      }
+      const frame = sideFrameBox(view);
+      if (!frame) return;
+      view.stage.style.setProperty('--zoom-aspect', (frame.width / 520).toFixed(4));
+      view.stage.classList.add('is-side-zoom');
+      view.svg.setAttribute('viewBox',
+        frame.x.toFixed(1) + ' 0 ' + frame.width.toFixed(1) + ' 520');
+      view.svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+    });
+  }
+
+  function scheduleSideZoom() {
+    if (sideZoomFrame) return;
+    sideZoomFrame = requestAnimationFrame(() => {
+      sideZoomFrame = 0;
+      applySideZoom();
+    });
+  }
+
+  if (mobileSideQuery.addEventListener) {
+    mobileSideQuery.addEventListener('change', scheduleSideZoom);
+  } else if (mobileSideQuery.addListener) {
+    mobileSideQuery.addListener(scheduleSideZoom);
+  }
+  window.addEventListener('resize', scheduleSideZoom, { passive: true });
+  window.addEventListener('orientationchange', scheduleSideZoom, { passive: true });
+
+  // ---------- Tiras de fases (SVG estáticos generados) ----------
+
+  function miniCapPath(hx, hy) {
+    return 'M ' + (hx - 31) + ' ' + (hy - 8) +
+      ' C ' + (hx - 30) + ' ' + (hy - 29) + ' ' + (hx - 11) + ' ' + (hy - 35) +
+      ' ' + (hx + 9) + ' ' + (hy - 31) +
+      ' C ' + (hx + 27) + ' ' + (hy - 27) + ' ' + (hx + 32) + ' ' + (hy - 14) +
+      ' ' + (hx + 30) + ' ' + (hy - 3) +
+      ' C ' + (hx + 10) + ' ' + (hy - 15) + ' ' + (hx - 12) + ' ' + (hy - 18) +
+      ' ' + (hx - 31) + ' ' + (hy - 8) + ' Z';
+  }
+
+  function miniDolphinSVG(t) {
+    const p = dolphinPose(t);
+    const body = curveThrough([p.neck, p.chest, p.waist, p.hip]);
+    const wave = curveThrough(p.wavePoints);
+    const arm = polyPath([p.shoulder, p.elbow, p.wrist, p.hand]);
+    const leg = polyPath([p.hip, p.knee, p.ankle]);
+    const foot = polyPath([p.ankle, p.toe]);
+    return '<svg class="mini-svg" viewBox="0 0 260 138" role="img" aria-label="Fotograma de la ondulación bajo el agua">' +
+      '<rect class="m-water" width="260" height="138"/>' +
+      '<path class="m-surface" d="M0 28 C 44 24 80 32 120 27 S 200 24 260 29"/>' +
+      '<g transform="translate(12 18) scale(0.25)">' +
+        '<path class="m-wave" style="stroke-width:12" d="' + wave + '"/>' +
+        '<path class="m-torso" style="stroke-width:58" d="' + body + '"/>' +
+        '<path class="m-limb" style="stroke-width:22" d="' + arm + '"/>' +
+        '<path class="m-leg" style="stroke-width:32" d="' + leg + '"/>' +
+        '<path class="m-leg" style="stroke-width:14" d="' + foot + '"/>' +
+        '<circle class="m-head" cx="' + p.head.x.toFixed(1) + '" cy="' + p.head.y.toFixed(1) + '" r="33"/>' +
+        '<path class="m-cap" d="' + miniCapPath(p.head.x, p.head.y) + '"/>' +
+        '<circle class="m-joint" cx="' + p.knee.x.toFixed(1) + '" cy="' + p.knee.y.toFixed(1) + '" r="8"/>' +
+        '<circle class="m-joint" cx="' + p.hip.x.toFixed(1) + '" cy="' + p.hip.y.toFixed(1) + '" r="12"/>' +
+        '<circle class="m-joint" cx="' + p.ankle.x.toFixed(1) + '" cy="' + p.ankle.y.toFixed(1) + '" r="6"/>' +
+      '</g>' +
+    '</svg>';
+  }
+
+  function miniFlySVG(t) {
+    const p = flyPose(t);
+    const body = curveThrough([p.neck, p.chest, p.waist, p.hip]);
+    const arm = polyPath([p.shoulder, p.near.elbow, p.near.wrist, p.near.tip]);
+    const farArm = polyPath([p.farShoulder, p.far.elbow, p.far.wrist, p.far.tip]);
+    const leg = polyPath([p.hip, p.knee, p.ankle]);
+    const foot = polyPath([p.ankle, p.toe]);
+    return '<svg class="mini-svg" viewBox="0 0 260 138" role="img" aria-label="Fotograma de la mariposa">' +
+      '<rect class="m-water" width="260" height="138"/>' +
+      '<path class="m-surface" d="M0 70 C 46 66 84 74 126 69 S 205 65 260 71"/>' +
+      '<g transform="translate(12 22) scale(0.25)">' +
+        '<path class="m-limb m-far" style="stroke-width:20" d="' + farArm + '"/>' +
+        '<path class="m-torso" style="stroke-width:58" d="' + body + '"/>' +
+        '<path class="m-limb" style="stroke-width:22" d="' + arm + '"/>' +
+        '<path class="m-leg" style="stroke-width:32" d="' + leg + '"/>' +
+        '<path class="m-leg" style="stroke-width:14" d="' + foot + '"/>' +
+        '<circle class="m-head" cx="' + p.head.x.toFixed(1) + '" cy="' + p.head.y.toFixed(1) + '" r="31"/>' +
+        '<path class="m-cap" d="' + miniCapPath(p.head.x, p.head.y) + '"/>' +
+        '<circle class="m-joint" cx="' + p.near.elbow.x.toFixed(1) + '" cy="' + p.near.elbow.y.toFixed(1) + '" r="7"/>' +
+        '<circle class="m-joint" cx="' + p.near.wrist.x.toFixed(1) + '" cy="' + p.near.wrist.y.toFixed(1) + '" r="5"/>' +
+        '<circle class="m-joint" cx="' + p.knee.x.toFixed(1) + '" cy="' + p.knee.y.toFixed(1) + '" r="8"/>' +
+        '<circle class="m-joint" cx="' + p.ankle.x.toFixed(1) + '" cy="' + p.ankle.y.toFixed(1) + '" r="6"/>' +
+      '</g>' +
+    '</svg>';
+  }
+
+  function fillMiniatures() {
+    document.querySelectorAll('[data-mini]').forEach((holder) => {
+      const t = Number(holder.dataset.t) || 0;
+      holder.innerHTML = holder.dataset.mini === 'fly' ? miniFlySVG(t) : miniDolphinSVG(t);
+    });
+  }
+
+  // ---------- Controles ----------
+
+  const playButtons = Array.from(document.querySelectorAll('[data-play]'));
+  const speedButtons = Array.from(document.querySelectorAll('[data-speed]'));
+  const stepButtons = Array.from(document.querySelectorAll('[data-step]'));
+
+  function setPlaying(playing) {
+    state.playing = playing;
+    document.documentElement.dataset.playing = String(playing);
+    state.lastTime = performance.now();
+    playButtons.forEach((button) => {
+      button.setAttribute('aria-pressed', String(playing));
+      button.setAttribute('aria-label', (playing ? 'Pausar' : 'Reproducir') + ' la animación');
+      const label = button.querySelector('.play-label');
+      if (label) label.textContent = playing ? 'Pausar' : 'Reproducir';
+    });
+  }
+
+  function renderAll() {
+    renderDolphin();
+    renderFly();
+  }
+
+  playButtons.forEach((button) => {
+    button.addEventListener('click', () => setPlaying(!state.playing));
+  });
+
+  speedButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      state.speed = Number(button.dataset.speed);
+      speedButtons.forEach((candidate) => {
+        candidate.setAttribute('aria-pressed', String(Number(candidate.dataset.speed) === state.speed));
+      });
+    });
+  });
+
+  stepButtons.forEach((button) => {
+    button.addEventListener('click', () => {
+      const view = button.dataset.view;
+      const direction = Number(button.dataset.step);
+      if (view === 'dolphin') {
+        const current = nearestStep(state.dol, DOL_STEPS);
+        const target = (current + direction + DOL_STEPS.length) % DOL_STEPS.length;
+        state.dol = DOL_STEPS[target];
+        if (state.playing) setPlaying(false);
+        renderDolphin();
+        setDolPhase(target, true);
+      } else {
+        const current = nearestStep(state.fly, FLY_STEPS);
+        const target = (current + direction + FLY_STEPS.length) % FLY_STEPS.length;
+        state.fly = FLY_STEPS[target];
+        if (state.playing) setPlaying(false);
+        renderFly();
+        setFlyPhase(target, true);
+      }
+    });
+  });
+
+  // La tira de puntos de la vista superior se dibuja una sola vez.
+  function fillTopGuides() {
+    const closed = TOP_HAND_KEYS.slice(0, -1);
+    $('topGuideL').setAttribute('d', curveThrough(closed) + ' Z');
+    $('topGuideR').setAttribute('d', curveThrough(closed.map(mirror)) + ' Z');
+  }
+
+  // ---------- Bucle ----------
+
+  function frame(now) {
+    const delta = state.lastTime ? Math.min(now - state.lastTime, 80) : 0;
+    state.lastTime = now;
+    if (state.playing) {
+      state.dol = normalize01(state.dol + (delta / DOL_CYCLE) * state.speed);
+      state.fly = normalize01(state.fly + (delta / FLY_CYCLE) * state.speed);
+      renderAll();
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // Congela una pose representativa al imprimir y la restaura después.
+  window.addEventListener('beforeprint', () => {
+    state.resumeAfterPrint = state.playing;
+    setPlaying(false);
+    state.dol = 0.28;
+    state.fly = 0.42;
+    renderAll();
+    setDolPhase(nearestStep(state.dol, DOL_STEPS), false);
+    setFlyPhase(nearestStep(state.fly, FLY_STEPS), false);
+  });
+
+  window.addEventListener('afterprint', () => {
+    if (state.resumeAfterPrint) setPlaying(true);
+  });
+
+  // ---------- Arranque ----------
+
+  fillMiniatures();
+  fillTopGuides();
+  setPlaying(!reduceMotion);
+  renderAll();
+  setDolPhase(nearestStep(state.dol, DOL_STEPS), false);
+  setFlyPhase(nearestStep(state.fly, FLY_STEPS), false);
+  applySideZoom();
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>
