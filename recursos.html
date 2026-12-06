@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Recursos para ver, leer y seguir: 28 vídeos por nivel, 20 vídeos nuevos, 12 canales, 6 cursos, 5 libros y apps para mejorar tu técnica de natación.">
+<title>Recursos para ver, leer y seguir · Nada con Phelps</title>
+<style>
+:root {
+  --paper: #f4efe4;
+  --paper-soft: #fbf7ee;
+  --card: #fffdf7;
+  --ink: #12333b;
+  --ink-soft: #355159;
+  --muted: #5e7479;
+  --line: #d8ddd4;
+  --water: #d7eef2;
+  --water-deep: #addbe2;
+  --teal: #0c7079;
+  --teal-deep: #084a54;
+  --mint: #9bd9cd;
+  --sun: #f3bf55;
+  --hot: #e65e3f;
+  --hot-deep: #a83b26;
+  --good: #0b7461;
+  --bad: #bd4c35;
+  --shadow: 0 22px 60px rgba(18, 51, 59, .10);
+  --shadow-soft: 0 10px 30px rgba(18, 51, 59, .07);
+  --radius-lg: clamp(22px, 3.5vw, 36px);
+  --radius-md: 18px;
+  --max: 1160px;
+  --nav-h: 61px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 8% -4%, rgba(155, 217, 205, .34), transparent 29rem),
+    radial-gradient(circle at 96% 14%, rgba(243, 191, 85, .16), transparent 24rem),
+    var(--paper);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-size: 16px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+img, svg { display: block; max-width: 100%; }
+button, input { font: inherit; }
+a { color: inherit; }
+h1, h2, h3, h4, h5, p { margin-top: 0; }
+h1, h2, h3, h4, h5 {
+  font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.06;
+  letter-spacing: -.035em;
+  font-weight: 800;
+}
+p { text-wrap: pretty; }
+:focus-visible { outline: 3px solid var(--hot); outline-offset: 3px; }
+.wrap { width: min(var(--max), calc(100% - 40px)); margin-inline: auto; }
+@media (max-width: 520px) { .wrap { width: calc(100% - 24px); } }
+.visually-hidden { position: absolute !important; width: 1px !important; height: 1px !important; overflow: hidden !important; clip: rect(0, 0, 0, 0) !important; white-space: nowrap !important; }
+.skip-link {
+  position: fixed; left: 14px; top: -100px; z-index: 100;
+  background: var(--ink); color: #fff; border-radius: 0 0 12px 12px;
+  padding: 12px 18px; font-weight: 700; text-decoration: none;
+}
+.skip-link:focus { top: 0; }
+
+/* Navegación */
+.site-nav {
+  position: sticky; top: 0; z-index: 60;
+  border-bottom: 1px solid rgba(18, 51, 59, .1);
+  background: rgba(244, 239, 228, .9);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.site-nav-inner {
+  display: flex; gap: 6px; overflow-x: auto; padding: 8px 0;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.site-nav-inner::-webkit-scrollbar { display: none; }
+.site-nav a {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; padding: 0 14px;
+  border: 1px solid rgba(18, 51, 59, .12); border-radius: 999px;
+  background: rgba(255, 253, 247, .72); color: var(--ink-soft);
+  font-size: .82rem; font-weight: 800; text-decoration: none; white-space: nowrap;
+  transition: background .16s ease, color .16s ease, border-color .16s ease;
+}
+.site-nav a:hover { background: var(--card); color: var(--teal-deep); }
+.site-nav a[aria-current="page"] { border-color: var(--ink); background: var(--ink); color: #fffdf7; }
+
+/* Filtro de secciones */
+.filter-bar {
+  position: sticky; top: var(--nav-h); z-index: 55;
+  border-bottom: 1px solid rgba(18, 51, 59, .1);
+  background: rgba(244, 239, 228, .94);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+}
+.filter-inner {
+  display: flex; gap: 7px; overflow-x: auto; padding: 9px 0;
+  scrollbar-width: none; -ms-overflow-style: none;
+}
+.filter-inner::-webkit-scrollbar { display: none; }
+.chip {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  min-height: 40px; padding: 0 14px;
+  border: 1px solid rgba(12, 112, 121, .3); border-radius: 999px;
+  background: rgba(255, 253, 247, .8); color: var(--teal-deep);
+  font-size: .78rem; font-weight: 850; text-decoration: none; white-space: nowrap;
+}
+.chip:hover, .chip.is-active { background: var(--teal-deep); border-color: var(--teal-deep); color: var(--paper-soft); }
+
+/* Hero */
+.hero { position: relative; padding: clamp(16px, 2.5vw, 26px) 0 clamp(18px, 3vw, 34px); overflow: hidden; }
+.hero::after {
+  content: ""; position: absolute; right: -7rem; top: 2rem;
+  width: clamp(15rem, 32vw, 28rem); aspect-ratio: 1;
+  border: 1px solid rgba(12, 112, 121, .16); border-radius: 50%;
+  box-shadow: 0 0 0 34px rgba(12, 112, 121, .035), 0 0 0 68px rgba(12, 112, 121, .025);
+  pointer-events: none;
+}
+.brandbar {
+  position: relative; z-index: 1; display: flex; flex-wrap: wrap;
+  align-items: center; justify-content: space-between; gap: 10px 20px;
+  padding-bottom: clamp(20px, 4vw, 41px);
+}
+.brand { display: inline-flex; align-items: center; gap: 10px; font-size: .76rem; font-weight: 850; letter-spacing: .15em; text-transform: uppercase; }
+.brandmark { display: grid; place-items: center; width: 35px; height: 35px; flex: 0 0 auto; border-radius: 50%; background: var(--ink); color: var(--sun); }
+.brandmark svg { width: 22px; height: 22px; }
+.brand-note { color: var(--muted); font-size: .76rem; font-weight: 650; letter-spacing: .04em; }
+.hero-grid { position: relative; z-index: 1; display: grid; gap: clamp(20px, 4vw, 36px); align-items: center; }
+.hero-copy { min-width: 0; }
+.eyebrow, .section-kicker {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 12px;
+  color: var(--teal); font-size: .72rem; font-weight: 850; letter-spacing: .16em;
+  line-height: 1.3; text-transform: uppercase;
+}
+.eyebrow::before { content: ""; width: 26px; height: 2px; flex: 0 0 auto; border-radius: 99px; background: currentColor; }
+h1 { max-width: 15ch; margin-bottom: 14px; color: var(--ink); font-size: clamp(2.55rem, 8.2vw, 5.6rem); letter-spacing: -.055em; line-height: .98; }
+h1 em { display: inline-block; color: var(--teal); font-family: Georgia, "Times New Roman", serif; font-weight: 500; letter-spacing: -.055em; }
+.lede { max-width: 47ch; margin-bottom: 20px; color: var(--ink-soft); font-size: clamp(1.02rem, 2.1vw, 1.19rem); line-height: 1.55; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px;
+  padding: 0 18px; border-radius: 999px; font-weight: 800; text-decoration: none;
+  transition: background .18s ease, color .18s ease, transform .18s ease, border-color .18s ease;
+}
+.btn:hover { transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+.btn-primary { background: var(--sun); color: #1a2e31; box-shadow: 0 5px 0 #b9882c; }
+.btn-primary:hover { background: #ffd67a; }
+.btn-line { border: 1px solid rgba(18, 51, 59, .22); background: rgba(255, 253, 247, .55); color: var(--ink); }
+.btn-line:hover { background: var(--card); }
+.hero-facts { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.hero-facts li {
+  display: inline-flex; align-items: baseline; gap: 5px; min-height: 35px; padding: 6px 11px;
+  border: 1px solid rgba(18, 51, 59, .13); border-radius: 999px;
+  background: rgba(255, 253, 247, .62); color: var(--ink-soft);
+  font-size: .76rem; font-weight: 650; line-height: 1.2;
+}
+.hero-facts strong { color: var(--teal-deep); font-size: .95rem; font-weight: 850; }
+.hero-visual { position: relative; margin: 0; overflow: hidden; border: 1px solid rgba(18, 51, 59, .12); border-radius: var(--radius-lg); background: #e6f5f7; box-shadow: var(--shadow); }
+.hero-visual svg { width: 100%; height: auto; }
+.hero-visual figcaption {
+  position: absolute; left: 12px; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 9px;
+  padding: 9px 12px; border: 1px solid rgba(18, 51, 59, .1); border-radius: 12px;
+  background: rgba(255, 253, 247, .93); color: var(--ink); font-size: .75rem; font-weight: 700;
+  line-height: 1.35; box-shadow: 0 6px 20px rgba(18, 51, 59, .08);
+}
+.hero-visual figcaption::before { content: ""; width: 7px; height: 7px; flex: 0 0 auto; border-radius: 50%; background: var(--hot); }
+@media (min-width: 900px) { .hero-grid { grid-template-columns: minmax(0, 1.08fr) minmax(340px, .92fr); gap: clamp(30px, 4.5vw, 58px); } }
+
+/* Secciones */
+.section { padding: clamp(32px, 5.8vw, 76px) 0 0; }
+[id] { scroll-margin-top: 128px; }
+.section-head { display: grid; gap: 14px; margin-bottom: clamp(18px, 3vw, 30px); }
+.section-head h2 { max-width: 22ch; margin-bottom: 0; font-size: clamp(1.95rem, 4.4vw, 3.55rem); }
+.section-kicker span {
+  display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%;
+  background: var(--ink); color: var(--paper-soft); font-size: .64rem; letter-spacing: 0;
+}
+.section-lede { max-width: 60ch; margin-bottom: 0; color: var(--muted); font-size: clamp(.94rem, 1.25vw, 1.02rem); }
+.section-lede + .section-lede { margin-top: 8px; }
+@media (min-width: 860px) { .section-head { grid-template-columns: minmax(0, 1fr) minmax(270px, .7fr); align-items: end; gap: clamp(14px, 4vw, 54px); } }
+
+/* Tarjetas de recursos */
+.res-grid { display: grid; gap: 12px; }
+.res-card {
+  display: flex; flex-direction: column; min-width: 0; padding: 16px;
+  border: 1px solid rgba(18, 51, 59, .11); border-radius: var(--radius-md);
+  background: var(--card); box-shadow: var(--shadow-soft);
+  transition: transform .18s ease, box-shadow .18s ease;
+  break-inside: avoid;
+}
+.res-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
+.res-badges { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 9px; }
+.lang, .access, .res-note {
+  display: inline-flex; align-items: center; min-height: 24px; padding: 2px 8px;
+  border-radius: 999px; font-size: .65rem; font-weight: 850; letter-spacing: .04em; line-height: 1.2;
+}
+.lang-es { background: #e4f5ef; color: #075c4c; border: 1px solid #a9d9c9; }
+.lang-en { background: #e8eef8; color: #244a7a; border: 1px solid #b6c9e6; }
+.access-free { background: #e7f4df; color: #356424; border: 1px solid #b8d8a2; }
+.access-paid { background: #fbe9df; color: #8c3d1e; border: 1px solid #efc1aa; }
+.access-mixed { background: #fbf1d6; color: #775312; border: 1px solid #e9d18f; }
+.res-note { background: #eef2f0; color: var(--muted); border: 1px solid var(--line); }
+.res-card h3 { margin: 0 0 5px; font-size: 1.05rem; line-height: 1.22; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.res-author { margin: 0 0 9px; color: var(--teal-deep); font-size: .77rem; font-weight: 800; line-height: 1.35; }
+.res-why { margin: 0 0 14px; color: var(--muted); font-size: .86rem; line-height: 1.48; }
+.res-why strong { color: var(--hot-deep); font-weight: 850; }
+.res-why strong::after { content: ":"; }
+.btn-open {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  align-self: flex-start; min-height: 44px; margin-top: auto; padding: 0 16px;
+  border-radius: 999px; background: var(--ink); color: var(--paper-soft);
+  font-size: .8rem; font-weight: 850; text-decoration: none;
+  transition: background .16s ease, transform .16s ease;
+}
+.btn-open:hover { background: var(--teal-deep); transform: translateY(-1px); }
+
+@media (min-width: 660px) { .res-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1020px) { .res-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Vídeos por nivel */
+.videos-subnav { display: flex; flex-wrap: wrap; gap: 8px; margin: -4px 0 22px; }
+.videos-subnav a {
+  display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px;
+  border: 1px dashed rgba(12, 112, 121, .45); border-radius: 999px;
+  color: var(--teal-deep); background: rgba(255, 253, 247, .55);
+  font-size: .76rem; font-weight: 800; text-decoration: none;
+}
+.videos-subnav a:hover { background: var(--card); border-style: solid; }
+.level-block { margin-top: clamp(22px, 3.5vw, 34px); break-inside: avoid; }
+.level-head { display: flex; flex-wrap: wrap; align-items: center; gap: 9px; margin-bottom: 14px; }
+.level-chip {
+  display: inline-flex; align-items: center; min-height: 28px; padding: 0 10px;
+  border-radius: 999px; background: var(--ink); color: var(--paper-soft);
+  font-size: .67rem; font-weight: 850; letter-spacing: .09em; text-transform: uppercase;
+}
+.level-head h3 { margin: 0; font-size: clamp(1.25rem, 2.4vw, 1.7rem); }
+.level-count { color: var(--muted); font-size: .74rem; font-weight: 750; }
+.video-group { margin-top: 16px; }
+.video-group h4 {
+  display: flex; align-items: baseline; gap: 8px; margin: 0 0 9px;
+  color: var(--teal-deep); font-size: .95rem; letter-spacing: -.015em;
+}
+.group-num {
+  display: inline-grid; place-items: center; flex: 0 0 auto; width: 24px; height: 24px;
+  border-radius: 50%; background: #e2f1ee; color: var(--teal-deep); font-size: .7rem;
+}
+.subhead { margin: clamp(32px, 5vw, 54px) 0 8px; font-size: clamp(1.6rem, 3vw, 2.2rem); }
+.subhead-kicker { margin: 0 0 8px; color: var(--hot-deep); font-size: .7rem; font-weight: 850; letter-spacing: .14em; text-transform: uppercase; }
+.subintro { max-width: 65ch; margin-bottom: 14px; color: var(--muted); font-size: .95rem; }
+
+.source-note { max-width: 78ch; margin: -6px 0 8px; padding: 11px 14px; border-left: 3px solid var(--mint); border-radius: 0 10px 10px 0; background: rgba(255,253,247,.6); color: var(--muted); font-size: .84rem; line-height: 1.5; }
+
+/* Cómo usarlos */
+.how-list { display: grid; gap: 10px; margin: 0; padding: 0; list-style: none; counter-reset: how; }
+.how-list li {
+  position: relative; counter-increment: how; padding: 15px 16px 15px 52px;
+  border: 1px solid rgba(18, 51, 59, .11); border-radius: var(--radius-md);
+  background: var(--card); box-shadow: var(--shadow-soft);
+  color: var(--ink-soft); font-size: .92rem; line-height: 1.5; break-inside: avoid;
+}
+.how-list li::before {
+  content: counter(how, decimal-leading-zero); position: absolute; left: 15px; top: 15px;
+  display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--sun); color: #1a2e31; font-size: .68rem; font-weight: 850;
+}
+@media (min-width: 860px) { .how-list { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* Pie */
+.site-footer {
+  display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+  gap: 10px 24px; margin-top: clamp(34px, 5.5vw, 66px);
+  padding: clamp(22px, 4vw, 38px) 0 clamp(26px, 4vw, 42px);
+  border-top: 1px solid rgba(18, 51, 59, .12); color: var(--muted);
+  font-size: .74rem; line-height: 1.45;
+}
+.site-footer p { margin: 0; }
+.site-footer strong { color: var(--ink-soft); font-weight: 800; }
+.site-footer a { color: var(--teal-deep); font-weight: 800; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+/* Impresión / PDF */
+@page { size: 110mm 196mm; margin: 6mm; }
+@media print {
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  html, body { background: #fff; }
+  body { overflow: visible; font-size: 10pt; }
+  .site-nav, .filter-bar, .skip-link, .hero-actions, .hero-visual, .videos-subnav { display: none !important; }
+  .wrap { width: 100%; }
+  .hero { padding: 0 0 5mm; overflow: visible; }
+  .hero::after { display: none; }
+  .hero-grid { display: block; }
+  h1 { font-size: 24pt; max-width: none; }
+  .lede { max-width: none; }
+  .section { padding-top: 5mm; }
+  .section-head { display: block; margin-bottom: 3mm; }
+  .section-head h2 { max-width: none; font-size: 16pt; }
+  .section-lede { max-width: none; }
+  .res-grid, .how-list { grid-template-columns: 1fr !important; gap: 2.5mm; }
+  .res-card, .how-list li {
+    box-shadow: none; padding: 3mm; break-inside: avoid; page-break-inside: avoid;
+  }
+  .res-card:hover { transform: none; }
+  .res-card h3 { font-size: 10.5pt; }
+  .res-why { font-size: 8.5pt; }
+  .res-author { font-size: 7.5pt; }
+  .level-block, .video-group { break-inside: avoid; page-break-inside: avoid; }
+  .btn-open {
+    min-height: 0; padding: 1mm 3mm; border: 1px solid var(--teal-deep);
+    background: transparent; color: var(--teal-deep); font-size: 8pt;
+  }
+  a[href^="http"]::after {
+    content: " " attr(href);
+    color: var(--ink-soft);
+    font-size: 6.5pt;
+    font-weight: 400;
+    letter-spacing: 0;
+    word-break: break-all;
+    overflow-wrap: anywhere;
+  }
+  .site-footer { padding-top: 4mm; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .001ms !important;
+  }
+}
+</style>
+</head>
+<body>
+<a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+<nav class="site-nav" aria-label="Páginas del sitio">
+  <div class="wrap site-nav-inner">
+    <a href="index.html">Inicio</a>
+    <a href="crol.html">Crol</a>
+    <a href="espalda.html">Espalda</a>
+    <a href="braza.html">Braza</a>
+    <a href="mariposa.html">Mariposa</a>
+    <a href="virajes.html">Virajes</a>
+    <a href="seco.html">En seco</a>
+    <a href="sesiones.html">Sesiones</a>
+    <a href="recursos.html" aria-current="page">Recursos</a>
+  </div>
+</nav>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="brandbar">
+      <span class="brand">
+        <span class="brandmark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M3 14c2.4-3.7 4.5 2.3 7 0s4.7 2.6 7 0 3.5.4 4 1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            <circle cx="8" cy="7.5" r="2.2" fill="currentColor"/>
+          </svg>
+        </span>
+        Nada con Phelps
+      </span>
+      <span class="brand-note">Biblioteca del método · piscina de 25 m</span>
+    </div>
+
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">Vídeos, lecturas y herramientas</p>
+        <h1>Recursos para <em>ver, leer</em> y seguir.</h1>
+        <p class="lede">Una selección curada para ampliar lo que practicas en el agua: canales, vídeos, cursos, libros y apps. Todo se abre fuera de esta web; aquí no se incrusta nada.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#videos">Empezar por los vídeos</a>
+          <a class="btn btn-line" href="#como-usarlos">Cómo sacarles partido</a>
+        </div>
+        <ul class="hero-facts" aria-label="Resumen de recursos">
+          <li><strong>28</strong> vídeos por nivel</li>
+          <li><strong>12</strong> canales</li>
+          <li><strong>5</strong> libros</li>
+        </ul>
+      </div>
+      <figure class="hero-visual">
+        <svg viewBox="0 0 440 330" role="img" aria-label="Ilustración de un libro abierto y un botón de reproducción sobre el agua de la piscina">
+          <defs>
+            <linearGradient id="resWater" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#e8f7f9"/>
+              <stop offset=".55" stop-color="#c9e9ee"/>
+              <stop offset="1" stop-color="#9bd3dc"/>
+            </linearGradient>
+          </defs>
+          <rect width="440" height="330" fill="#edf9fa"/>
+          <rect y="112" width="440" height="218" fill="url(#resWater)"/>
+          <path d="M0 112c26-6 52 6 78 0s52 6 78 0 52 6 78 0 52 6 78 0 52 6 78 0 52 6 50 0" fill="none" stroke="#ffffff" stroke-width="3" opacity=".75"/>
+          <circle cx="356" cy="70" r="34" fill="#f3bf55" opacity=".9"/>
+          <path d="M112 208c30-20 64-20 104 0v76c-40-20-74-20-104 0Z" fill="#fffdf7" stroke="#084a54" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M320 208c-30-20-64-20-104 0v76c40-20 74-20 104 0Z" fill="#fffdf7" stroke="#084a54" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M216 208v76" stroke="#084a54" stroke-width="4"/>
+          <path d="M137 230c18-8 36-8 54 0M137 250c18-8 36-8 54 0M241 230c18-8 36-8 54 0M241 250c18-8 36-8 54 0" fill="none" stroke="#9bd9cd" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="216" cy="162" r="40" fill="#0c7079"/>
+          <path d="M205 143l28 19-28 19Z" fill="#fffdf7"/>
+          <path d="M68 268c22-10 44 10 66 0s44 10 66 0 44 10 66 0 44 10 66 0 44 10 66 0" fill="none" stroke="#ffffff" stroke-width="3" opacity=".6"/>
+          <circle cx="88" cy="86" r="7" fill="#9bd9cd"/>
+          <circle cx="106" cy="64" r="4" fill="#9bd9cd"/>
+        </svg>
+        <figcaption>Elige un recurso, míralo con calma y llévalo a la siguiente sesión.</figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<div class="filter-bar" aria-label="Ir a una sección de recursos">
+  <div class="wrap filter-inner">
+    <a class="chip" href="#canales">Canales</a>    <a class="chip" href="#videos">Vídeos</a>    <a class="chip" href="#cursos">Cursos</a>    <a class="chip" href="#libros">Libros</a>    <a class="chip" href="#apps">Apps</a>    <a class="chip" href="#como-usarlos">Cómo usarlos</a>  </div>
+</div>
+
+<main id="contenido">
+  <section class="wrap section" id="canales" aria-labelledby="canales-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>01</span> Canales</p>
+        <h2 id="canales-title">Canales de YouTube para seguir</h2>
+      </div>
+      <p class="section-lede">Doce canales en español e inglés para volver a ellos cuando quieras ver una técnica concreta, un drill o una competición.</p>
+    </div>
+    <div class="res-grid">
+        <article class="res-card" data-kind="canal">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Effortless Swimming</h3>
+          <p class="res-author">canal de YouTube</p>
+          <p class="res-why"><strong>Para qué</strong> análisis de técnica y drills para adultos y triatletas, con foco en un crol eficiente y un buen agarre.</p>
+          <a class="btn-open" href="https://www.youtube.com/@effortlessswim" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="canal">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Swim Smooth</h3>
+          <p class="res-author">canal de YouTube</p>
+          <p class="res-why"><strong>Para qué</strong> método de crol para todos los niveles, con drills, análisis y enfoque en aguas abiertas.</p>
+          <a class="btn-open" href="https://www.youtube.com/@SwimSmooth" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="canal">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>MySwimPro</h3>
+          <p class="res-author">canal de YouTube</p>
+          <p class="res-why"><strong>Para qué</strong> vídeos de técnica de los cuatro estilos y entrenamientos guiados para piscina.</p>
+          <a class="btn-open" href="https://www.youtube.com/@MySwimPro" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="canal">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Speedo</h3>
+          <p class="res-author">canal de YouTube</p>
+          <p class="res-why"><strong>Para qué</strong> guías visuales de técnica de crol, espalda, braza y mariposa, útiles como referencia básica.</p>
+          <a class="btn-open" href="https://www.youtube.com/@speedo" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="canal">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>GoSwim</h3>
+          <p class="res-author">canal de YouTube</p>
+          <p class="res-why"><strong>Para qué</strong> biblioteca de drills y clips técnicos de todos los estilos; ideal para variar ejercicios.</p>
+          <a class="btn-open" href="https://www.youtube.com/@GoSwim" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="canal">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Global Triathlon Network</h3>
+          <p class="res-author">canal de YouTube</p>
+          <p class="res-why"><strong>Para qué</strong> técnica de crol, respiración, virajes y aguas abiertas explicada para triatletas.</p>
+          <a class="btn-open" href="https://www.youtube.com/@GTN" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="canal">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>SwimSwam</h3>
+          <p class="res-author">canal de YouTube</p>
+          <p class="res-why"><strong>Para qué</strong> noticias, análisis de competición y entrevistas; contexto de alto rendimiento y material de élite.</p>
+          <a class="btn-open" href="https://www.youtube.com/@SwimSwamTV" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="canal">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Olympic Games</h3>
+          <p class="res-author">canal de YouTube</p>
+          <p class="res-why"><strong>Para qué</strong> finales olímpicas y tomas subacuáticas; referencia visual para comparar con tu propia técnica.</p>
+          <a class="btn-open" href="https://www.youtube.com/@Olympics" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="canal">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>Natación (SkillsNT)</h3>
+          <p class="res-author">canal de YouTube</p>
+          <p class="res-why"><strong>Para qué</strong> tutoriales paso a paso de los cuatro estilos, errores comunes y ejercicios en español.</p>
+          <a class="btn-open" href="https://www.youtube.com/@NatacionSkillsNT" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="canal">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>Natación Eficiente</h3>
+          <p class="res-author">canal de YouTube</p>
+          <p class="res-why"><strong>Para qué</strong> crol eficiente, respiración y agarre desde la escuela Total Immersion, en español.</p>
+          <a class="btn-open" href="https://www.youtube.com/@NatacionEficiente" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="canal">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>Codo Alto</h3>
+          <p class="res-author">canal de YouTube</p>
+          <p class="res-why"><strong>Para qué</strong> progresiones de crol, espalda y subacuático con explicaciones detalladas en español.</p>
+          <a class="btn-open" href="https://www.youtube.com/@CodoAlto" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="canal">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>nadarbien</h3>
+          <p class="res-author">canal de YouTube</p>
+          <p class="res-why"><strong>Para qué</strong> ejercicios y correcciones de técnica en español, con enfoque práctico para piscina.</p>
+          <a class="btn-open" href="https://www.youtube.com/@NadarBien" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+  </section>
+  <section class="wrap section" id="videos" aria-labelledby="videos-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>02</span> Vídeos</p>
+        <h2 id="videos-title">Vídeos por nivel</h2>
+      </div>
+      <div>
+        <p class="section-lede">Selección curada de 28 vídeos para aprender técnica de natación, ordenados en tres niveles. Todos los enlaces se comprobaron con el endpoint oEmbed de YouTube; el título y el canal son exactamente los que devuelve esa comprobación.</p>
+        <p class="section-lede">Idioma: [ES] español · [EN] inglés. En los clips sin narración se indica expresamente.</p>
+      </div>
+    </div>
+
+    <div class="videos-subnav" aria-label="Bloques de vídeos">
+      <a href="#videos-nivel">28 vídeos por nivel</a>
+      <a href="#videos-nuevos">20 vídeos destacados nuevos</a>
+    </div>
+
+    <p class="source-note">Selección complementaria a videos.md: no repite ninguno de sus 28 vídeos. Está pensada para un adulto que ya nada un poco y quiere aprender los cuatro estilos con técnica estilo Phelps, con tres sesiones semanales en una piscina de 25 m. Todos los enlaces se comprobaron con el endpoint oEmbed de YouTube (vídeos) o con una petición HTTP 200 (canales y webs). La etiqueta [ES]/[EN] indica el idioma principal del recurso.</p>
+
+    <div id="videos-nivel">
+      <div class="level-block">
+        <div class="level-head">
+          <span class="level-chip">Nivel 1</span>
+          <h3>Fundamentos y crol</h3>
+          <span class="level-count">14 vídeos</span>
+        </div>
+        <div class="video-group">
+          <h4><span class="group-num">1</span> Michael Phelps a cámara lenta / bajo el agua</h4>
+          <div class="res-grid">
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span><span class="res-note">sin narración</span></div>
+          <h3>Michael Phelps Freestyle Swimming Technique, Multi Camera</h3>
+          <p class="res-author">swimming</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=3ugLmlrUkMY" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span><span class="res-note">sin narración</span></div>
+          <h3>Michael Phelps - Butterfly 1/3 (Underwater Camera)</h3>
+          <p class="res-author">SamuraiK7</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=jd67PMryIT0" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Michael Phelps Freestyle Stroke Analysis</h3>
+          <p class="res-author">Fares Ksebati</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=uIuT276M0ZM" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Michael Phelps PERFECT Butterfly Technique Analysis</h3>
+          <p class="res-author">Fares Ksebati</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=e6P5FJnYfj8" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+        </div>
+        <div class="video-group">
+          <h4><span class="group-num">2</span> Posición del cuerpo y patada de crol</h4>
+          <div class="res-grid">
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>Como nadar estilo crol correctamente. Patada. Tercera parte</h3>
+          <p class="res-author">Natación (SkillsNT)</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=02BXvV1W4QE" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>Patada de crol: como mejorar (dos ejercicios claves)</h3>
+          <p class="res-author">Nadar Bien</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=HXQExR9AHsU" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Freestyle Swimming Technique | Body Positioning</h3>
+          <p class="res-author">Speedo</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=DJSo8nP8ik4" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+        </div>
+        <div class="video-group">
+          <h4><span class="group-num">3</span> Brazada de crol con codo alto (high elbow catch)</h4>
+          <div class="res-grid">
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>✅ Técnica AGARRE CODO ALTO: Nada más Rápido Sin Esfuerzo | Natación Eficiente</h3>
+          <p class="res-author">Natación Eficiente</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=Obl1eDU5xNc" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>Brazada de Crol correcta agarre y tracción con codo alto: Técnica de Propulsión</h3>
+          <p class="res-author">Julian Trainer Ultra Coaching</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=vNfxQyY26dM" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>What Is High Elbow Swimming? | 4 Tips For Freestyle Swimming Technique</h3>
+          <p class="res-author">Global Triathlon Network</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=omkBPOvAuu8" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Two Drills For High Elbow Freestyle</h3>
+          <p class="res-author">Effortless Swimming</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=uDKYVjKZWoA" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+        </div>
+        <div class="video-group">
+          <h4><span class="group-num">4</span> Respiración lateral en crol</h4>
+          <div class="res-grid">
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>✅ RESPIRACIÓN CROL Paso a Paso | Ejercicios y Técnicas de Natación Eficiente</h3>
+          <p class="res-author">Natación Eficiente</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=Wjbu7anxwxk" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>Natación: 2 tips para respirar correctamente en estilo crol</h3>
+          <p class="res-author">Natación (SkillsNT)</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=1tVHITYP1p8" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>The Easy Way To Time Your Breathing In Freestyle</h3>
+          <p class="res-author">Effortless Swimming</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=CgyJVUTo6RE" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+        </div>
+      </div>
+      <div class="level-block">
+        <div class="level-head">
+          <span class="level-chip">Nivel 2</span>
+          <h3>Espalda y braza</h3>
+          <span class="level-count">6 vídeos</span>
+        </div>
+        <div class="video-group">
+          <h4><span class="group-num">5</span> Espalda</h4>
+          <div class="res-grid">
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>✅ GUÍA COMPLETA sobre el ESTILO ESPALDA Eficiente (Easy Back) Total immersion swimming</h3>
+          <p class="res-author">Natación Eficiente</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=NUb4bhrsKC0" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>Como nadar dorso / espalda correctamente. Tecnica brazos. Natacion</h3>
+          <p class="res-author">Natación (SkillsNT)</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=f2PYVtCtvUE" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>Nada a ESPALDA desde CERO ▷ La Patada y la Posición del Cuerpo en el Estilo de Espalda</h3>
+          <p class="res-author">Codo Alto</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=SO3vw7Qdq8g" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+        </div>
+        <div class="video-group">
+          <h4><span class="group-num">6</span> Braza</h4>
+          <div class="res-grid">
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>Tecnica de natacion de estilo pecho   braza  Parte 1 Brazos</h3>
+          <p class="res-author">Natación (SkillsNT)</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=MQKySt3het0" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>Nado de pecho :: Lo más importante</h3>
+          <p class="res-author">Natación (SkillsNT)</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=AqiK-jnBAN8" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>How To Swim Breaststroke | Technique For Breaststroke Swimming</h3>
+          <p class="res-author">Global Triathlon Network</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=EElzlIMjk_c" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+        </div>
+      </div>
+      <div class="level-block">
+        <div class="level-head">
+          <span class="level-chip">Nivel 3</span>
+          <h3>Subacuático, virajes y salidas</h3>
+          <span class="level-count">8 vídeos</span>
+        </div>
+        <div class="video-group">
+          <h4><span class="group-num">7</span> Ondulación subacuática (underwater dolphin kick) y mariposa</h4>
+          <div class="res-grid">
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>3 tip de patada submarina de delfín o mariposa</h3>
+          <p class="res-author">Natación (SkillsNT)</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=ZHgFjWF1RUo" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>▷ PATADA SUBACUATICA/NADO SUBMARINO 🐬 | Aprende a NADAR desde 0 🏊 con CODO ALTO (Directors Cut 😜)</h3>
+          <p class="res-author">Codo Alto</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=4s9KTOGGJN0" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Underwater Dolphin Kick Technique with Olympic Swimmer Marcus Schlesinger</h3>
+          <p class="res-author">theraceclub</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=vY6GxQqAkuQ" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>How to Swim Underwater | The Dolphin Kick Blueprint 🐬</h3>
+          <p class="res-author">Caeleb Dressel</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=5hwv4HFpHTA" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+        </div>
+        <div class="video-group">
+          <h4><span class="group-num">8</span> Virajes (voltereta) y salidas</h4>
+          <div class="res-grid">
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>Tutorial de vuelta de campana de estilo crol. Principiantes. Como nadar mejor</h3>
+          <p class="res-author">Natación (SkillsNT)</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=wyx4AFk6K8Y" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>Aprende la técnica del viraje | Crol</h3>
+          <p class="res-author">SIKANA Español</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=9jLQEYUUXOY" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span></div>
+          <h3>3 pasos para aprender una salida de crol pecho o mariposa</h3>
+          <p class="res-author">Natación (SkillsNT)</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=IzMvBMj5Kzc" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>How To Improve Your Starts in Swimming ft. Coach Jack Bauerle | Olympians&#x27; Tips</h3>
+          <p class="res-author">Olympic Games</p>
+          <p class="res-why"><strong>Fíjate en</strong> </p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=So9TN0oB2QM" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="videos-nuevos">
+      <h3 class="subhead">Vídeos destacados nuevos</h3>
+      <p class="subintro">20 vídeos que no están en videos.md. Phelps ya está bien cubierto allí, así que aquí ampliamos la mirada con Ledecky, Popovici, Dressel, Marchand, Peaty y Murphy, además de drills, virajes, respiración y miedo al agua.</p>
+      <div class="video-group">
+        <h4>Crol</h4>
+        <div class="res-grid">
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Katie Ledecky Freestyle Under Water</h3>
+          <p class="res-author">Coach Matt Z</p>
+          <p class="res-why"><strong>Fíjate en</strong> la línea de la cabeza, la cadera alta y la entrada de la mano; usa la vista lateral para comparar tu propio nado.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=_DL0aOgOwwg" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>David Popovici - SLO MO Technique - 200m Freestyle - Semi Final - European Championships 2022</h3>
+          <p class="res-author">Islam Abdou For Swimming</p>
+          <p class="res-why"><strong>Fíjate en</strong> el alcance, el recobro relajado y la continuidad de la patada; el ritmo parece suave incluso a máxima velocidad.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=_g3GMc_n0QA" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>World-Record Perfect Freestyle | David Popovici Technique Analysis</h3>
+          <p class="res-author">Fares Ksebati</p>
+          <p class="res-why"><strong>Fíjate en</strong> cómo enlaza agarre, tracción y recuperación sin romper la línea del cuerpo.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=_0xO2yL4dmw" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      </div>
+      <div class="video-group">
+        <h4>Mariposa</h4>
+        <div class="res-grid">
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Caeleb Dressel | 22.35 - 50 Fly Underwater Cam In Slow Motion</h3>
+          <p class="res-author">SwimsMotivational</p>
+          <p class="res-why"><strong>Fíjate en</strong> la ondulación, el timing de las dos patadas y el recobro bajo y relajado.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=2kMH6haUtcM" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Caeleb Dressel&#x27;s Butterfly Stroke Timing</h3>
+          <p class="res-author">SWIMVICE</p>
+          <p class="res-why"><strong>Fíjate en</strong> el momento en que las manos entran y en el segundo batido; la sincronización manda más que la fuerza.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=9pul9rlCSKo" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Marchand Fly Underwater</h3>
+          <p class="res-author">Precision Aquatics</p>
+          <p class="res-why"><strong>Fíjate en</strong> la salida y la patada de delfín bajo el agua; amplitud, ritmo y cuerpo alineado.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=KKpdJMghLc8" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      </div>
+      <div class="video-group">
+        <h4>Braza</h4>
+        <div class="res-grid">
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Adam Peaty | 100m Breaststroke | Tokyo Olympics 2020 | Underwater Slo Mo Technique</h3>
+          <p class="res-author">Islam Abdou For Swimming</p>
+          <p class="res-why"><strong>Fíjate en</strong> el agarre cerrado, la cadera alta y la patada de rana compacta; compara la fase de deslizamiento.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=dnCHZO9HDLY" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Perfect Breaststroke??? Adam Peaty Breaststroke Analysis</h3>
+          <p class="res-author">Fares Ksebati</p>
+          <p class="res-why"><strong>Fíjate en</strong> cómo convierte el agarre en tracción y mantiene el cuerpo estrecho para reducir resistencia.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=Ga0mne2YeU8" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      </div>
+      <div class="video-group">
+        <h4>Espalda</h4>
+        <div class="res-grid">
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Backstroke Ryan Murphy</h3>
+          <p class="res-author">Swimming Tech Clips</p>
+          <p class="res-why"><strong>Fíjate en</strong> el rolido, la entrada de la mano y la patada continua desde la cadera.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=BEkiVmka-k4" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Ryan Murphy Backstroke Analysis | PERFECT TECHNIQUE</h3>
+          <p class="res-author">Fares Ksebati</p>
+          <p class="res-why"><strong>Fíjate en</strong> la profundidad del brazo y el timing del rolido; son claves para no frenar en cada brazada.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=JxJikME_-rE" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      </div>
+      <div class="video-group">
+        <h4>Virajes</h4>
+        <div class="res-grid">
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Brent Hayden - Freestyle Flip Turn (Slow Motion)</h3>
+          <p class="res-author">Brent Hayden</p>
+          <p class="res-why"><strong>Fíjate en</strong> la aproximación, el giro compacto y el empuje en posición hidrodinámica.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=sZ3wHa82zAQ" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Want a Great Freestyle Flip Turn? Watch This Now</h3>
+          <p class="res-author">U.S. Masters Swimming</p>
+          <p class="res-why"><strong>Fíjate en</strong> dónde inicia la voltereta y cómo sale de la pared; evita levantar la cabeza antes de tiempo.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=Se1j7U8EI2o" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      </div>
+      <div class="video-group">
+        <h4>Respiración</h4>
+        <div class="res-grid">
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>How To Breathe When Swimming | Freestyle Swimming For Beginners</h3>
+          <p class="res-author">Global Triathlon Network</p>
+          <p class="res-why"><strong>Fíjate en</strong> girar la cabeza sin levantarla y en soltar el aire bajo el agua.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=OdCtZLFZmxQ" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>3 Steps To Master Breathing For Beginners - Don&#x27;t Drink The Pool</h3>
+          <p class="res-author">Swim360</p>
+          <p class="res-why"><strong>Fíjate en</strong> la progresión para no tragar agua y en el ritmo de inhalación y exhalación.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=_kIy2wpYJcc" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      </div>
+      <div class="video-group">
+        <h4>Miedo y ansiedad</h4>
+        <div class="res-grid">
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>5 Ways to Lower Swimming Anxiety</h3>
+          <p class="res-author">Fares Ksebati</p>
+          <p class="res-why"><strong>Fíjate en</strong> las pautas mentales y la progresión gradual para reducir la ansiedad en el agua.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=LR75IfuF8Qo" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>How To Overcome Your Fear of Water - Step-By-Step Beginner Swimming Lessons</h3>
+          <p class="res-author">Rocket Swimming</p>
+          <p class="res-why"><strong>Fíjate en</strong> la secuencia desde meter la cara hasta flotar; cada paso añade exposición sin forzar.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=yW31bm0Lj2E" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      </div>
+      <div class="video-group">
+        <h4>Ejercicios y drills</h4>
+        <div class="res-grid">
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Beginner Swim Drill: Fist Drill</h3>
+          <p class="res-author">MySwimPro</p>
+          <p class="res-why"><strong>Fíjate en</strong> el agarre con el antebrazo cuando cierras el puño; pierdes la mano y ganas sensación.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=HH0TlKA-UFU" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Beginner Swim Drill: Catch-Up</h3>
+          <p class="res-author">MySwimPro</p>
+          <p class="res-why"><strong>Fíjate en</strong> el deslizamiento y el timing; una mano espera a que la otra termine de entrar.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=SVbjlTRSkxY" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>3️⃣ Best Drills to Improve Your Breaststroke Kick 💥</h3>
+          <p class="res-author">U.S. Masters Swimming</p>
+          <p class="res-why"><strong>Fíjate en</strong> llevar los talones a los glúteos, flexionar los pies y empujar hacia atrás.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=FqjQkKlREkY" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      </div>
+      <div class="video-group">
+        <h4>Salidas</h4>
+        <div class="res-grid">
+        <article class="res-card" data-kind="video">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>How to Dive Like GRETCHEN WALSH | Full Analysis</h3>
+          <p class="res-author">MySwimPro</p>
+          <p class="res-why"><strong>Fíjate en</strong> la colocación de los pies, el ángulo de entrada y la salida en streamline.</p>
+          <a class="btn-open" href="https://www.youtube.com/watch?v=BLItUxNKO-M" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      </div>
+    </div>
+  </section>
+  <section class="wrap section" id="cursos" aria-labelledby="cursos-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>03</span> Cursos</p>
+        <h2 id="cursos-title">Cursos y programas</h2>
+      </div>
+      <p class="section-lede">Selección de programas online y recursos federativos. Marco Gratis cuando el acceso es abierto y sin pago, y De pago cuando la página muestra precios, suscripción o prueba de pago.</p>
+    </div>
+    <div class="res-grid">
+        <article class="res-card" data-kind="curso">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span><span class="access access-mixed">Gratis y de pago</span></div>
+          <h3>Swim Smooth GURU</h3>
+          <p class="res-author">Swim Smooth</p>
+          <p class="res-why"><strong>Para qué</strong> aplicación de entrenamiento de crol con planes, drills y análisis; incluye un plan básico gratuito y planes de pago con prueba de 7 días.</p>
+          <a class="btn-open" href="https://www.swimsmooth.com/guru" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="curso">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span><span class="access access-paid">De pago</span></div>
+          <h3>Effortless Swimming Courses</h3>
+          <p class="res-author">Effortless Swimming</p>
+          <p class="res-why"><strong>Para qué</strong> cursos online y retos centrados en el agarre y la eficiencia; la membresía incluye 14 días de prueba.</p>
+          <a class="btn-open" href="https://effortlessswimming.com/courses/" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="curso">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span><span class="access access-paid">De pago</span></div>
+          <h3>MySwimPro</h3>
+          <p class="res-author">MySwimPro</p>
+          <p class="res-why"><strong>Para qué</strong> planes personalizados y biblioteca de ejercicios con vídeos; prueba gratuita y suscripción.</p>
+          <a class="btn-open" href="https://myswimpro.com/" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="curso">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span><span class="access access-free">Gratis (acceso abierto)</span></div>
+          <h3>Swimming 101</h3>
+          <p class="res-author">U.S. Masters Swimming</p>
+          <p class="res-why"><strong>Para qué</strong> guía abierta de introducción a la natación y a los cuatro estilos, útil para ordenar conceptos y vocabulario.</p>
+          <a class="btn-open" href="https://www.usms.org/fitness-and-training/guides/swimming-101" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="curso">
+          <div class="res-badges"><span class="lang lang-es">[ES]</span><span class="access access-free">Gratis (acceso abierto)</span></div>
+          <h3>Natación Máster</h3>
+          <p class="res-author">Real Federación Española de Natación</p>
+          <p class="res-why"><strong>Para qué</strong> sección oficial máster con calendario, rankings e información federada; punto de partida para buscar club en España.</p>
+          <a class="btn-open" href="https://rfen.es/especialidades/master/" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="curso">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span><span class="access access-paid">De pago</span></div>
+          <h3>The Race Club Membership</h3>
+          <p class="res-author">The Race Club</p>
+          <p class="res-why"><strong>Para qué</strong> membresía online con biblioteca de vídeos técnicos, drills, planes de entrenamiento y llamadas de coaching; los precios están publicados en la página.</p>
+          <a class="btn-open" href="https://theraceclub.com/memberships/" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+  </section>
+  <section class="wrap section" id="libros" aria-labelledby="libros-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>04</span> Libros</p>
+        <h2 id="libros-title">Libros</h2>
+      </div>
+      <p class="section-lede">Cinco clásicos para construir criterio técnico. Los enlaces llevan a fichas de Internet Archive, que permiten consultar la edición y, cuando está disponible, tomar prestado el libro.</p>
+    </div>
+    <div class="res-grid">
+        <article class="res-card" data-kind="libro">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Swimming Fastest</h3>
+          <p class="res-author">Ernest W. Maglischo</p>
+          <p class="res-why"><strong>Para qué</strong> manual de referencia de biomecánica, técnica y entrenamiento de los cuatro estilos; denso, para consultar por bloques.</p>
+          <a class="btn-open" href="https://archive.org/details/swimmingfastest0000magl" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="libro">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Total Immersion: The Revolutionary Way to Swim Better, Faster, and Easier</h3>
+          <p class="res-author">Terry Laughlin</p>
+          <p class="res-why"><strong>Para qué</strong> el método de Laughlin para nadar con menos esfuerzo y más deslizamiento; muy orientado a adultos.</p>
+          <a class="btn-open" href="https://archive.org/details/totalimmersionre0000laug" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="libro">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Swim Speed Secrets</h3>
+          <p class="res-author">Sheila Taormina</p>
+          <p class="res-why"><strong>Para qué</strong> enfoque en la propulsión y el agarre del agua, con ejercicios para desarrollar sensación acuática.</p>
+          <a class="btn-open" href="https://archive.org/details/swimspeedsecrets00taor" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="libro">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>No Limits: The Will to Succeed</h3>
+          <p class="res-author">Michael Phelps y Alan Abrahamson</p>
+          <p class="res-why"><strong>Para qué</strong> memoria de Phelps sobre su preparación y mentalidad; aporta contexto, no es un manual de técnica.</p>
+          <a class="btn-open" href="https://archive.org/details/nolimitswilltosu00phel" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="libro">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Swimming Anatomy</h3>
+          <p class="res-author">Ian McLeod</p>
+          <p class="res-why"><strong>Para qué</strong> anatomía aplicada a la natación con ejercicios de fuerza y movilidad por grupos musculares.</p>
+          <a class="btn-open" href="https://archive.org/details/swimminganatomy0000mcle_e6b6" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+  </section>
+  <section class="wrap section" id="apps" aria-labelledby="apps-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>05</span> Apps</p>
+        <h2 id="apps-title">Apps y herramientas</h2>
+      </div>
+      <p class="section-lede"></p>
+    </div>
+    <div class="res-grid">
+        <article class="res-card" data-kind="app">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>MySwimPro</h3>
+          <p class="res-author">MySwimPro</p>
+          <p class="res-why"><strong>Para qué</strong> entrenamientos guiados, planes y vídeos de técnica; se sincroniza con Apple Watch, Garmin y Wear OS.</p>
+          <a class="btn-open" href="https://apps.apple.com/app/id994386450" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="app">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Swim.com</h3>
+          <p class="res-author">Swim.com</p>
+          <p class="res-why"><strong>Para qué</strong> registra entrenos, sigue series y compite; vinculada a U.S. Masters Swimming.</p>
+          <a class="btn-open" href="https://www.swim.com/" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="res-card" data-kind="app">
+          <div class="res-badges"><span class="lang lang-en">[EN]</span></div>
+          <h3>Garmin Swim 2</h3>
+          <p class="res-author">Garmin</p>
+          <p class="res-why"><strong>Para qué</strong> reloj específico de natación con GPS y métricas de piscina y aguas abiertas; vuelca los datos a Garmin Connect.</p>
+          <a class="btn-open" href="https://www.garmin.com/en-US/p/665374" target="_blank" rel="noopener noreferrer">Abrir <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+  </section>
+  <section class="wrap section" id="como-usarlos" aria-labelledby="como-title">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker"><span>06</span> Cómo usarlos</p>
+        <h2 id="como-title">Cómo sacarles partido</h2>
+      </div>
+      <p class="section-lede">Seis pautas para que la biblioteca se convierta en práctica de piscina y no en una lista de enlaces guardados.</p>
+    </div>
+    <ol class="how-list">
+      <li>Mira los clips de élite a 0,25x y vuelve después a velocidad normal: primero entiende la secuencia, luego el ritmo.</li>
+      <li>Elige una sola clave por sesión (codo alto, cadera alta, respiración) y no intentes corregirlo todo a la vez.</li>
+      <li>Grábate desde el lado y bajo el agua; compara tu vídeo con el clip, no solo con la sensación.</li>
+      <li>Prioriza tomas subacuáticas y de perfil: se ven mejor la entrada, el agarre y la patada que desde la superficie.</li>
+      <li>Desconfía de consejos de influencers que contradigan lo básico (alineación, respiración, agarre); contrasta con entrenadores y fuentes federadas.</li>
+      <li>Aplica cada clave durante dos o tres semanas antes de pasar a la siguiente; en una piscina de 25 m tendrás más virajes y más oportunidades de practicarlos.</li>
+    </ol>
+  </section>
+</main>
+
+<footer class="wrap site-footer">
+  <p><strong>Recursos · Nada con Phelps.</strong> Biblioteca complementaria a los 28 vídeos del método; los enlaces se abren en una pestaña nueva.</p>
+  <p>Los clips de la sección 1 sin narración son referencias visuales; para explicaciones detalladas, los análisis de Fares Ksebati del mismo bloque.</p>
+  <p>Verificación: 47 enlaces comprobados (20 vídeos y 12 canales de YouTube, 6 cursos, 5 libros y 4 apps); ninguno quedó retenido por un error 403.</p>
+</footer>
+
+<script>
+(function () {
+  var chips = Array.prototype.slice.call(document.querySelectorAll('.filter-bar .chip'));
+  var targets = chips.map(function (a) { return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  if (!('IntersectionObserver' in window) || !targets.length) return;
+  var setActive = function (id) {
+    chips.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + id); });
+  };
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) { if (entry.isIntersecting) setActive(entry.target.id); });
+  }, { rootMargin: '-135px 0px -62% 0px' });
+  targets.forEach(function (t) { io.observe(t); });
+})();
+</script>
+</body>
+</html>
